@@ -6,9 +6,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="نماذج التميز" />
+  <meta name="apple-mobile-web-app-title" content="مستودع ادوية نماذج التميز" />
   <meta name="theme-color" content="#0F294A" />
-  <title>مستودعات نماذج التميز | نظام طلبات الصيدليات</title>
+  <title>مستودع ادوية نماذج التميز | نظام طلبات الصيدليات</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -405,7 +405,7 @@
             <!-- الشعار المفرغ النظيف (AZ + الهاون الصيدلاني) -->
             <div class="w-12 h-9 sm:w-14 sm:h-10 flex items-center justify-center overflow-hidden shrink-0">
               <img id="header-logo-img" src="" alt="شعار المستودع" onerror="this.classList.add('hidden');document.getElementById('header-logo-fallback')?.classList.remove('hidden');" class="hidden w-full h-full object-contain" />
-              <svg id="header-logo-fallback" viewBox="0 0 124 84" class="w-full h-full drop-shadow-2xs" aria-label="شعار مستودعات نماذج التميز">
+              <svg id="header-logo-fallback" viewBox="0 0 124 84" class="w-full h-full drop-shadow-2xs" aria-label="شعار مستودع ادوية نماذج التميز">
                 <!-- الهاون والمدقة الصيدلانية -->
                 <path d="M11 45 C11 56, 20 62, 29 62 C38 62, 45 56, 45 45 Z" fill="#0F294A"/>
                 <ellipse cx="28" cy="45" rx="17" ry="4.5" fill="#DC2626"/>
@@ -423,7 +423,7 @@
 
             <!-- الكتلة النصية: اسم المستودع + بوابة الصيدليات الرقمية + حالة التحديث -->
             <div class="min-w-0 flex-1 space-y-0.5">
-              <h1 class="text-[13.5px] sm:text-base font-black text-[#0F294A] leading-tight truncate">مستودعات نماذج التميز</h1>
+              <h1 class="text-[13.5px] sm:text-base font-black text-[#0F294A] leading-tight truncate">مستودع ادوية نماذج التميز</h1>
               <div class="flex items-center gap-1.5">
                 <span class="w-3.5 sm:w-5 brand-gold-rule inline-block shrink-0"></span>
                 <span class="text-[10.5px] sm:text-xs font-extrabold text-[#0F294A]/90 leading-tight truncate">بوابة الصيدليات الرقمية</span>
@@ -626,12 +626,13 @@
       <h2 class="text-sm font-extrabold text-[#0F294A]">تأكيد وإرسال طلب الصيدلية</h2>
     </div>
 
-    <!-- ترويسة المستودع الرسمية بالختم الدائري والخطوط الذهبية -->
+    <!-- ترويسة المستودع الرسمية بالختم الدائري والخطوط الذهبية (مرتبطة تلقائياً بشعار الإعدادات) -->
     <div class="bg-white rounded-2xl border border-slate-200 p-3 flex items-center justify-between gap-3 shadow-sm relative overflow-hidden">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-12 h-12 rounded-full border-2 border-amber-500 bg-gradient-to-b from-[#B91C1C] to-[#7F1D1D] p-1 flex items-center justify-center shadow-xs shrink-0">
-          <div class="w-full h-full rounded-full bg-white flex items-center justify-center p-0.5">
-            <svg viewBox="0 0 120 84" class="w-full h-full" aria-hidden="true">
+          <div class="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden p-0.5">
+            <img id="checkout-logo-img" src="" alt="شعار المستودع" onerror="this.classList.add('hidden');document.getElementById('checkout-logo-fallback')?.classList.remove('hidden');" class="hidden w-full h-full object-contain rounded-full" />
+            <svg id="checkout-logo-fallback" viewBox="0 0 120 84" class="w-full h-full" aria-hidden="true">
               <path d="M13 44 C13 55, 22 61, 31 61 C40 61, 47 55, 47 44 Z" fill="#0F294A"/>
               <ellipse cx="30" cy="44" rx="17" ry="4.5" fill="#DC2626"/>
               <path d="M23 43 L15 26 C14 23, 18 21, 20 24 L29 42 Z" fill="#0F294A"/>
@@ -642,7 +643,7 @@
           </div>
         </div>
         <div class="min-w-0">
-          <p class="text-xs sm:text-sm font-black text-[#0F294A] truncate">مستودعات نماذج التميز</p>
+          <p class="text-xs sm:text-sm font-black text-[#0F294A] truncate">مستودع ادوية نماذج التميز</p>
           <div class="flex items-center gap-1.5 mt-0.5">
             <span class="w-4 brand-gold-rule inline-block"></span>
             <span class="font-en text-[9.5px] font-bold tracking-wider text-slate-600 uppercase">AL-TAMAYOZ MODELS DRUG STORE</span>
@@ -804,7 +805,7 @@
               <span class="w-5 h-5 rounded-full bg-[#0F294A] text-white text-[10px] font-black flex items-center justify-center">1</span>
               <h3 class="text-xs font-extrabold text-gray-900">استيراد قائمة الأصناف الرئيسية من ملف Excel</h3>
             </div>
-            <p class="text-[11px] text-gray-500 mt-0.5">يقرأ السعر، البونص، الضريبة، وعمود المتوفر تلقائياً، ويحافظ على Flash Sale وحدود الأصناف حسب الكود.</p>
+            <p class="text-[11px] text-gray-500 mt-0.5">يقرأ السعر، البونص، الضريبة، وعمود المتوفر تلقائياً، ويعتمد أرصدة Excel الجديدة مع الحفاظ على Flash Sale وحدود الأصناف.</p>
           </div>
           <div class="flex items-center gap-1.5">
             <button type="button" data-action="download-template" data-template="items" class="touch-fast btn-tactile px-2.5 py-1.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 text-[11px] font-bold border border-gray-200">
@@ -932,13 +933,13 @@
       </div>
     </div>
 
-    <!-- تبويب 3: سجل الطلبات السحابي -->
+    <!-- تبويب 3: سجل الطلبات السحابي وتأكيد خصم المخزون -->
     <div id="admin-tab-orders" class="hidden space-y-3">
       <div class="bg-white rounded-2xl border border-gray-200 p-3.5 shadow-sm space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="text-xs font-extrabold text-gray-900">الطلبات التفصيلية المسجلة في السحابة</h3>
-            <p class="text-[10.5px] text-gray-500 mt-0.5">يتم حفظ الأصناف بالتفصيل مع حذف تلقائي للطلبات الأقدم من 30 يوماً لتخفيف الضغط على السيرفر</p>
+            <h3 class="text-xs font-extrabold text-gray-900">الطلبات المسجلة وتأكيد خصم المخزون</h3>
+            <p class="text-[10.5px] text-gray-500 mt-0.5">تأكيد أي فاتورة يقوم بطرح كمياتها من الستوك المتاح فوراً دون التأثير على تاريخ تحديث ملف Excel</p>
           </div>
           <button type="button" data-action="reload-orders" class="touch-fast btn-tactile px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#0F294A] border border-blue-200 text-[11px] font-extrabold">
             🔄 تحديث السجل
@@ -985,7 +986,7 @@
         </div>
 
         <div class="pt-2.5 border-t border-gray-100 space-y-2">
-          <label class="block text-[11px] font-bold text-gray-700">شعار (لوجو) المستودع في أعلى الصفحة</label>
+          <label class="block text-[11px] font-bold text-gray-700">شعار (لوجو) المستودع في أعلى الصفحة وصفحة الطلب</label>
           <div class="flex flex-wrap items-center gap-3">
             <div class="w-12 h-12 rounded-xl border border-gray-200 bg-gray-50 flex items-center justify-center overflow-hidden shrink-0">
               <img id="admin-logo-preview" src="" alt="معاينة الشعار" onerror="this.classList.add('hidden');document.getElementById('admin-logo-placeholder')?.classList.remove('hidden');" class="hidden w-full h-full object-contain p-1" />
@@ -1017,11 +1018,11 @@
   <script type="module">
     import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
     import {
-      getFirestore, doc, getDoc, setDoc, collection, addDoc, getDocs, query, orderBy, limit, where, writeBatch
+      getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, getDocs, query, orderBy, limit, where, writeBatch
     } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
     // =========================================================================
-    // 1. DOMAIN LAYER (Pure Pharmaceutical Pricing, Tax, Limits & ID Helpers)
+    // 1. DOMAIN LAYER (Pure Pharmaceutical Pricing, Tax, Limits, Stock Subtraction & ID Helpers)
     // =========================================================================
     const Domain = (() => {
       const round3 = (n) => Math.round((Number(n || 0) + Number.EPSILON) * 1000) / 1000;
@@ -1093,18 +1094,24 @@
         return { limit: null, reason: null, stock: null, maxOrderQty: null };
       }
 
-      function applyCodeMemoryToItems(rawItems, codeMemory = {}, itemLimits = {}) {
+      // دالة الطرح الخفيفة المنفصلة: تطبق قواعد الذاكرة والحدود وخصومات الفواتير المؤكدة دون تعديل حزم Excel المضغوطة
+      function applyCodeMemoryToItems(rawItems, codeMemory = {}, itemLimits = {}, stockAdjustments = {}) {
         return rawItems.map(item => {
           const cleanCode = normalizeCodeKey(item.code);
           const whCodeKey = getWarehouseCodeKey(cleanCode, item.warehouse);
           const rule = codeMemory[whCodeKey] || codeMemory[cleanCode] || codeMemory[item.code] || {};
           const limitRule = itemLimits[cleanCode] || itemLimits[item.code] || {};
 
+          const baseStock = normalizeStockValue(item.baseStock !== undefined ? item.baseStock : item.stock);
+          const deductedQty = Math.max(0, Math.floor(Number(stockAdjustments[whCodeKey] || 0)));
+          const effectiveStock = baseStock !== null ? Math.max(0, baseStock - deductedQty) : null;
+
           return {
             ...item,
             code: cleanCode || String(item.code ?? ''),
             tax: normalizeTaxPercent(item.tax),
-            stock: normalizeStockValue(item.stock),
+            baseStock,
+            stock: effectiveStock,
             isFlashSale: rule.isFlashSale !== undefined ? Boolean(rule.isFlashSale) : Boolean(item.isFlashSale),
             isHidden: rule.isHidden !== undefined ? Boolean(rule.isHidden) : Boolean(item.isHidden),
             maxOrderQty: (limitRule.maxQty && Number(limitRule.maxQty) > 0) ? Math.floor(Number(limitRule.maxQty)) : null,
@@ -1267,8 +1274,10 @@
           logoUrl: '',
           announcementText: '',
           lastUpdatedAt: '',
+          stockUpdatedAt: 0,
           codeMemory: {},
-          itemLimits: {}
+          itemLimits: {},
+          stockAdjustments: {}
         },
         items: [],
         itemsById: new Map(),
@@ -1291,7 +1300,8 @@
           activeTab: 'excel',
           pendingImportItems: [],
           pendingLimitsMap: {},
-          suspendedRows: []
+          suspendedRows: [],
+          recentOrders: []
         }
       };
 
@@ -1333,7 +1343,8 @@
             state.items = Domain.applyCodeMemoryToItems(
               action.items,
               state.settings.codeMemory,
-              state.settings.itemLimits
+              state.settings.itemLimits,
+              state.settings.stockAdjustments
             );
             if (action.markCatalogLoaded) state.isCatalogLoaded = true;
             rebuildIndexes();
@@ -1368,13 +1379,15 @@
                 ? String(incoming.announcementText || '')
                 : String(state.settings.announcementText || ''),
               codeMemory: incoming.codeMemory !== undefined ? (incoming.codeMemory || {}) : state.settings.codeMemory,
-              itemLimits: incoming.itemLimits !== undefined ? (incoming.itemLimits || {}) : state.settings.itemLimits
+              itemLimits: incoming.itemLimits !== undefined ? (incoming.itemLimits || {}) : state.settings.itemLimits,
+              stockAdjustments: incoming.stockAdjustments !== undefined ? (incoming.stockAdjustments || {}) : state.settings.stockAdjustments
             };
             if (action.reapplyRules && state.items.length > 0) {
               state.items = Domain.applyCodeMemoryToItems(
                 state.items,
                 state.settings.codeMemory,
-                state.settings.itemLimits
+                state.settings.itemLimits,
+                state.settings.stockAdjustments
               );
               rebuildIndexes();
               notify('items', { reason: 'settings-rules' });
@@ -2093,16 +2106,23 @@
         await signOut(auth);
       }
 
-      async function fetchInitialData({ checkOnlyTimestamp = false, cachedLastUpdatedAt = 0, hasCachedItems = false, timeoutMs = 15000 } = {}) {
+      async function fetchInitialData({ checkOnlyTimestamp = false, cachedLastUpdatedAt = 0, cachedStockUpdatedAt = 0, hasCachedItems = false, timeoutMs = 15000 } = {}) {
         const controller = new AbortController();
         const timerId = setTimeout(() => controller.abort(), timeoutMs);
 
         try {
           if (checkOnlyTimestamp && hasCachedItems && cachedLastUpdatedAt > 0) {
             const settingsData = await fetchRestConfig(controller.signal);
-            const remoteUpdatedAt = Number(settingsData?.lastUpdatedAt || 0);
-            if (remoteUpdatedAt > 0 && remoteUpdatedAt === cachedLastUpdatedAt) {
-              return { settingsData, cloudItems: null, latestChunkTime: remoteUpdatedAt, skippedChunks: true };
+            const remoteExcelTs = Number(settingsData?.lastUpdatedAt || 0);
+            const remoteStockTs = Number(settingsData?.stockUpdatedAt || 0);
+            if (remoteExcelTs > 0 && remoteExcelTs === cachedLastUpdatedAt) {
+              return {
+                settingsData,
+                cloudItems: null,
+                latestChunkTime: remoteExcelTs,
+                skippedChunks: true,
+                stockChanged: remoteStockTs !== cachedStockUpdatedAt
+              };
             }
           }
 
@@ -2111,7 +2131,7 @@
             fetchRestChunks(controller.signal)
           ]);
           const { cloudItems, latestChunkTime } = unpackChunkRecords(chunkRecords);
-          return { settingsData, cloudItems, latestChunkTime, skippedChunks: false };
+          return { settingsData, cloudItems, latestChunkTime, skippedChunks: false, stockChanged: true };
         } catch (_restErr) {
           const [settingsSnap, chunksSnap] = await Promise.all([
             getDoc(CONFIG_REF),
@@ -2121,7 +2141,7 @@
           const chunkRecords = [];
           chunksSnap.forEach(d => chunkRecords.push({ id: d.id, data: d.data() }));
           const { cloudItems, latestChunkTime } = unpackChunkRecords(chunkRecords);
-          return { settingsData, cloudItems, latestChunkTime, skippedChunks: false };
+          return { settingsData, cloudItems, latestChunkTime, skippedChunks: false, stockChanged: true };
         } finally {
           clearTimeout(timerId);
         }
@@ -2179,7 +2199,7 @@
             Number(it.price || 0),
             Number(it.bonus || 0),
             Number(it.tax || 0),
-            it.stock === undefined ? null : it.stock,
+            it.baseStock !== undefined ? it.baseStock : (it.stock === undefined ? null : it.stock),
             String(it.expiry ?? '')
           ];
           if (it.id && it.id !== code) tuple.push(it.id);
@@ -2220,9 +2240,16 @@
         const nowTs = Date.now();
         return addDoc(ORDERS_COL, {
           ...orderRecord,
+          status: 'pending',
+          stockDeducted: false,
           createdAt: nowTs,
           expiresAt: nowTs + THIRTY_DAYS_MS
         });
+      }
+
+      async function updateOrderStatus(orderId, patch) {
+        const orderRef = doc(db, 'altamayoz_orders', orderId);
+        await updateDoc(orderRef, patch);
       }
 
       async function cleanupExpiredOrders() {
@@ -2262,6 +2289,7 @@
         clearAllChunks,
         saveConfigPatch,
         logOrder,
+        updateOrderStatus,
         fetchRecentOrders
       };
     })();
@@ -2334,7 +2362,7 @@
             wsData = [
               ['الرمز', 'المادة', 'المستودع', 'ت.الصلاحية', 'السعر', 'البونص %', 'الضريبة %', 'المتوفر'],
               ['1001', 'PANADOL ADVANCE 500MG 24 TAB', 'مستودع عبر البلاد', '08/2028', 1.85, 25, 4, 180],
-              ['1002', 'AUGMENTIN 1G 14 TAB', 'مستودع نماذج التميز', '11/2027', 8.40, 15, 4, 25]
+              ['1002', 'AUGMENTIN 1G 14 TAB', 'مستودع ادوية نماذج التميز', '11/2027', 8.40, 15, 4, 25]
             ];
           }
           const wb = XLSXLib.utils.book_new();
@@ -2451,6 +2479,7 @@
 
           if (memRule.fixedData) {
             const fx = memRule.fixedData;
+            const resolvedStock = stock !== null ? stock : Domain.normalizeStockValue(fx.stock);
             parsed.push({
               id: uniqueId,
               code,
@@ -2459,7 +2488,8 @@
               price: Number(fx.price),
               bonus: Number(fx.bonus || 0),
               tax: Domain.normalizeTaxPercent(fx.tax !== undefined ? fx.tax : tax),
-              stock: stock !== null ? stock : Domain.normalizeStockValue(fx.stock),
+              baseStock: resolvedStock,
+              stock: resolvedStock,
               expiry: fx.expiry || expiry,
               isFlashSale: Boolean(memRule.isFlashSale),
               isHidden: Boolean(memRule.isHidden),
@@ -2480,6 +2510,7 @@
               price: Domain.round3(price),
               bonus,
               tax,
+              baseStock: stock,
               stock,
               expiry,
               isFlashSale: Boolean(memRule.isFlashSale),
@@ -3417,7 +3448,7 @@
         const notes = document.getElementById('chk-order-notes').value.trim();
         const { lines, subtotalAmount, totalTaxAmount, totalAmount, count } = Selectors.selectCartSummary(Store.getState());
 
-        let text = `📦 *طلب جديد - مستودعات نماذج التميز*\n`;
+        let text = `📦 *طلب جديد - مستودع ادوية نماذج التميز*\n`;
         text += `• *منفذ الطلب:* ${requesterName}\n`;
         text += `• *الصيدلية:* ${pharmacyName}\n`;
         text += `• *الهاتف:* ${pharmacyPhone}\n`;
@@ -3498,6 +3529,7 @@
           showToast(`الحد الأدنى المطلوب هو ${Domain.formatJOD(effectiveMinOrder)} د.أ (متبقي ${Domain.formatJOD(effectiveMinOrder - totalAmount)} د.أ)`, 'error');
           return;
         }
+        applyWarehouseLogoUI();
         document.getElementById('view-store').classList.add('hidden');
         document.getElementById('view-checkout').classList.remove('hidden');
         NavigationHistory.pushLayer('checkout');
@@ -3612,7 +3644,7 @@
     })();
 
     // =========================================================================
-    // 12. ADMIN DASHBOARD VIEW CONTROLLER (Auth, Excel, Limits, Orders, Settings)
+    // 12. ADMIN DASHBOARD VIEW CONTROLLER (Auth, Excel, Limits, Orders & Stock Deduction)
     // =========================================================================
     const AdminView = (() => {
       function openModal() {
@@ -3719,6 +3751,7 @@
         updateItemLimitsUI();
         renderItemsList();
         renderSuspendedRows();
+        if (state.admin.activeTab === 'orders') loadOrders();
       }
 
       function updateStatsBar() {
@@ -3854,9 +3887,8 @@
         setSyncBanner(true, 'جاري حفظ حدود الأصناف في Firebase...');
 
         try {
-          const nowTs = Date.now();
-          await FirebaseRepo.saveConfigPatch({ itemLimits: nextLimits, lastUpdatedAt: nowTs });
-          Store.dispatch({ type: 'MERGE_SETTINGS', patch: { itemLimits: nextLimits, lastUpdatedAt: nowTs }, reapplyRules: true });
+          await FirebaseRepo.saveConfigPatch({ itemLimits: nextLimits });
+          Store.dispatch({ type: 'MERGE_SETTINGS', patch: { itemLimits: nextLimits }, reapplyRules: true });
           Store.dispatch({ type: 'SET_ADMIN_STATE', patch: { pendingLimitsMap: {} } });
           document.getElementById('limits-import-preview').classList.add('hidden');
           await CatalogCacheDB.setItems(Store.getState().items);
@@ -3875,9 +3907,8 @@
       async function clearAllItemLimits() {
         setSyncBanner(true, 'جاري مسح حدود الأصناف من السحابة...');
         try {
-          const nowTs = Date.now();
-          await FirebaseRepo.saveConfigPatch({ itemLimits: {}, lastUpdatedAt: nowTs });
-          Store.dispatch({ type: 'MERGE_SETTINGS', patch: { itemLimits: {}, lastUpdatedAt: nowTs }, reapplyRules: true });
+          await FirebaseRepo.saveConfigPatch({ itemLimits: {} });
+          Store.dispatch({ type: 'MERGE_SETTINGS', patch: { itemLimits: {} }, reapplyRules: true });
           document.getElementById('confirm-clear-limits-box').classList.add('hidden');
           document.getElementById('active-limits-drawer-list').classList.add('hidden');
           await CatalogCacheDB.setItems(Store.getState().items);
@@ -3921,7 +3952,9 @@
         setSyncBanner(true, `جاري رفع ${pending.length} صنف إلى السحابة...`);
         try {
           const nowTs = await FirebaseRepo.saveItemsChunks(pending);
-          Store.dispatch({ type: 'MERGE_SETTINGS', patch: { lastUpdatedAt: nowTs } });
+          // الخيار (أ): عند رفع ملف Excel جديد يُعتمد رصيده الرسمي ويُصفّر سجل الخصومات السابقة
+          await FirebaseRepo.saveConfigPatch({ stockAdjustments: {}, stockUpdatedAt: nowTs, lastUpdatedAt: nowTs });
+          Store.dispatch({ type: 'MERGE_SETTINGS', patch: { stockAdjustments: {}, stockUpdatedAt: nowTs, lastUpdatedAt: nowTs } });
           Store.dispatch({ type: 'SET_ITEMS', items: pending, markCatalogLoaded: true });
           Store.dispatch({ type: 'SET_ADMIN_STATE', patch: { pendingImportItems: [] } });
           document.getElementById('excel-import-preview').classList.add('hidden');
@@ -3983,6 +4016,7 @@
           return;
         }
 
+        const resolvedStock = Domain.normalizeStockValue(row.stock);
         const fixedItem = {
           id: Domain.buildDeterministicItemId(row.code, row.warehouse, new Set(state.items.map(i => i.id))),
           code: row.code,
@@ -3991,7 +4025,8 @@
           price: Domain.round3(price),
           bonus: row.bonus || 0,
           tax: Domain.normalizeTaxPercent(row.tax || 0),
-          stock: Domain.normalizeStockValue(row.stock),
+          baseStock: resolvedStock,
+          stock: resolvedStock,
           expiry: row.expiry || '',
           isFlashSale: false,
           isHidden: false
@@ -4008,7 +4043,7 @@
               price: fixedItem.price,
               bonus: fixedItem.bonus,
               tax: fixedItem.tax,
-              stock: fixedItem.stock,
+              stock: fixedItem.baseStock,
               expiry: fixedItem.expiry
             }
           }
@@ -4047,6 +4082,7 @@
         const container = document.getElementById('admin-items-list');
         container.innerHTML = list.slice(0, 100).map(it => {
           const taxVal = Domain.normalizeTaxPercent(it.tax);
+          const stockInfo = it.stock !== null ? ` • متوفر: <strong class="${it.stock <= 0 ? 'text-rose-600' : 'text-emerald-700'}">${it.stock}</strong>` : '';
           const limitTags = [
             it.maxOrderQty ? `أقصى كمية: ${it.maxOrderQty}` : '',
             it.minOrderAmount ? `حد الطلبية: ${Domain.formatJOD(it.minOrderAmount)} د` : ''
@@ -4056,7 +4092,7 @@
             <div class="py-2.5 flex items-center justify-between gap-2 text-[11px]">
               <div class="min-w-0 flex-1">
                 <p class="font-en font-bold text-gray-900 truncate" dir="ltr" style="text-align:right">#${escapeHtml(it.code)} - ${escapeHtml(it.name)}</p>
-                <p class="text-[10.5px] text-gray-500">${escapeHtml(it.warehouse)} • ${Domain.formatJOD(it.price)} د • بونص ${it.bonus}% • ضريبة ${taxVal}%${limitTags ? ` • <strong class="text-indigo-700">${limitTags}</strong>` : ''}</p>
+                <p class="text-[10.5px] text-gray-500">${escapeHtml(it.warehouse)} • ${Domain.formatJOD(it.price)} د • بونص ${it.bonus}% • ضريبة ${taxVal}%${stockInfo}${limitTags ? ` • <strong class="text-indigo-700">${limitTags}</strong>` : ''}</p>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 <button type="button" data-action="toggle-flash" data-item-id="${escapeHtml(it.id)}" class="touch-fast btn-tactile px-2 py-1 rounded-lg font-bold border ${it.isFlashSale ? 'bg-amber-100 text-amber-900 border-amber-400' : 'bg-gray-50 text-gray-500 border-gray-200'}">⚡ Flash</button>
@@ -4093,9 +4129,7 @@
         const state = Store.getState();
         setSyncBanner(true, 'جاري حفظ التعديلات في السحابة...');
         try {
-          const nowTs = Date.now();
-          await FirebaseRepo.saveConfigPatch({ codeMemory: state.settings.codeMemory, lastUpdatedAt: nowTs });
-          Store.dispatch({ type: 'MERGE_SETTINGS', patch: { lastUpdatedAt: nowTs } });
+          await FirebaseRepo.saveConfigPatch({ codeMemory: state.settings.codeMemory });
           await CatalogCacheDB.setItems(Store.getState().items);
           showToast('تم حفظ قواعد الأصناف في Firebase لجميع الصيادلة', 'success');
         } catch (err) {
@@ -4110,9 +4144,9 @@
         try {
           const nowTs = Date.now();
           await FirebaseRepo.clearAllChunks();
-          await FirebaseRepo.saveConfigPatch({ lastUpdatedAt: nowTs });
+          await FirebaseRepo.saveConfigPatch({ stockAdjustments: {}, stockUpdatedAt: nowTs, lastUpdatedAt: nowTs });
+          Store.dispatch({ type: 'MERGE_SETTINGS', patch: { stockAdjustments: {}, stockUpdatedAt: nowTs, lastUpdatedAt: nowTs } });
           Store.dispatch({ type: 'SET_ITEMS', items: [], markCatalogLoaded: true });
-          Store.dispatch({ type: 'MERGE_SETTINGS', patch: { lastUpdatedAt: nowTs } });
           document.getElementById('confirm-clear-box').classList.add('hidden');
           await CatalogCacheDB.clearItems();
           updateStatsBar();
@@ -4125,136 +4159,241 @@
         }
       }
 
-      async function loadOrders() {
-        const listEl = document.getElementById('admin-orders-list');
-        listEl.innerHTML = `<p class="text-center text-gray-400 py-6">جاري تحميل الطلبات وتنظيف السجلات الأقدم من 30 يوماً...</p>`;
+      // دالة تأكيد الفاتورة أو إلغاء تأكيدها وخصم/إرجاع الكميات من الستوك دون المساس بتاريخ تحديث ملف Excel
+      async function toggleOrderStockConfirmation(orderId, shouldConfirm) {
+        const state = Store.getState();
+        const orders = state.admin.recentOrders || [];
+        const targetOrder = orders.find(o => o.id === orderId);
+        if (!targetOrder) return;
+
+        const isAlreadyConfirmed = targetOrder.status === 'confirmed' || Boolean(targetOrder.stockDeducted);
+        if (shouldConfirm && isAlreadyConfirmed) {
+          showToast('تم تأكيد هذه الفاتورة وخصمها مسبقاً', 'info');
+          return;
+        }
+        if (!shouldConfirm && !isAlreadyConfirmed) {
+          showToast('هذه الفاتورة غير مؤكدة أصلاً', 'info');
+          return;
+        }
+
+        const nextAdjustments = { ...(state.settings.stockAdjustments || {}) };
+        let affectedCount = 0;
+
+        for (const line of (targetOrder.items || [])) {
+          const qty = Math.max(0, Math.floor(Number(line.qty || 0)));
+          if (qty <= 0) continue;
+
+          const cleanCode = Domain.normalizeCodeKey(line.code);
+          if (!cleanCode) continue;
+
+          const whName = line.warehouse || 'مستودع عام';
+          const whKey = Domain.getWarehouseCodeKey(cleanCode, whName);
+          const currentDeducted = Math.max(0, Math.floor(Number(nextAdjustments[whKey] || 0)));
+
+          if (shouldConfirm) {
+            nextAdjustments[whKey] = currentDeducted + qty;
+          } else {
+            const remaining = Math.max(0, currentDeducted - qty);
+            if (remaining === 0) delete nextAdjustments[whKey];
+            else nextAdjustments[whKey] = remaining;
+          }
+          affectedCount++;
+        }
+
+        setSyncBanner(true, shouldConfirm ? 'جاري تأكيد الفاتورة وخصم الكميات من الستوك...' : 'جاري إلغاء التأكيد وإرجاع الكميات للستوك...');
+
         try {
-          const { orders, deletedCount, thirtyDaysMs } = await FirebaseRepo.fetchRecentOrders();
-          if (deletedCount > 0) {
-            showToast(`تم حذف ${deletedCount} طلب قديم (أقدم من 30 يوماً) تلقائياً`, 'info');
-          }
+          const nowTs = Date.now();
+          const orderPatch = shouldConfirm
+            ? { status: 'confirmed', stockDeducted: true, confirmedAt: nowTs }
+            : { status: 'pending', stockDeducted: false, confirmedAt: null };
 
-          if (orders.length === 0) {
-            listEl.innerHTML = `<p class="text-center text-gray-500 py-6">لا توجد طلبات مسجلة خلال آخر 30 يوماً</p>`;
-            return;
-          }
+          await Promise.all([
+            FirebaseRepo.updateOrderStatus(orderId, orderPatch),
+            FirebaseRepo.saveConfigPatch({ stockAdjustments: nextAdjustments, stockUpdatedAt: nowTs })
+          ]);
 
-          listEl.innerHTML = orders.map(o => {
-            const dt = o.createdAt
-              ? new Date(o.createdAt).toLocaleString('ar-JO', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
-              : '';
-            const daysRemaining = o.createdAt
-              ? Math.max(1, Math.ceil(((o.createdAt + thirtyDaysMs) - Date.now()) / (24 * 60 * 60 * 1000)))
-              : 30;
-            const itemsLines = (o.items || []).map(it =>
-              `• ${escapeHtml(it.name)} (كود: ${escapeHtml(it.code || '-')} | الكمية: ${it.qty} | بونص: ${it.bonus}% | ضريبة: ${Domain.normalizeTaxPercent(it.taxRate)}% | المجموع: ${Domain.formatJOD(it.lineTotal)} د)`
-            ).join('<br>');
+          Store.dispatch({
+            type: 'MERGE_SETTINGS',
+            patch: { stockAdjustments: nextAdjustments, stockUpdatedAt: nowTs },
+            reapplyRules: true
+          });
 
-            return `
-              <div class="p-3 rounded-xl border border-gray-200 bg-gray-50/70 space-y-1.5">
-                <div class="flex flex-wrap justify-between items-center gap-1 font-extrabold text-gray-900">
-                  <span>🏥 ${escapeHtml(o.pharmacyName || 'صيدلية')} — ${escapeHtml(o.requesterName || '')}</span>
-                  <div class="flex items-center gap-1.5">
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200/80 text-slate-700">يُحذف تلقائياً بعد ${daysRemaining} يوم</span>
-                    <span class="text-[#0F294A]">${Domain.formatJOD(o.totalAmount)} د.أ</span>
-                  </div>
-                </div>
-                <p class="text-[10.5px] text-gray-500">📞 ${escapeHtml(o.pharmacyPhone || '')} • 📍 ${escapeHtml(o.pharmacyArea || 'غير محدد')} • 🕒 ${dt}</p>
-                ${o.notes ? `<p class="text-[10.5px] text-amber-800 bg-amber-50 px-2 py-1 rounded-lg">ملاحظات: ${escapeHtml(o.notes)}</p>` : ''}
-                <details class="pt-1">
-                  <summary class="cursor-pointer font-bold text-[#0F294A] text-[10.5px]">عرض تفاصيل الأصناف (${o.itemCount || o.items?.length || 0})</summary>
-                  <div class="mt-1.5 p-2 bg-white rounded-lg border border-gray-200 leading-relaxed text-[10.5px] text-gray-700">${itemsLines}</div>
-                </details>
-              </div>
-            `;
-          }).join('');
+          const updatedOrders = orders.map(o => o.id === orderId ? { ...o, ...orderPatch } : o);
+          Store.dispatch({ type: 'SET_ADMIN_STATE', patch: { recentOrders: updatedOrders } });
+
+          await CatalogCacheDB.setItems(Store.getState().items);
+          CartActions.clampCartToAvailableStock();
+          renderOrdersList(updatedOrders, 30 * 24 * 60 * 60 * 1000);
+          renderItemsList();
+
+          FirebaseRepo.syncCatalogToClinicsPortal(Store.getState().items, nowTs).catch(() => {});
+
+          showToast(
+            shouldConfirm
+              ? `تم تأكيد الفاتورة وخصم ${affectedCount} صنف من المخزون بنجاح ✓`
+              : `تم إلغاء تأكيد الفاتورة وإرجاع الكميات للمخزون ↺`,
+            'success'
+          );
         } catch (err) {
-          console.error(err);
-          listEl.innerHTML = `<p class="text-center text-rose-600 py-6 font-bold">تعذر تحميل الطلبات — تحقق من صلاحيات Firestore</p>`;
+          FirebaseRepo.handleFirebaseError(err, shouldConfirm ? 'تأكيد الفاتورة وخصم المخزون' : 'إلغاء تأكيد الفاتورة');
+        } finally {
+          setSyncBanner(false);
         }
       }
 
-      async function handleLogoUpload(inputEl) {
+      function renderOrdersList(orders, thirtyDaysMs = 30 * 24 * 60 * 60 * 1000) {
+        const listEl = document.getElementById('admin-orders-list');
+        if (!listEl) return;
+
+        if (!orders || orders.length === 0) {
+          listEl.innerHTML = `<p class="text-center text-gray-500 py-6">لا توجد طلبات مسجلة خلال آخر 30 يوماً</p>`;
+          return;
+        }
+
+        listEl.innerHTML = orders.map(o => {
+          const isConfirmed = o.status === 'confirmed' || Boolean(o.stockDeducted);
+          const dt = o.createdAt
+            ? new Date(o.createdAt).toLocaleString('ar-JO', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+            : '';
+          const confirmedDt = o.confirmedAt
+            ? new Date(o.confirmedAt).toLocaleString('ar-JO', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+            : '';
+          const daysRemaining = o.createdAt
+            ? Math.max(1, Math.ceil(((o.createdAt + thirtyDaysMs) - Date.now()) / (24 * 60 * 60 * 1000)))
+            : 30;
+          const itemsLines = (o.items || []).map(it =>
+            `• ${escapeHtml(it.name)} (كود: ${escapeHtml(it.code || '-')} | المستودع: ${escapeHtml(it.warehouse || 'عام')} | الكمية: <strong>${it.qty}</strong> | بونص: ${it.bonus}% | المجموع: ${Domain.formatJOD(it.lineTotal)} د)`
+          ).join('<br>');
+
+          return `
+            <div class="p-3 rounded-2xl border transition-colors space-y-2 ${isConfirmed ? 'border-emerald-300 bg-emerald-50/40' : 'border-gray-200 bg-gray-50/70'}">
+              <div class="flex flex-wrap justify-between items-center gap-1.5 font-extrabold text-gray-900">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span>🏥 ${escapeHtml(o.pharmacyName || 'صيدلية')} — ${escapeHtml(o.requesterName || '')}</span>
+                  ${isConfirmed
+                    ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">✅ مؤكدة ومخصومة${confirmedDt ? ` (${confirmedDt})` : ''}</span>`
+                    : `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">⏳ بانتظار التأكيد</span>`
+                  }
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200/80 text-slate-700">يُحذف بعد ${daysRemaining} يوم</span>
+                  <span class="text-[#0F294A] text-xs">${Domain.formatJOD(o.totalAmount)} د.أ</span>
+                </div>
+              </div>
+
+              <p class="text-[10.5px] text-gray-500">📞 ${escapeHtml(o.pharmacyPhone || '')} • 📍 ${escapeHtml(o.pharmacyArea || 'غير محدد')} • 🕒 ${dt}</p>
+              ${o.notes ? `<p class="text-[10.5px] text-amber-800 bg-amber-50 px-2 py-1 rounded-lg">ملاحظات: ${escapeHtml(o.notes)}</p>` : ''}
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-gray-200/80">
+                <details class="flex-1 min-w-[160px]">
+                  <summary class="cursor-pointer font-bold text-[#0F294A] text-[10.5px]">عرض تفاصيل الأصناف (${o.itemCount || o.items?.length || 0})</summary>
+                  <div class="mt-1.5 text-[10.5px] text-gray-700 leading-relaxed bg-white p-2 rounded-xl border border-gray-100">${itemsLines}</div>
+                </details>
+
+                <div class="shrink-0">
+                  ${isConfirmed ? `
+                    <button type="button" data-action="unconfirm-order-stock" data-order-id="${escapeHtml(o.id)}" class="touch-fast btn-tactile px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-[10.5px] font-extrabold shadow-2xs">
+                      ↺ إلغاء التأكيد وإرجاع الكمية
+                    </button>
+                  ` : `
+                    <button type="button" data-action="confirm-order-stock" data-order-id="${escapeHtml(o.id)}" class="touch-fast btn-tactile px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold shadow-xs">
+                      ✅ تأكيد الفاتورة وخصم من الستوك
+                    </button>
+                  `}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      async function loadOrders() {
+        const listEl = document.getElementById('admin-orders-list');
+        listEl.innerHTML = `<p class="text-center text-gray-500 py-4">جاري تحميل الطلبات وتنظيف السجل القديم...</p>`;
+        try {
+          const { orders, deletedCount, thirtyDaysMs } = await FirebaseRepo.fetchRecentOrders();
+          Store.dispatch({ type: 'SET_ADMIN_STATE', patch: { recentOrders: orders } });
+          if (deletedCount > 0) {
+            showToast(`تم حذف ${deletedCount} طلب قديم تلقائياً لتجاوزها مدة 30 يوماً`, 'info');
+          }
+          renderOrdersList(orders, thirtyDaysMs);
+        } catch (err) {
+          console.error(err);
+          listEl.innerHTML = `<p class="text-center text-rose-600 py-4">تعذر تحميل سجل الطلبات</p>`;
+        }
+      }
+
+      async function handleLogoFileUpload(inputEl) {
         const file = inputEl.files?.[0];
         if (!file) return;
+        if (!file.type.startsWith('image/')) {
+          showToast('يرجى اختيار ملف صورة صالح (PNG / JPG / WebP)', 'error');
+          inputEl.value = '';
+          return;
+        }
 
         try {
           const dataUrl = await new Promise((resolve, reject) => {
             const reader = new FileReader();
-            reader.onload = () => {
+            reader.onload = (e) => {
               const img = new Image();
               img.onload = () => {
-                const MAX_SIZE = 160;
-                const scale = Math.min(1, MAX_SIZE / Math.max(img.width, img.height));
+                const maxSide = 220;
+                const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
                 const canvas = document.createElement('canvas');
                 canvas.width = Math.max(1, Math.round(img.width * scale));
                 canvas.height = Math.max(1, Math.round(img.height * scale));
                 const ctx = canvas.getContext('2d');
                 ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                const compressed = canvas.toDataURL('image/webp', 0.85);
-                resolve(compressed.startsWith('data:image/webp') ? compressed : canvas.toDataURL('image/png'));
+                resolve(canvas.toDataURL('image/webp', 0.85));
               };
-              img.onerror = () => reject(new Error('تعذر قراءة الصورة'));
-              img.src = reader.result;
+              img.onerror = reject;
+              img.src = e.target.result;
             };
-            reader.onerror = () => reject(new Error('تعذر قراءة الملف'));
+            reader.onerror = reject;
             reader.readAsDataURL(file);
           });
 
-          setSyncBanner(true, 'جاري رفع وحفظ الشعار في السحابة...');
-          const nowTs = Date.now();
-          await FirebaseRepo.saveConfigPatch({ logoUrl: dataUrl, lastUpdatedAt: nowTs });
-          Store.dispatch({ type: 'MERGE_SETTINGS', patch: { logoUrl: dataUrl, lastUpdatedAt: nowTs } });
+          Store.dispatch({ type: 'MERGE_SETTINGS', patch: { logoUrl: dataUrl } });
           updateLogoPreviewUI();
-          updateHeaderLogoUI();
-          showToast('تم تحديث شعار المستودع في السحابة بنجاح!', 'success');
+          showToast('تم تجهيز الشعار — اضغط "حفظ الإعدادات في السحابة" لاعتماده', 'info');
         } catch (err) {
-          FirebaseRepo.handleFirebaseError(err, 'رفع الشعار');
+          console.error(err);
+          showToast('تعذر معالجة صورة الشعار', 'error');
         } finally {
-          setSyncBanner(false);
           inputEl.value = '';
         }
       }
 
-      async function clearWarehouseLogo() {
-        setSyncBanner(true, 'جاري إزالة الشعار من السحابة...');
-        try {
-          const nowTs = Date.now();
-          await FirebaseRepo.saveConfigPatch({ logoUrl: '', lastUpdatedAt: nowTs });
-          Store.dispatch({ type: 'MERGE_SETTINGS', patch: { logoUrl: '', lastUpdatedAt: nowTs } });
-          updateLogoPreviewUI();
-          updateHeaderLogoUI();
-          showToast('تمت إزالة الشعار والعودة للشعار الافتراضي', 'info');
-        } catch (err) {
-          FirebaseRepo.handleFirebaseError(err, 'إزالة الشعار');
-        } finally {
-          setSyncBanner(false);
-        }
+      function clearWarehouseLogo() {
+        Store.dispatch({ type: 'MERGE_SETTINGS', patch: { logoUrl: '' } });
+        updateLogoPreviewUI();
+        showToast('تمت إزالة الشعار — اضغط "حفظ الإعدادات في السحابة" للتأكيد', 'info');
       }
 
       async function saveSettings() {
-        const minOrder = parseFloat(document.getElementById('set-min-order').value);
-        const whatsappNumber = document.getElementById('set-whatsapp').value.trim();
-        const adminUser = document.getElementById('set-admin-user').value.trim() || 'admin';
-        const adminPass = document.getElementById('set-admin-pass').value.trim() || '1234';
-        const announcementText = (document.getElementById('set-announcement-text')?.value || '').trim();
-        const nowTs = Date.now();
+        const state = Store.getState();
+        const nextMinOrder = Math.max(0, Number(document.getElementById('set-min-order').value || 30));
+        const nextWhatsapp = document.getElementById('set-whatsapp').value.trim() || '962790000000';
+        const nextAdminUser = document.getElementById('set-admin-user').value.trim() || 'admin';
+        const nextAdminPass = document.getElementById('set-admin-pass').value || '1234';
+        const nextAnnouncementText = document.getElementById('set-announcement-text').value.trim();
 
         const patch = {
-          minOrder: Number.isNaN(minOrder) ? 30 : minOrder,
-          whatsappNumber: whatsappNumber || '962790000000',
-          adminUser,
-          adminPass,
-          announcementText,
-          lastUpdatedAt: nowTs
+          minOrder: nextMinOrder,
+          whatsappNumber: nextWhatsapp,
+          adminUser: nextAdminUser,
+          adminPass: nextAdminPass,
+          announcementText: nextAnnouncementText,
+          logoUrl: state.settings.logoUrl || ''
         };
 
         setSyncBanner(true, 'جاري حفظ الإعدادات في السحابة...');
         try {
           await FirebaseRepo.saveConfigPatch(patch);
           Store.dispatch({ type: 'MERGE_SETTINGS', patch });
-          CartSheetView.updateBottomBar();
-          showToast('تم حفظ الإعدادات وبيانات الدخول في السحابة بنجاح', 'success');
+          showToast('تم حفظ الإعدادات في Firebase وتحديثها لجميع الصيادلة', 'success');
         } catch (err) {
           FirebaseRepo.handleFirebaseError(err, 'حفظ الإعدادات');
         } finally {
@@ -4264,8 +4403,6 @@
 
       function bindDelegatedListeners() {
         const modalEl = document.getElementById('admin-login-modal');
-        const adminEl = document.getElementById('view-admin');
-
         modalEl.addEventListener('click', (event) => {
           if (event.target === modalEl) {
             closeModal();
@@ -4279,51 +4416,16 @@
 
         modalEl.addEventListener('keydown', (event) => {
           if (event.target.dataset.action === 'login-pass-input' && event.key === 'Enter') {
-            event.preventDefault();
             submitLogin();
           }
         });
 
-        adminEl.addEventListener('click', (event) => {
-          const trigger = event.target.closest('[data-action]');
-          if (!trigger) return;
-          const { action, tab, idx, itemId, template, replace } = trigger.dataset;
+        const adminEl = document.getElementById('view-admin');
+        const debouncedAdminSearch = debounce(() => renderItemsList(), 150);
 
-          switch (action) {
-            case 'exit-admin': exitDashboard(); break;
-            case 'logout-admin': logout(); break;
-            case 'switch-admin-tab': switchTab(tab); break;
-            case 'download-template': ExcelParser.downloadTemplate(template || 'items'); break;
-            case 'show-confirm-clear-items': document.getElementById('confirm-clear-box').classList.remove('hidden'); break;
-            case 'hide-confirm-clear-items': document.getElementById('confirm-clear-box').classList.add('hidden'); break;
-            case 'execute-clear-items': executeClearAllItems(); break;
-            case 'commit-imported-items': commitImportedItems(); break;
-            case 'show-confirm-clear-limits': document.getElementById('confirm-clear-limits-box').classList.remove('hidden'); break;
-            case 'hide-confirm-clear-limits': document.getElementById('confirm-clear-limits-box').classList.add('hidden'); break;
-            case 'execute-clear-limits': clearAllItemLimits(); break;
-            case 'commit-imported-limits': commitImportedLimits(replace !== '0'); break;
-            case 'toggle-active-limits': {
-              const drawer = document.getElementById('active-limits-drawer-list');
-              const arrow = document.getElementById('active-limits-drawer-arrow');
-              const isHidden = drawer.classList.toggle('hidden');
-              arrow.textContent = isHidden ? '▼' : '▲';
-              break;
-            }
-            case 'approve-suspended': approveSuspendedRow(parseInt(idx, 10)); break;
-            case 'toggle-flash': toggleItemFlag(itemId, 'isFlashSale'); break;
-            case 'toggle-hide': toggleItemFlag(itemId, 'isHidden'); break;
-            case 'save-code-memory': saveCodeMemory(); break;
-            case 'reload-orders': loadOrders(); break;
-            case 'clear-warehouse-logo': clearWarehouseLogo(); break;
-            case 'clear-announcement-text': {
-              const annInput = document.getElementById('set-announcement-text');
-              if (annInput) {
-                annInput.value = '';
-                annInput.focus();
-              }
-              break;
-            }
-            case 'save-admin-settings': saveSettings(); break;
+        adminEl.addEventListener('input', (event) => {
+          if (event.target.dataset.action === 'admin-item-search') {
+            debouncedAdminSearch();
           }
         });
 
@@ -4331,33 +4433,100 @@
           const action = event.target.dataset.action;
           if (action === 'upload-catalog-excel') handleExcelUpload(event.target);
           else if (action === 'upload-limits-excel') handleLimitsUpload(event.target);
-          else if (action === 'upload-logo-file') handleLogoUpload(event.target);
+          else if (action === 'upload-logo-file') handleLogoFileUpload(event.target);
         });
 
-        const debouncedAdminSearch = debounce(() => renderItemsList(), 150);
-        adminEl.addEventListener('input', (event) => {
-          if (event.target.dataset.action === 'admin-item-search') {
-            debouncedAdminSearch();
+        adminEl.addEventListener('click', (event) => {
+          const trigger = event.target.closest('[data-action]');
+          if (!trigger) return;
+
+          const { action, tab, template, replace, idx, itemId, orderId } = trigger.dataset;
+          switch (action) {
+            case 'logout-admin':
+              logout();
+              break;
+            case 'exit-admin':
+              exitDashboard();
+              break;
+            case 'switch-admin-tab':
+              switchTab(tab);
+              break;
+            case 'download-template':
+              ExcelParser.downloadTemplate(template);
+              break;
+            case 'show-confirm-clear-items':
+              document.getElementById('confirm-clear-box').classList.remove('hidden');
+              break;
+            case 'hide-confirm-clear-items':
+              document.getElementById('confirm-clear-box').classList.add('hidden');
+              break;
+            case 'execute-clear-items':
+              executeClearAllItems();
+              break;
+            case 'commit-imported-items':
+              commitImportedItems();
+              break;
+            case 'show-confirm-clear-limits':
+              document.getElementById('confirm-clear-limits-box').classList.remove('hidden');
+              break;
+            case 'hide-confirm-clear-limits':
+              document.getElementById('confirm-clear-limits-box').classList.add('hidden');
+              break;
+            case 'execute-clear-limits':
+              clearAllItemLimits();
+              break;
+            case 'commit-imported-limits':
+              commitImportedLimits(replace === '1');
+              break;
+            case 'toggle-active-limits': {
+              const list = document.getElementById('active-limits-drawer-list');
+              const arrow = document.getElementById('active-limits-drawer-arrow');
+              const isHidden = list.classList.contains('hidden');
+              list.classList.toggle('hidden', !isHidden);
+              arrow.textContent = isHidden ? '▲' : '▼';
+              break;
+            }
+            case 'approve-suspended':
+              approveSuspendedRow(Number(idx));
+              break;
+            case 'toggle-flash':
+              toggleItemFlag(itemId, 'isFlashSale');
+              break;
+            case 'toggle-hide':
+              toggleItemFlag(itemId, 'isHidden');
+              break;
+            case 'save-code-memory':
+              saveCodeMemory();
+              break;
+            case 'reload-orders':
+              loadOrders();
+              break;
+            case 'confirm-order-stock':
+              toggleOrderStockConfirmation(orderId, true);
+              break;
+            case 'unconfirm-order-stock':
+              toggleOrderStockConfirmation(orderId, false);
+              break;
+            case 'clear-announcement-text': {
+              const annInput = document.getElementById('set-announcement-text');
+              if (annInput) annInput.value = '';
+              break;
+            }
+            case 'clear-warehouse-logo':
+              clearWarehouseLogo();
+              break;
+            case 'save-admin-settings':
+              saveSettings();
+              break;
           }
         });
       }
 
-      return {
-        openModal,
-        closeModal,
-        showDashboard,
-        exitDashboard,
-        updateStatsBar,
-        updateLogoPreviewUI,
-        updateItemLimitsUI,
-        renderItemsList,
-        renderSuspendedRows,
-        bindDelegatedListeners
-      };
+      return { openModal, closeModal, bindDelegatedListeners };
     })();
 
     // =========================================================================
-    // 13. MOBILE BACK BUTTON & HISTORY LAYER MANAGER
+    // 13. NAVIGATION HISTORY & CLOUD SYNC ORCHESTRATION
     // =========================================================================
     const NavigationHistory = (() => {
       const layerStack = [];
@@ -4365,55 +4534,58 @@
 
       function pushLayer(layerName) {
         if (isHandlingPopState) return;
-        if (layerStack[layerStack.length - 1] === layerName) return;
+        const idx = layerStack.indexOf(layerName);
+        if (idx !== -1) layerStack.splice(idx, 1);
         layerStack.push(layerName);
         try {
-          window.history.pushState({ pharmacyPortalLayer: layerName }, '');
+          window.history.pushState({ namathejLayer: layerName }, '');
         } catch {}
       }
 
-      function removeLayer(layerName, skipHistory = false) {
-        if (isHandlingPopState) return;
-        const idx = layerStack.lastIndexOf(layerName);
+      function removeLayer(layerName, skipHistoryBack = false) {
+        const idx = layerStack.indexOf(layerName);
         if (idx === -1) return;
-        layerStack.splice(idx);
-        if (!skipHistory && window.history.state?.pharmacyPortalLayer === layerName) {
+        layerStack.splice(idx, 1);
+        if (!isHandlingPopState && !skipHistoryBack) {
           try {
-            window.history.back();
+            if (window.history.state && window.history.state.namathejLayer === layerName) {
+              window.history.back();
+            }
           } catch {}
         }
       }
 
-      function closeTopLayerFromBack() {
+      function closeTopLayer() {
         const topLayer = layerStack.pop();
-        if (!topLayer) return;
-
+        if (!topLayer) return false;
         isHandlingPopState = true;
         try {
           if (topLayer === 'cart-sheet') {
             CartSheetView.toggle(false, true);
-          } else if (topLayer === 'admin-login') {
-            AdminView.closeModal(true);
           } else if (topLayer === 'checkout') {
             document.getElementById('view-checkout').classList.add('hidden');
             document.getElementById('view-store').classList.remove('hidden');
             StoreView.render();
+          } else if (topLayer === 'admin-login') {
+            AdminView.closeModal(true);
           } else if (topLayer === 'admin-dashboard') {
             document.getElementById('view-admin').classList.add('hidden');
             document.getElementById('view-checkout').classList.add('hidden');
             document.getElementById('view-store').classList.remove('hidden');
             CartActions.clampCartToAvailableStock();
             StoreView.render();
+            updateLastUpdatedUI();
           }
         } finally {
           isHandlingPopState = false;
         }
+        return true;
       }
 
       function init() {
         window.addEventListener('popstate', () => {
           if (layerStack.length > 0) {
-            closeTopLayerFromBack();
+            closeTopLayer();
           }
         });
       }
@@ -4421,58 +4593,84 @@
       return { pushLayer, removeLayer, init };
     })();
 
-    // =========================================================================
-    // 14. GLOBAL HEADER, ANNOUNCEMENT BAR, CACHE & REACTIVE SUBSCRIPTIONS
-    // =========================================================================
-    function updateHeaderLogoUI() {
+    function applyWarehouseLogoUI() {
       const safeUrl = Domain.sanitizeImageUrl(Store.getState().settings.logoUrl);
+
+      // الشعار الخارجي في الهيدر
       const headerImg = document.getElementById('header-logo-img');
       const headerFallback = document.getElementById('header-logo-fallback');
-      if (!headerImg || !headerFallback) return;
+      if (headerImg && headerFallback) {
+        if (safeUrl) {
+          headerImg.src = safeUrl;
+          headerImg.classList.remove('hidden');
+          headerFallback.classList.add('hidden');
+        } else {
+          headerImg.removeAttribute('src');
+          headerImg.classList.add('hidden');
+          headerFallback.classList.remove('hidden');
+        }
+      }
 
-      if (safeUrl) {
-        headerImg.src = safeUrl;
-        headerImg.classList.remove('hidden');
-        headerFallback.classList.add('hidden');
-      } else {
-        headerImg.removeAttribute('src');
-        headerImg.classList.add('hidden');
-        headerFallback.classList.remove('hidden');
+      // الشعار الداخلي في صفحة بيانات الصيدلية وإتمام الطلب
+      const checkoutImg = document.getElementById('checkout-logo-img');
+      const checkoutFallback = document.getElementById('checkout-logo-fallback');
+      if (checkoutImg && checkoutFallback) {
+        if (safeUrl) {
+          checkoutImg.src = safeUrl;
+          checkoutImg.classList.remove('hidden');
+          checkoutFallback.classList.add('hidden');
+        } else {
+          checkoutImg.removeAttribute('src');
+          checkoutImg.classList.add('hidden');
+          checkoutFallback.classList.remove('hidden');
+        }
       }
     }
 
-    function updateAnnouncementBarUI() {
-      const barEl = document.getElementById('store-announcement-bar');
+    function applyAnnouncementBarUI() {
+      const bar = document.getElementById('store-announcement-bar');
       const textEl = document.getElementById('store-announcement-text');
-      if (!barEl || !textEl) return;
+      if (!bar || !textEl) return;
 
       const text = String(Store.getState().settings.announcementText || '').trim();
-      if (!text) {
+      if (text) {
+        textEl.textContent = text;
+        bar.classList.remove('hidden');
+      } else {
         textEl.textContent = '';
-        barEl.classList.add('hidden');
-        return;
+        bar.classList.add('hidden');
       }
-
-      textEl.textContent = text;
-      barEl.classList.remove('hidden');
     }
 
     function updateLastUpdatedUI() {
-      const state = Store.getState();
       const subtitleEl = document.getElementById('header-subtitle');
       if (!subtitleEl) return;
+      const formatted = formatLastUpdatedText(Store.getState().settings.lastUpdatedAt);
+      subtitleEl.textContent = formatted ? `آخر تحديث: ${formatted}` : 'تحديث مباشر للصيدليات';
+    }
 
-      const formatted = formatLastUpdatedText(state.settings.lastUpdatedAt);
-      const whCount = state.itemsByWarehouse.size;
+    function setCloudSyncIndicator(status = 'idle') {
+      const dot = document.getElementById('cloud-status-dot');
+      const icon = document.getElementById('manual-refresh-icon');
+      const btn = document.getElementById('manual-cloud-refresh-btn');
+      if (!dot) return;
 
-      if (whCount > 0) {
-        subtitleEl.textContent = `${whCount} مستودع${formatted ? ` • آخر تحديث: ${formatted}` : ''}`;
+      if (status === 'syncing') {
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping inline-block shrink-0';
+        icon?.classList.add('animate-spin');
+        if (btn) btn.disabled = true;
+      } else if (status === 'offline') {
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-rose-400 inline-block shrink-0';
+        icon?.classList.remove('animate-spin');
+        if (btn) btn.disabled = false;
       } else {
-        subtitleEl.textContent = formatted ? `آخر تحديث: ${formatted}` : 'تحديث مباشر للصيدليات';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block shrink-0';
+        icon?.classList.remove('animate-spin');
+        if (btn) btn.disabled = false;
       }
     }
 
-    function persistSettingsCache() {
+    function persistCachedSettingsSnapshot() {
       const s = Store.getState().settings;
       StorageRepo.set(LS_KEYS.CACHED_SETTINGS, {
         minOrder: s.minOrder,
@@ -4482,47 +4680,107 @@
         logoUrl: s.logoUrl,
         announcementText: s.announcementText,
         lastUpdatedAt: s.lastUpdatedAt,
+        stockUpdatedAt: s.stockUpdatedAt,
         codeMemory: s.codeMemory,
-        itemLimits: s.itemLimits
+        itemLimits: s.itemLimits,
+        stockAdjustments: s.stockAdjustments
       });
     }
 
-    function wireReactiveSubscriptions() {
-      const debouncedCartPersist = debounce((cartObj) => {
-        StorageRepo.set(LS_KEYS.CART, cartObj);
-      }, 220);
+    let isCloudSyncInFlight = false;
+    let lastCloudSyncAt = 0;
+
+    async function syncCatalogFromCloud({ showFeedback = false, forceRefresh = false } = {}) {
+      if (isCloudSyncInFlight) return;
+      const now = Date.now();
+      if (!forceRefresh && (now - lastCloudSyncAt) < 12_000) return;
+
+      isCloudSyncInFlight = true;
+      setCloudSyncIndicator('syncing');
+
+      try {
+        const stateBefore = Store.getState();
+        const cachedLastUpdatedAt = Number(stateBefore.settings.lastUpdatedAt || 0);
+        const cachedStockUpdatedAt = Number(stateBefore.settings.stockUpdatedAt || 0);
+        const hasCachedItems = stateBefore.items.length > 0;
+
+        const { settingsData, cloudItems, latestChunkTime, skippedChunks, stockChanged } = await FirebaseRepo.fetchInitialData({
+          checkOnlyTimestamp: !forceRefresh,
+          cachedLastUpdatedAt,
+          cachedStockUpdatedAt,
+          hasCachedItems,
+          timeoutMs: 14000
+        });
+
+        let resolvedLastUpdated = cachedLastUpdatedAt;
+        if (settingsData) {
+          resolvedLastUpdated = settingsData.lastUpdatedAt || latestChunkTime || cachedLastUpdatedAt;
+          Store.dispatch({
+            type: 'MERGE_SETTINGS',
+            patch: { ...settingsData, lastUpdatedAt: resolvedLastUpdated },
+            reapplyRules: Boolean(skippedChunks)
+          });
+        } else if (latestChunkTime > 0) {
+          resolvedLastUpdated = latestChunkTime;
+          Store.dispatch({ type: 'MERGE_SETTINGS', patch: { lastUpdatedAt: resolvedLastUpdated } });
+        }
+
+        if (skippedChunks) {
+          Store.dispatch({ type: 'MARK_CATALOG_LOADED' });
+          if (stockChanged) {
+            await CatalogCacheDB.setItems(Store.getState().items);
+            CartActions.clampCartToAvailableStock();
+            StoreView.render();
+            CartSheetView.updateBottomBar();
+          }
+          persistCachedSettingsSnapshot();
+          if (showFeedback) {
+            showToast(stockChanged ? 'تم تحديث الأرصدة والكميات المتاحة فوراً ✓' : 'القائمة محدثة بأحدث نسخة من السحابة ✓', 'success');
+          }
+        } else {
+          const safeCloudItems = Array.isArray(cloudItems) ? cloudItems : [];
+          Store.dispatch({ type: 'SET_ITEMS', items: safeCloudItems, markCatalogLoaded: true });
+          await CatalogCacheDB.setItems(Store.getState().items);
+          persistCachedSettingsSnapshot();
+          CartActions.clampCartToAvailableStock();
+
+          if (showFeedback) {
+            showToast(`تم تحديث القائمة بنجاح (${safeCloudItems.length} صنف)`, 'success');
+          }
+        }
+
+        lastCloudSyncAt = Date.now();
+        setCloudSyncIndicator('idle');
+      } catch (err) {
+        console.warn('Cloud sync warning:', err);
+        setCloudSyncIndicator('offline');
+        if (showFeedback) {
+          showToast('تعذر الاتصال بالسحابة حالياً، يتم عرض النسخة المحفوظة في جهازك', 'error');
+        }
+      } finally {
+        isCloudSyncInFlight = false;
+        document.getElementById('initial-loader')?.classList.add('hidden');
+      }
+    }
+
+    function wireStoreSubscribers() {
+      const persistCartDebounced = debounce((cart) => {
+        StorageRepo.set(LS_KEYS.CART, cart);
+      }, 250);
 
       Store.subscribe('items', () => {
-        updateLastUpdatedUI();
         StoreView.render();
         CartSheetView.updateBottomBar();
-        if (!document.getElementById('view-admin').classList.contains('hidden')) {
-          AdminView.updateStatsBar();
-          AdminView.updateItemLimitsUI();
-          AdminView.renderItemsList();
-        }
+        if (CartSheetView.isSheetOpen()) CartSheetView.renderSheetItems();
       });
 
-      Store.subscribe('cart', (state, { changedItemId, fx }) => {
-        debouncedCartPersist(state.cart);
-        StoreView.syncCartChange(changedItemId, fx);
-        CartSheetView.updateBottomBar(fx);
-        if (CartSheetView.isSheetOpen()) CartSheetView.renderSheetItems(changedItemId, fx);
+      Store.subscribe('cart', (state, payload) => {
+        persistCartDebounced(state.cart);
+        StoreView.syncCartChange(payload.changedItemId, payload.fx);
+        CartSheetView.updateBottomBar(payload.fx);
+        if (CartSheetView.isSheetOpen()) CartSheetView.renderSheetItems(payload.changedItemId, payload.fx);
         if (!document.getElementById('view-checkout').classList.contains('hidden')) {
           CheckoutView.refreshPreview();
-        }
-      });
-
-      Store.subscribe('settings', () => {
-        persistSettingsCache();
-        updateHeaderLogoUI();
-        updateAnnouncementBarUI();
-        updateLastUpdatedUI();
-        CartSheetView.updateBottomBar();
-        if (!document.getElementById('view-admin').classList.contains('hidden')) {
-          AdminView.updateStatsBar();
-          AdminView.updateLogoPreviewUI();
-          AdminView.updateItemLimitsUI();
         }
       });
 
@@ -4533,112 +4791,57 @@
           StoreView.render();
         }
       });
+
+      Store.subscribe('settings', () => {
+        applyWarehouseLogoUI();
+        applyAnnouncementBarUI();
+        updateLastUpdatedUI();
+        CartSheetView.updateBottomBar();
+      });
     }
 
-    // =========================================================================
-    // 15. CLOUD SYNC CONTROLLER & BOOTSTRAP
-    // =========================================================================
-    let isCloudSyncing = false;
-    let lastCloudCheckAt = 0;
+    async function hydrateInstantCache() {
+      const savedCart = StorageRepo.get(LS_KEYS.CART, {});
+      if (savedCart && typeof savedCart === 'object') {
+        Store.dispatch({ type: 'SET_CART', cart: savedCart, changedItemId: null });
+      }
 
-    async function syncCatalogFromCloud({ showFeedback = false, forceRefresh = false } = {}) {
-      if (isCloudSyncing) return;
-      isCloudSyncing = true;
-      lastCloudCheckAt = Date.now();
+      const savedProfile = StorageRepo.get(LS_KEYS.PROFILE, {});
+      if (savedProfile && typeof savedProfile === 'object') {
+        document.getElementById('chk-requester-name').value = savedProfile.requesterName || '';
+        document.getElementById('chk-pharmacy-name').value = savedProfile.pharmacyName || '';
+        document.getElementById('chk-pharmacy-phone').value = savedProfile.phone || '';
+        document.getElementById('chk-pharmacy-area').value = savedProfile.area || '';
+      }
 
-      const refreshBtn = document.getElementById('manual-cloud-refresh-btn');
-      const refreshIcon = document.getElementById('manual-refresh-icon');
-      if (refreshBtn) refreshBtn.disabled = true;
-      if (refreshIcon) refreshIcon.classList.add('animate-spin');
+      const cachedSettings = StorageRepo.get(LS_KEYS.CACHED_SETTINGS);
+      if (cachedSettings && typeof cachedSettings === 'object') {
+        Store.dispatch({ type: 'MERGE_SETTINGS', patch: cachedSettings });
+      }
 
-      const stateBefore = Store.getState();
-      const hasExistingItems = stateBefore.items.length > 0;
-      const cachedLastUpdatedAt = Number(stateBefore.settings.lastUpdatedAt || 0);
-
-      if (!hasExistingItems) setSyncBanner(true, 'جاري تحميل أحدث الأسعار والأصناف من السحابة...');
-
-      try {
-        const { settingsData, cloudItems, latestChunkTime, skippedChunks } = await FirebaseRepo.fetchInitialData({
-          checkOnlyTimestamp: !forceRefresh && hasExistingItems,
-          cachedLastUpdatedAt,
-          hasCachedItems: hasExistingItems,
-          timeoutMs: 14000
-        });
-
-        const patch = {};
-        if (settingsData) {
-          if (settingsData.minOrder !== undefined) patch.minOrder = Number(settingsData.minOrder);
-          if (settingsData.whatsappNumber) patch.whatsappNumber = String(settingsData.whatsappNumber);
-          if (settingsData.adminUser) patch.adminUser = String(settingsData.adminUser);
-          if (settingsData.adminPass) patch.adminPass = String(settingsData.adminPass);
-          if (settingsData.logoUrl !== undefined) patch.logoUrl = String(settingsData.logoUrl || '');
-          if (settingsData.announcementText !== undefined) patch.announcementText = String(settingsData.announcementText || '');
-          if (settingsData.codeMemory) patch.codeMemory = settingsData.codeMemory;
-          if (settingsData.itemLimits) patch.itemLimits = settingsData.itemLimits;
-        }
-
-        const resolvedUpdatedAt = Math.max(
-          Number(settingsData?.lastUpdatedAt || 0),
-          Number(latestChunkTime || 0),
-          cachedLastUpdatedAt
-        );
-        if (resolvedUpdatedAt > 0) patch.lastUpdatedAt = resolvedUpdatedAt;
-
-        if (skippedChunks) {
-          Store.dispatch({ type: 'MERGE_SETTINGS', patch, reapplyRules: false });
-          Store.dispatch({ type: 'MARK_CATALOG_LOADED' });
-          document.getElementById('cloud-status-dot')?.classList.replace('bg-amber-400', 'bg-emerald-500');
-          if (showFeedback) {
-            showToast('القائمة محدّثة بالكامل بأحدث نسخة من السحابة ✓', 'success');
-          }
-          return;
-        }
-
-        Store.dispatch({ type: 'MERGE_SETTINGS', patch, reapplyRules: false });
-        Store.dispatch({ type: 'SET_ITEMS', items: cloudItems || [], markCatalogLoaded: true });
-
-        await CatalogCacheDB.setItems(Store.getState().items);
-
-        CartActions.clampCartToAvailableStock();
-        document.getElementById('cloud-status-dot')?.classList.replace('bg-amber-400', 'bg-emerald-500');
-
-        if (showFeedback) {
-          showToast(`تم تحديث القائمة بنجاح (${Store.getState().visibleItems.length} صنف متاح)`, 'success');
-        }
-      } catch (err) {
-        console.error('Cloud sync error:', err);
-        document.getElementById('cloud-status-dot')?.classList.replace('bg-emerald-500', 'bg-amber-400');
-        if (Store.getState().items.length === 0) {
-          showToast('تعذر الاتصال بقاعدة البيانات السحابية — تحقق من الإنترنت', 'error');
-        } else if (showFeedback) {
-          showToast('تعذر الاتصال بالسحابة حالياً — يتم عرض آخر نسخة محفوظة', 'error');
-        }
-      } finally {
+      const cachedItems = await CatalogCacheDB.getItems();
+      if (Array.isArray(cachedItems) && cachedItems.length > 0) {
+        Store.dispatch({ type: 'SET_ITEMS', items: cachedItems, markCatalogLoaded: false, reason: 'cache' });
         document.getElementById('initial-loader')?.classList.add('hidden');
-        setSyncBanner(false);
-        if (refreshBtn) refreshBtn.disabled = false;
-        if (refreshIcon) refreshIcon.classList.remove('animate-spin');
-        isCloudSyncing = false;
       }
     }
 
-    function bindHeaderScrollShadow() {
-      const card = document.getElementById('floating-header-card');
-      if (!card) return;
-      let ticking = false;
+    function initHeaderScrollDepth() {
+      const floatingHeaderCard = document.getElementById('floating-header-card');
+      if (!floatingHeaderCard) return;
+      let lastScrolled = false;
       window.addEventListener('scroll', () => {
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(() => {
-          card.classList.toggle('is-scrolled', window.scrollY > 14);
-          ticking = false;
-        });
+        const isScrolled = window.scrollY > 12;
+        if (isScrolled !== lastScrolled) {
+          lastScrolled = isScrolled;
+          floatingHeaderCard.classList.toggle('is-scrolled', isScrolled);
+        }
       }, { passive: true });
     }
 
-    function bindAutoCloudRefresh() {
+    function setupRealtimeRevalidation() {
       document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible' && Date.now() - lastCloudCheckAt > 45_000) {
+        if (document.visibilityState === 'visible') {
           syncCatalogFromCloud({ showFeedback: false, forceRefresh: false });
         }
       });
@@ -4648,72 +4851,41 @@
       });
 
       setInterval(() => {
-        if (document.visibilityState === 'visible' && navigator.onLine !== false) {
+        if (document.visibilityState === 'visible' && navigator.onLine) {
           syncCatalogFromCloud({ showFeedback: false, forceRefresh: false });
         }
-      }, 3 * 60 * 1000);
+      }, 90_000);
     }
 
-    async function bootstrapApplication() {
-      const savedCart = StorageRepo.get(LS_KEYS.CART, {});
-      if (savedCart && typeof savedCart === 'object') {
-        Store.dispatch({ type: 'SET_CART', cart: savedCart, changedItemId: null });
-      }
-
-      const cachedSettings = StorageRepo.get(LS_KEYS.CACHED_SETTINGS);
-      if (cachedSettings && typeof cachedSettings === 'object') {
-        Store.dispatch({ type: 'MERGE_SETTINGS', patch: cachedSettings, reapplyRules: false });
-      }
-
-      const savedProfile = StorageRepo.get(LS_KEYS.PROFILE);
-      if (savedProfile) {
-        document.getElementById('chk-requester-name').value = savedProfile.requesterName || '';
-        document.getElementById('chk-pharmacy-name').value = savedProfile.pharmacyName || '';
-        document.getElementById('chk-pharmacy-phone').value = savedProfile.phone || '';
-        document.getElementById('chk-pharmacy-area').value = savedProfile.area || '';
-      }
-
-      NavigationHistory.init();
+    async function bootstrap() {
+      wireStoreSubscribers();
       StoreView.bindDelegatedListeners();
       CartSheetView.bindDelegatedListeners();
       CheckoutView.bindDelegatedListeners();
       AdminView.bindDelegatedListeners();
-      wireReactiveSubscriptions();
-      bindHeaderScrollShadow();
-      bindAutoCloudRefresh();
+      NavigationHistory.init();
+      initHeaderScrollDepth();
 
-      updateHeaderLogoUI();
-      updateAnnouncementBarUI();
-      updateLastUpdatedUI();
+      await hydrateInstantCache();
+
       CheckoutView.checkRestoreBanner();
       CartSheetView.updateBottomBar();
+      applyWarehouseLogoUI();
+      applyAnnouncementBarUI();
+      updateLastUpdatedUI();
 
-      // إقلاع فوري من ذاكرة IndexedDB في أجزاء من الثانية قبل اكتمال طلب الشبكة
-      const cachedItems = await CatalogCacheDB.getItems();
-      if (Array.isArray(cachedItems) && cachedItems.length > 0) {
-        Store.dispatch({ type: 'SET_ITEMS', items: cachedItems, markCatalogLoaded: false });
-        document.getElementById('initial-loader')?.classList.add('hidden');
-      }
+      await syncCatalogFromCloud({ showFeedback: false, forceRefresh: false });
+      setupRealtimeRevalidation();
 
-      // 1. جلب بيانات الكتالوج فوراً وبشكل مستقل
-      syncCatalogFromCloud({ showFeedback: false, forceRefresh: false });
-
-      // 2. مراقبة حالة تسجيل الدخول بشكل منفصل في الخلفية
       FirebaseRepo.observeAuth((user) => {
-        Store.dispatch({
-          type: 'SET_AUTH',
-          isAdminAuthenticated: Boolean(user),
-          adminEmail: user?.email || ''
-        });
         if (user) {
+          Store.dispatch({ type: 'SET_AUTH', isAdminAuthenticated: true, adminEmail: user.email || '' });
           document.getElementById('firebase-permission-alert')?.classList.add('hidden');
-          const emailBadge = document.getElementById('admin-auth-email-badge');
-          if (emailBadge) emailBadge.textContent = user.email || 'Firebase Auth';
         }
-      }).catch(err => console.warn('Auth listener skipped:', err));
+      }).catch(() => {});
     }
 
-    bootstrapApplication();
+    bootstrap();
   </script>
 </body>
 </html>
