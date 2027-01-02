@@ -906,7 +906,7 @@
         </div>
 
         <div class="pt-2 border-t border-slate-200/70 overflow-x-auto no-scrollbar">
-          <div id="filter-tabs-bar" class="relative flex items-center justify-start gap-2 min-w-full">
+          <div id="filter-tabs-bar" class="relative flex items-center justify-between gap-2 min-w-full">
             <span id="filter-sliding-indicator" aria-hidden="true" class="filter-sliding-pill bg-[#0F294A] shadow-xs"></span>
 
             <div class="relative z-10 flex items-center gap-1.5 shrink-0">
@@ -917,11 +917,12 @@
                 <span>⚡ Flash Sale</span>
                 <span id="count-flash-items" class="bg-amber-200/90 text-amber-950 px-1.5 rounded-full text-[10.5px]">0</span>
               </button>
-              <button type="button" id="filter-btn-new" data-action="set-filter" data-filter="new" class="touch-fast btn-tactile shrink-0 h-8 px-3.5 rounded-full text-xs font-extrabold transition-colors border bg-sky-50/90 text-sky-900 border-sky-300/90 hover:bg-sky-100/80 flex items-center gap-1 whitespace-nowrap">
-                <span>NEW</span>
-                <span id="count-new-items" class="bg-sky-200/90 text-sky-950 px-1.5 rounded-full text-[10.5px]">0</span>
-              </button>
             </div>
+
+            <button type="button" id="filter-btn-cart" data-action="set-filter" data-filter="cart" title="الأصناف المختارة في السلة" class="touch-fast btn-tactile relative z-10 shrink-0 h-8 flex items-center gap-1.5 px-3 rounded-full text-xs font-extrabold transition-colors border bg-white/90 text-slate-700 border-slate-200">
+              <span class="w-5 h-5 rounded-full bg-slate-100 text-[#0F294A] flex items-center justify-center text-[11px] font-black font-en" id="pill-cart-count">0</span>
+              <span>المختارة</span>
+            </button>
           </div>
         </div>
       </div>
@@ -1250,7 +1251,7 @@
               <span class="w-5 h-5 rounded-full bg-[#0F294A] text-white text-[10px] font-black flex items-center justify-center">1</span>
               <h3 class="text-xs font-extrabold text-gray-900">استيراد قائمة الأصناف الرئيسية من ملف Excel</h3>
             </div>
-            <p class="text-[11px] text-gray-500 mt-0.5">يقرأ السعر، البونص، الضريبة، وعمود المتوفر تلقائياً، ويعتمد أرصدة Excel الجديدة مع الحفاظ على Flash Sale وNEW وحدود الأصناف.</p>
+            <p class="text-[11px] text-gray-500 mt-0.5">يقرأ السعر، البونص، الضريبة، وعمود المتوفر تلقائياً، ويعتمد أرصدة Excel الجديدة مع الحفاظ على Flash Sale وحدود الأصناف.</p>
           </div>
           <div class="flex items-center gap-1.5">
             <button type="button" data-action="download-template" data-template="items" class="touch-fast btn-tactile px-2.5 py-1.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 text-[11px] font-bold border border-gray-200">
@@ -1263,7 +1264,7 @@
         </div>
 
         <div id="confirm-clear-box" class="hidden bg-rose-50 border border-rose-300 rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2">
-          <p class="text-[11px] font-bold text-rose-900">هل أنت متأكد من حذف جميع الأصناف الحالية من السحابة؟ (ستبقى ذاكرة Flash Sale وNEW وحدود الأصناف محفوظة بالكود)</p>
+          <p class="text-[11px] font-bold text-rose-900">هل أنت متأكد من حذف جميع الأصناف الحالية من السحابة؟ (ستبقى ذاكرة Flash Sale وحدود الأصناف محفوظة بالكود)</p>
           <div class="flex items-center gap-1.5">
             <button type="button" data-action="execute-clear-items" class="touch-fast btn-tactile px-3 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-bold">نعم، احذف القائمة</button>
             <button type="button" data-action="hide-confirm-clear-items" class="touch-fast btn-tactile px-3 py-1 rounded-lg bg-white text-gray-700 text-[11px] font-bold border border-gray-300">إلغاء</button>
@@ -1366,7 +1367,7 @@
     <div id="admin-tab-items" class="hidden space-y-3">
       <div class="bg-white rounded-2xl border border-gray-200 p-3 shadow-sm space-y-2">
         <div class="flex gap-2">
-          <input id="admin-item-search" type="text" placeholder="ابحث بالكود أو الاسم لتعديل Flash Sale أو NEW أو الإخفاء..." data-action="admin-item-search" class="flex-1 bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-xs outline-none focus:border-[#0F294A]" />
+          <input id="admin-item-search" type="text" placeholder="ابحث بالكود أو الاسم لتعديل Flash Sale أو الإخفاء..." data-action="admin-item-search" class="flex-1 bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-xs outline-none focus:border-[#0F294A]" />
           <button type="button" data-action="save-code-memory" class="touch-fast btn-tactile px-3.5 py-2 rounded-xl bg-[#0F294A] hover:bg-[#1E3A8A] text-white text-[11px] font-extrabold shrink-0 shadow-2xs">
             حفظ التعديلات
           </button>
@@ -1532,7 +1533,6 @@
     } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
     const Domain = (() => {
-      const NEW_DURATION_MS = 30 * 24 * 60 * 60 * 1000;
       const round3 = (n) => Math.round((Number(n || 0) + Number.EPSILON) * 1000) / 1000;
       const formatJOD = (val) => Number(val || 0).toFixed(3);
       const normalizeCodeKey = (val) => String(val ?? '').trim().replace(/\.0$/, '');
@@ -1590,68 +1590,7 @@
         return { limit: null, reason: null, stock: null, maxOrderQty: null };
       }
 
-      function isNewRuleActive(rule, nowTs = Date.now()) {
-        if (!rule) return false;
-        if (rule.newSource === 'manual' || rule.newSource === 'automatic') {
-          const until = Number(rule.newUntil || 0);
-          return until > nowTs;
-        }
-        return false;
-      }
-
-      function isItemVisiblyNew(item, nowTs = Date.now()) {
-        if (!item || !item.isNewActive) return false;
-        if ((item.newSource === 'manual' || item.newSource === 'automatic') && !(Number(item.newUntil || 0) > nowTs)) return false;
-        const stock = normalizeStockValue(item.stock);
-        if (stock !== null && stock <= 0) return false;
-        return true;
-      }
-
-      function computeNextCodeMemoryForImport(oldItems = [], newItems = [], currentCodeMemory = {}, nowTs = Date.now()) {
-        const nextMemory = { ...(currentCodeMemory || {}) };
-        const oldByKey = new Map();
-        for (const it of oldItems) {
-          const key = getWarehouseCodeKey(it.code, it.warehouse);
-          if (!oldByKey.has(key)) oldByKey.set(key, it);
-        }
-
-        const newUntilTs = nowTs + NEW_DURATION_MS;
-        let newlyMarkedCount = 0;
-
-        for (const newItem of newItems) {
-          const key = getWarehouseCodeKey(newItem.code, newItem.warehouse);
-          const newStock = normalizeStockValue(newItem.baseStock !== undefined ? newItem.baseStock : newItem.stock);
-          const oldItem = oldByKey.get(key);
-          const existingRule = nextMemory[key] ? { ...nextMemory[key] } : {};
-
-          // لا نلمس NEW اليدوية عند الاستيراد
-          if (existingRule.newSource === 'manual') continue;
-
-          let qualified = false;
-          if (!oldItem) {
-            // القاعدة الأولى: صنف جديد كلياً بكمية أكبر من صفر
-            if (newStock !== null && newStock > 0) qualified = true;
-          } else {
-            // القاعدة الثانية: صنف كان شحيحاً (15 أو أقل) وزادت الكمية الخام بأكثر من 20
-            const oldStock = normalizeStockValue(oldItem.baseStock !== undefined ? oldItem.baseStock : oldItem.stock);
-            if (oldStock !== null && newStock !== null && oldStock <= 15 && (newStock - oldStock) > 20) {
-              qualified = true;
-            }
-          }
-
-          if (qualified) {
-            existingRule.newSource = 'automatic';
-            existingRule.newUntil = newUntilTs;
-            nextMemory[key] = existingRule;
-            newlyMarkedCount++;
-          }
-        }
-
-        return { nextMemory, newlyMarkedCount };
-      }
-
       function applyCodeMemoryToItems(rawItems, codeMemory = {}, itemLimits = {}, stockAdjustments = {}) {
-        const nowTs = Date.now();
         return rawItems.map(item => {
           const cleanCode = normalizeCodeKey(item.code);
           const whCodeKey = getWarehouseCodeKey(cleanCode, item.warehouse);
@@ -1660,9 +1599,6 @@
           const baseStock = normalizeStockValue(item.baseStock !== undefined ? item.baseStock : item.stock);
           const deductedQty = Math.max(0, Math.floor(Number(stockAdjustments[whCodeKey] || 0)));
           const effectiveStock = baseStock !== null ? Math.max(0, baseStock - deductedQty) : null;
-          const newSource = rule.newSource || null;
-          const newUntil = rule.newUntil ? Number(rule.newUntil) : 0;
-          const isNewActive = isNewRuleActive(rule, nowTs);
 
           return {
             ...item,
@@ -1672,9 +1608,6 @@
             stock: effectiveStock,
             isFlashSale: rule.isFlashSale !== undefined ? Boolean(rule.isFlashSale) : Boolean(item.isFlashSale),
             isHidden: rule.isHidden !== undefined ? Boolean(rule.isHidden) : Boolean(item.isHidden),
-            newSource,
-            newUntil,
-            isNewActive,
             maxOrderQty: (limitRule.maxQty && Number(limitRule.maxQty) > 0) ? Math.floor(Number(limitRule.maxQty)) : null,
             minOrderAmount: (limitRule.minOrderAmount && Number(limitRule.minOrderAmount) > 0) ? round3(limitRule.minOrderAmount) : null
           };
@@ -1711,10 +1644,10 @@
       }
 
       return {
-        NEW_DURATION_MS, round3, formatJOD, normalizeCodeKey, getWarehouseCodeKey, normalizeTaxPercent,
+        round3, formatJOD, normalizeCodeKey, getWarehouseCodeKey, normalizeTaxPercent,
         normalizeStockValue, extractNumeric, excelSerialToExpiry, calcLineBreakdown,
-        getEffectiveMaxQty, isNewRuleActive, isItemVisiblyNew, computeNextCodeMemoryForImport,
-        applyCodeMemoryToItems, buildDeterministicItemId, getProgressGradientColor, sanitizeImageUrl
+        getEffectiveMaxQty, applyCodeMemoryToItems, buildDeterministicItemId,
+        getProgressGradientColor, sanitizeImageUrl
       };
     })();
 
@@ -1772,11 +1705,10 @@
       function selectFilteredItems(state) {
         const q = state.ui.searchQuery.trim().toLowerCase();
         const filter = state.ui.quickFilter;
-        const nowTs = Date.now();
         let list = state.visibleItems;
 
         if (filter === 'flash') list = list.filter(it => it.isFlashSale);
-        else if (filter === 'new') list = list.filter(it => Domain.isItemVisiblyNew(it, nowTs));
+        else if (filter === 'cart') list = list.filter(it => (state.cart[it.id] || 0) > 0);
 
         if (q !== '') {
           list = list.filter(it =>
@@ -1800,7 +1732,7 @@
           codeMemory: {}, itemLimits: {}, stockAdjustments: {}, welcomeAdsMeta: null
         },
         items: [], itemsById: new Map(), itemsByCode: new Map(), itemsByWarehouse: new Map(),
-        visibleItems: [], flashItemsCount: 0, newItemsCount: 0, isCatalogLoaded: false, cart: {},
+        visibleItems: [], flashItemsCount: 0, isCatalogLoaded: false, cart: {},
         ui: { searchQuery: '', quickFilter: 'all', openWarehouse: null },
         auth: { isAdminAuthenticated: false, adminEmail: '' },
         admin: { activeTab: 'excel', pendingImportItems: [], pendingLimitsMap: {}, suspendedRows: [], recentOrders: [] }
@@ -1815,9 +1747,7 @@
         const byCode = new Map();
         const byWarehouse = new Map();
         const visible = [];
-        const nowTs = Date.now();
         let flashCount = 0;
-        let newCount = 0;
 
         for (const item of state.items) {
           byId.set(item.id, item);
@@ -1827,7 +1757,6 @@
           if (!item.isHidden) {
             visible.push(item);
             if (item.isFlashSale) flashCount++;
-            if (Domain.isItemVisiblyNew(item, nowTs)) newCount++;
             const wh = item.warehouse || 'مستودع عام';
             if (!byWarehouse.has(wh)) byWarehouse.set(wh, []);
             byWarehouse.get(wh).push(item);
@@ -1839,7 +1768,6 @@
         state.itemsByWarehouse = byWarehouse;
         state.visibleItems = visible;
         state.flashItemsCount = flashCount;
-        state.newItemsCount = newCount;
       }
 
       function dispatch(action) {
@@ -2727,7 +2655,6 @@
         const reachedMax = effectiveMax !== null && qty >= effectiveMax;
         const isLastUnit = qty === 1;
         const hasStagger = staggerIndex >= 0 && staggerIndex < STAGGER_LIMIT;
-        const isVisiblyNew = Domain.isItemVisiblyNew(item);
         const stockBadgeHTML = (stock !== null && stock <= 0) ? `<span class="text-[9.5px] font-extrabold px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200">غير متوفر</span>` : '';
         const minOrderBadgeHTML = (item.minOrderAmount && item.minOrderAmount > 0) ? `<span class="order-limit-badge-highlight text-[10px] font-black px-2 py-0.5 rounded-full inline-flex items-center gap-1">حد الطلبية: ${Domain.formatJOD(item.minOrderAmount)} د</span>` : '';
         return `
@@ -2738,7 +2665,6 @@
                 <div class="flex flex-wrap items-center gap-1 mb-1">
                   <span class="font-en text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-slate-100 text-[#0F294A] shrink-0">#${escapeHtml(item.code)}</span>
                   ${item.isFlashSale ? `<span class="text-[9.5px] font-black px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-950 border border-amber-400 shrink-0">⚡ Flash Sale</span>` : ''}
-                  ${isVisiblyNew ? `<span class="text-[9.5px] font-black px-1.5 py-0.5 rounded-full bg-sky-100 text-sky-900 border border-sky-400 shrink-0">NEW</span>` : ''}
                   ${stockBadgeHTML}
                   ${minOrderBadgeHTML}
                   ${showWarehouseBadge ? `<span class="text-[9.5px] font-bold px-2 py-0.5 rounded-lg bg-blue-50 text-[#0F294A] border border-blue-200 leading-normal break-words max-w-full">${escapeHtml(item.warehouse)}</span>` : ''}
@@ -2847,7 +2773,7 @@
         indicator.style.width = `${btnRect.width}px`;
         indicator.style.transform = `translate3d(${(btnRect.left - barRect.left) + bar.scrollLeft}px, 0, 0)`;
         indicator.className = filter === 'flash' ? 'filter-sliding-pill bg-amber-500 shadow-xs ring-2 ring-amber-400/35'
-          : filter === 'new' ? 'filter-sliding-pill bg-sky-500 shadow-xs ring-2 ring-sky-400/35'
+          : filter === 'cart' ? 'filter-sliding-pill bg-[#D97706] shadow-xs ring-2 ring-amber-400/35'
           : 'filter-sliding-pill bg-[#0F294A] shadow-xs';
       }
 
@@ -2855,8 +2781,6 @@
         const filter = state.ui.quickFilter;
         document.getElementById('count-all-warehouses').textContent = state.itemsByWarehouse.size;
         document.getElementById('count-flash-items').textContent = state.flashItemsCount;
-        const newCountEl = document.getElementById('count-new-items');
-        if (newCountEl) newCountEl.textContent = state.newItemsCount;
         document.getElementById('filter-btn-all').className = filter === 'all'
           ? 'touch-fast btn-tactile shrink-0 h-8 px-3.5 rounded-full text-xs font-bold transition-colors border bg-transparent text-white border-transparent flex items-center whitespace-nowrap'
           : 'touch-fast btn-tactile shrink-0 h-8 px-3.5 rounded-full text-xs font-extrabold transition-colors border bg-slate-100/85 text-[#0F294A] border-[#0F294A]/25 hover:bg-slate-200/70 flex items-center whitespace-nowrap';
@@ -2865,13 +2789,21 @@
           : 'touch-fast btn-tactile shrink-0 h-8 px-3.5 rounded-full text-xs font-extrabold transition-colors border bg-amber-50/90 text-amber-900 border-amber-400/80 hover:bg-amber-100/80 flex items-center gap-1 whitespace-nowrap';
         const flashBadge = document.getElementById('count-flash-items');
         if (flashBadge) flashBadge.className = filter === 'flash' ? 'bg-white/25 text-white px-1.5 rounded-full text-[10.5px] transition-colors' : 'bg-amber-200/90 text-amber-950 px-1.5 rounded-full text-[10.5px] transition-colors';
-        const newBtn = document.getElementById('filter-btn-new');
-        if (newBtn) {
-          newBtn.className = filter === 'new'
-            ? 'touch-fast btn-tactile shrink-0 h-8 px-3.5 rounded-full text-xs font-extrabold transition-colors border bg-transparent text-white border-transparent flex items-center gap-1 whitespace-nowrap'
-            : 'touch-fast btn-tactile shrink-0 h-8 px-3.5 rounded-full text-xs font-extrabold transition-colors border bg-sky-50/90 text-sky-900 border-sky-400/80 hover:bg-sky-100/80 flex items-center gap-1 whitespace-nowrap';
+        const cartCount = Object.values(state.cart).filter(q => q > 0).length;
+        const pillBtn = document.getElementById('filter-btn-cart');
+        const pillCount = document.getElementById('pill-cart-count');
+        if (pillBtn && pillCount) {
+          if (filter === 'cart') {
+            pillBtn.className = 'touch-fast btn-tactile relative z-10 shrink-0 h-8 flex items-center gap-1.5 px-3 rounded-full text-xs font-extrabold transition-colors border bg-transparent text-white border-transparent';
+            pillCount.className = 'w-5 h-5 rounded-full bg-white text-[#0F294A] flex items-center justify-center text-[11px] font-black font-en';
+          } else if (cartCount > 0) {
+            pillBtn.className = 'touch-fast btn-tactile relative z-10 shrink-0 h-8 flex items-center gap-1.5 px-3 rounded-full text-xs font-extrabold transition-colors border bg-amber-50/95 text-amber-950 border-amber-400 badge-orange-glow';
+            pillCount.className = 'w-5 h-5 rounded-full bg-[#D97706] text-white flex items-center justify-center text-[11px] font-black font-en';
+          } else {
+            pillBtn.className = 'touch-fast btn-tactile relative z-10 shrink-0 h-8 flex items-center gap-1.5 px-3 rounded-full text-xs font-extrabold transition-colors border bg-white/90 text-slate-700 border-slate-200';
+            pillCount.className = 'w-5 h-5 rounded-full bg-slate-100 text-[#0F294A] flex items-center justify-center text-[11px] font-black font-en';
+          }
         }
-        if (newCountEl) newCountEl.className = filter === 'new' ? 'bg-white/25 text-white px-1.5 rounded-full text-[10.5px] transition-colors' : 'bg-sky-200/90 text-sky-950 px-1.5 rounded-full text-[10.5px] transition-colors';
         requestAnimationFrame(() => positionFilterSlider(filter));
       }
 
@@ -2920,7 +2852,7 @@
 
       function syncCartChange(changedItemId, fx = null) {
         const state = Store.getState();
-        if (!changedItemId) { render(); return; }
+        if (!changedItemId || (state.ui.quickFilter === 'cart' && !(state.cart[changedItemId] > 0))) { render(); return; }
         const item = state.itemsById.get(changedItemId); if (!item) return;
         document.querySelectorAll('[data-item-card]').forEach(cardEl => { if (cardEl.dataset.itemCard === changedItemId) cardEl.outerHTML = renderItemCardHTML(item, cardEl.dataset.showWh === '1', -1); });
         if (fx) {
@@ -3057,6 +2989,20 @@
         const justReachedThreshold = isMinOrderMet && !wasMinOrderMet && fx !== null;
         wasMinOrderMet = isMinOrderMet;
         const filter = state.ui.quickFilter;
+        const pillBtn = document.getElementById('filter-btn-cart');
+        const pillCount = document.getElementById('pill-cart-count');
+        const prevPillCount = pillCount.textContent; pillCount.textContent = count;
+        if (prevPillCount !== String(count)) { pillCount.classList.remove('skiper-pill-flip'); void pillCount.offsetWidth; pillCount.classList.add('skiper-pill-flip'); }
+        if (filter === 'cart') {
+          pillBtn.className = 'touch-fast btn-tactile relative z-10 shrink-0 h-8 flex items-center gap-1.5 px-3 rounded-full text-xs font-extrabold transition-colors border bg-transparent text-white border-transparent';
+          pillCount.className = 'w-5 h-5 rounded-full bg-white text-[#0F294A] flex items-center justify-center text-[11px] font-black font-en';
+        } else if (count > 0) {
+          pillBtn.className = 'touch-fast btn-tactile relative z-10 shrink-0 h-8 flex items-center gap-1.5 px-3 rounded-full text-xs font-extrabold transition-colors border bg-amber-50/95 text-amber-950 border-amber-400 badge-orange-glow';
+          pillCount.className = 'w-5 h-5 rounded-full bg-[#D97706] text-white flex items-center justify-center text-[11px] font-black font-en';
+        } else {
+          pillBtn.className = 'touch-fast btn-tactile relative z-10 shrink-0 h-8 flex items-center gap-1.5 px-3 rounded-full text-xs font-extrabold transition-colors border bg-white/90 text-slate-700 border-slate-200';
+          pillCount.className = 'w-5 h-5 rounded-full bg-slate-100 text-[#0F294A] flex items-center justify-center text-[11px] font-black font-en';
+        }
         requestAnimationFrame(() => StoreView.positionFilterSlider(filter));
         const totalEl = document.getElementById('bottom-total-amount');
         if (fx !== null) MicroFX.animateNumberTicker(totalEl, totalAmount, 3); else if (totalEl) totalEl.textContent = Domain.formatJOD(totalAmount);
@@ -3246,1109 +3192,1076 @@
           if (idx < lines.length - 1) text += `──────────────\n`;
         });
         text += `──────────────\n• *عدد الأصناف:* ${count}\n`;
-        if (totalTaxAmount > 0) text += `• *المجموع قبل الضريبة:* ${Domain.formatJOD(subtotalAmount)} د.أ\n• *إجمالي الضريبة:* ${Domain.formatJOD(totalTaxAmount)} د.أ\n`;
-        text += `• *الإجمالي النهائي المستحق:* ${Domain.formatJOD(totalAmount)} د.أ\n`;
+        if (totalTaxAmount > 0) text += `• *المجموع قبل الضريبة:* ${Domain.formatJOD(subtotalAmount)} د.أ\n• *إجمالي الضريبة:* ${Domain.formatJOD(totalTaxAmount)} د.أ\n• *الإجمالي النهائي (شامل الضريبة):* ${Domain.formatJOD(totalAmount)} د.أ\n`;
+        else text += `• *الإجمالي النهائي:* ${Domain.formatJOD(totalAmount)} د.أ\n`;
         if (notes) text += `• *ملاحظات:* ${notes}\n`;
         return text;
       }
-      function updateLinks() {
-        const msgText = buildWhatsAppOrderText();
-        const waNumber = String(Store.getState().settings.whatsappNumber || '962790000000').replace(/[^\d]/g, '');
-        document.getElementById('step2-whatsapp-link').href = `https://wa.me/${waNumber}?text=${encodeURIComponent(msgText)}`;
-        document.getElementById('long-message-warning').classList.toggle('hidden', msgText.length <= 1800);
-      }
-      function open() {
-        const { lines, subtotalAmount, totalTaxAmount, totalAmount, count } = Selectors.selectCartSummary(Store.getState());
-        document.getElementById('view-store').classList.add('hidden');
-        document.getElementById('view-checkout').classList.remove('hidden');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        const profile = StorageRepo.get(LS_KEYS.PROFILE);
-        if (profile) {
-          document.getElementById('chk-requester-name').value = profile.requesterName || '';
-          document.getElementById('chk-pharmacy-name').value = profile.pharmacyName || '';
-          document.getElementById('chk-pharmacy-phone').value = profile.phone || '';
-          document.getElementById('chk-pharmacy-area').value = profile.area || '';
-        }
+      function refreshPreview() {
+        const state = Store.getState();
+        const { lines, subtotalAmount, totalTaxAmount, totalAmount, count } = Selectors.selectCartSummary(state);
         document.getElementById('chk-items-count').textContent = count;
         document.getElementById('chk-items-total').textContent = `${Domain.formatJOD(totalAmount)} د.أ`;
         document.getElementById('chk-subtotal-amount').textContent = `${Domain.formatJOD(subtotalAmount)} د.أ`;
         document.getElementById('chk-tax-amount').textContent = `${Domain.formatJOD(totalTaxAmount)} د.أ`;
         document.getElementById('chk-grand-total-amount').textContent = `${Domain.formatJOD(totalAmount)} د.أ`;
-        document.getElementById('chk-items-summary').innerHTML = lines.map(l => `
-          <div class="py-2 flex items-center justify-between gap-2"><div class="min-w-0 flex-1"><p class="font-en font-bold text-gray-800 truncate" dir="ltr" style="text-align:right">${escapeHtml(l.name)}</p><p class="text-[10px] text-gray-500">كمية: ${l.qty} • سعر: ${Domain.formatJOD(l.price)} • بونص: ${l.bonus}% • ضريبة: ${l.taxRate}%</p></div><span class="font-extrabold text-[#0F294A] shrink-0">${Domain.formatJOD(l.lineTotal)} د</span></div>`).join('');
-        updateLinks(); NavigationHistory.pushLayer('checkout');
+        document.getElementById('chk-items-summary').innerHTML = lines.map(l => `<div class="py-1.5 flex items-center justify-between gap-2"><div class="min-w-0"><p class="font-en font-bold text-gray-900 truncate" dir="ltr" style="text-align:right">${escapeHtml(l.name)}</p><p class="text-[10.5px] text-gray-500">كود: ${escapeHtml(l.code)} | الكمية: ${l.qty} | بونص: ${l.bonus}%${l.taxRate > 0 ? ` | ضريبة: ${l.taxRate}%` : ''}</p></div><span class="font-black text-[#0F294A] shrink-0">${Domain.formatJOD(l.lineTotal)} د</span></div>`).join('');
+        const msgText = buildWhatsAppOrderText();
+        document.getElementById('long-message-warning').classList.toggle('hidden', msgText.length <= 1800);
+        document.getElementById('step2-whatsapp-link').href = `https://wa.me/${String(state.settings.whatsappNumber || '962790000000').replace(/\D/g, '')}?text=${encodeURIComponent(msgText)}`;
       }
-      function backToStore(skipHistory = false) {
-        NavigationHistory.removeLayer('checkout', skipHistory);
+      function syncCopyToClipboard(text) {
+        const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        try { document.execCommand('copy'); } catch {} document.body.removeChild(ta);
+        navigator.clipboard?.writeText?.(text).catch(() => {});
+      }
+      function open() {
+        CartActions.clampCartToAvailableStock();
+        const { totalAmount, count, effectiveMinOrder, isMinOrderMet } = Selectors.selectCartSummary(Store.getState());
+        if (count === 0) { showToast('السلة فارغة', 'error'); return; }
+        if (!isMinOrderMet) { showToast(`الحد الأدنى المطلوب هو ${Domain.formatJOD(effectiveMinOrder)} د.أ (متبقي ${Domain.formatJOD(effectiveMinOrder - totalAmount)} د.أ)`, 'error'); return; }
+        applyWarehouseLogoUI();
+        document.getElementById('view-store').classList.add('hidden');
+        document.getElementById('view-checkout').classList.remove('hidden');
+        NavigationHistory.pushLayer('checkout');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        refreshPreview();
+      }
+      function backToStore() {
         document.getElementById('view-checkout').classList.add('hidden');
         document.getElementById('view-store').classList.remove('hidden');
+        NavigationHistory.removeLayer('checkout'); StoreView.render();
       }
-      function validatePharmacyInfo() {
-        const requesterName = document.getElementById('chk-requester-name').value.trim();
-        const pharmacyName = document.getElementById('chk-pharmacy-name').value.trim();
-        const pharmacyPhone = document.getElementById('chk-pharmacy-phone').value.trim();
-        if (!requesterName) { showToast('يرجى إدخال اسم منفذ الطلب', 'error'); document.getElementById('chk-requester-name').focus(); return false; }
-        if (!pharmacyName) { showToast('يرجى إدخال اسم الصيدلية', 'error'); document.getElementById('chk-pharmacy-name').focus(); return false; }
-        if (!pharmacyPhone) { showToast('يرجى إدخال رقم الهاتف / الواتساب', 'error'); document.getElementById('chk-pharmacy-phone').focus(); return false; }
-        return true;
+      function checkRestoreBanner() {
+        const data = StorageRepo.get(LS_KEYS.LAST_ORDER);
+        if (data?.cart && Object.keys(data.cart).length > 0) {
+          document.getElementById('restore-order-meta').textContent = `طلب بـ ${data.count} أصناف (${Domain.formatJOD(data.totalAmount)} د.أ) • حُفظ الساعة ${data.savedAt}`;
+          document.getElementById('restore-order-banner').classList.remove('hidden');
+        }
       }
       function bindDelegatedListeners() {
         const viewEl = document.getElementById('view-checkout');
-        viewEl.addEventListener('pointerdown', (event) => {
-          const tactileEl = event.target.closest('.btn-tactile');
-          if (tactileEl && !tactileEl.disabled) { MicroFX.pulseTactileButton(tactileEl); MicroFX.spawnTouchRipple(tactileEl, event.clientX, event.clientY); MicroFX.triggerHaptic(14); }
-        }, { passive: true });
         viewEl.addEventListener('input', (event) => {
-          if (event.target.dataset.action === 'profile-input') { savePharmacyProfile(); updateLinks(); }
-          else if (event.target.dataset.action === 'notes-input') updateLinks();
+          if (event.target.dataset.action === 'profile-input') { savePharmacyProfile(); refreshPreview(); }
+          else if (event.target.dataset.action === 'notes-input') refreshPreview();
         });
-        viewEl.addEventListener('click', async (event) => {
+        viewEl.addEventListener('click', (event) => {
           const trigger = event.target.closest('[data-action]'); if (!trigger) return;
-          if (trigger.dataset.action === 'back-to-store') backToStore();
-          else if (trigger.dataset.action === 'copy-order-step1') {
-            if (!validatePharmacyInfo()) return;
-            const msgText = buildWhatsAppOrderText();
-            try { await navigator.clipboard.writeText(msgText); }
-            catch {
-              const ta = document.createElement('textarea'); ta.value = msgText; ta.style.position = 'fixed'; ta.style.opacity = '0';
-              document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
-            }
-            const btn = document.getElementById('step1-copy-btn'); const textEl = document.getElementById('step1-copy-text');
-            btn.className = 'touch-fast btn-tactile w-full py-3 px-4 rounded-xl font-extrabold text-xs bg-emerald-700 text-white flex items-center justify-center gap-2 transition-all';
-            textEl.textContent = '✓ تم نسخ نص الطلب بنجاح! انتقل للخطوة 2';
-            showToast('تم نسخ الطلب احتياطاً — اضغط الآن على الخطوة 2 لفتح واتساب', 'success');
+          if (trigger.dataset.action === 'back-to-store') { backToStore(); return; }
+          const requesterName = document.getElementById('chk-requester-name').value.trim();
+          const pharmacyName = document.getElementById('chk-pharmacy-name').value.trim();
+          const pharmacyPhone = document.getElementById('chk-pharmacy-phone').value.trim();
+          if (trigger.dataset.action === 'copy-order-step1') {
+            if (!requesterName || !pharmacyName || !pharmacyPhone) { showToast('يرجى إدخال اسم منفذ الطلب واسم الصيدلية ورقم الهاتف أولاً', 'error'); return; }
+            syncCopyToClipboard(buildWhatsAppOrderText());
+            document.getElementById('step1-copy-btn').className = 'touch-fast btn-tactile w-full py-3 px-4 rounded-xl font-extrabold text-xs bg-emerald-700 text-white flex items-center justify-center gap-2 transition-all';
+            document.getElementById('step1-copy-text').textContent = '✓ تم نسخ الطلب احتياطاً';
+            showToast('تم نسخ نص الطلب إلى الحافظة بنجاح', 'success');
           } else if (trigger.dataset.action === 'whatsapp-step2') {
-            if (!validatePharmacyInfo()) { event.preventDefault(); return; }
-            const state = Store.getState(); updateLinks();
-            const { lines, subtotalAmount, totalTaxAmount, totalAmount } = Selectors.selectCartSummary(state);
-            StorageRepo.set(LS_KEYS.LAST_ORDER, { cart: { ...state.cart }, totalAmount, timestamp: new Date().toISOString() });
-            const orderPayload = {
-              requesterName: document.getElementById('chk-requester-name').value.trim(),
-              pharmacyName: document.getElementById('chk-pharmacy-name').value.trim(),
-              pharmacyPhone: document.getElementById('chk-pharmacy-phone').value.trim(),
-              pharmacyArea: document.getElementById('chk-pharmacy-area').value.trim(),
-              notes: document.getElementById('chk-order-notes').value.trim(),
-              subtotalAmount, taxAmount: totalTaxAmount, totalAmount, itemsCount: lines.length,
-              items: lines.map(l => ({ id: l.id, code: l.code, name: l.name, warehouse: l.warehouse || 'مستودع عام', qty: l.qty, price: l.price, bonus: l.bonus, tax: l.taxRate, lineTotal: l.lineTotal }))
-            };
-            try { await FirebaseRepo.logOrder(orderPayload); } catch (err) { console.warn('Order log failed:', err?.message); }
-            showToast('جاري تحويلك إلى واتساب لإرسال الطلب...', 'success');
+            if (!requesterName || !pharmacyName || !pharmacyPhone) { event.preventDefault(); showToast('يرجى إدخال اسم منفذ الطلب واسم الصيدلية ورقم الهاتف قبل الإرسال', 'error'); return; }
+            savePharmacyProfile(); CartActions.clampCartToAvailableStock(); refreshPreview();
+            const state = Store.getState();
+            const { lines, subtotalAmount, totalTaxAmount, totalAmount, count } = Selectors.selectCartSummary(state);
+            const pharmacyArea = document.getElementById('chk-pharmacy-area').value.trim();
+            const notes = document.getElementById('chk-order-notes').value.trim();
+            StorageRepo.set(LS_KEYS.LAST_ORDER, { cart: { ...state.cart }, count, subtotalAmount, totalTaxAmount, totalAmount, savedAt: new Date().toLocaleTimeString('ar-JO', { hour: '2-digit', minute: '2-digit' }) });
+            FirebaseRepo.logOrder({ requesterName, pharmacyName, pharmacyPhone, pharmacyArea, notes, subtotalAmount, totalTaxAmount, totalAmount, itemsCount: count, items: lines.map(l => ({ id: l.id, code: l.code, name: l.name, warehouse: l.warehouse, qty: l.qty, price: l.price, bonus: l.bonus, tax: l.taxRate, taxAmount: l.taxAmount, lineTotal: l.lineTotal })) }).catch(() => {});
+            syncCopyToClipboard(buildWhatsAppOrderText());
+            setTimeout(() => {
+              CartActions.clearCart();
+              document.getElementById('view-checkout').classList.add('hidden');
+              document.getElementById('view-store').classList.remove('hidden');
+              checkRestoreBanner(); StoreView.render();
+              showToast('تم فتح واتساب وإفراغ السلة بأمان. يمكنك استعادة الطلب من الشريط العلوي.', 'success');
+            }, 900);
           }
         });
       }
-      return { open, backToStore, bindDelegatedListeners };
+      return { open, backToStore, checkRestoreBanner, bindDelegatedListeners };
     })();
 
+    function applyWarehouseLogoUI() {
+      const safeLogoUrl = Domain.sanitizeImageUrl(Store.getState().settings.logoUrl);
+      const hasLogo = Boolean(safeLogoUrl);
+      ['header-logo-img', 'checkout-logo-img', 'admin-logo-preview'].forEach(id => {
+        const img = document.getElementById(id); if (!img) return;
+        if (hasLogo) { img.src = safeLogoUrl; img.classList.remove('hidden'); } else { img.removeAttribute('src'); img.classList.add('hidden'); }
+      });
+      ['header-logo-fallback', 'checkout-logo-fallback', 'admin-logo-placeholder'].forEach(id => document.getElementById(id)?.classList.toggle('hidden', hasLogo));
+      document.getElementById('remove-logo-btn')?.classList.toggle('hidden', !hasLogo);
+    }
+
+    function applyStoreAnnouncementUI() {
+      const bar = document.getElementById('store-announcement-bar');
+      const textEl = document.getElementById('store-announcement-text');
+      if (!bar || !textEl) return;
+      const text = String(Store.getState().settings.announcementText || '').trim();
+      if (text) { textEl.textContent = text; bar.classList.remove('hidden'); } else { textEl.textContent = ''; bar.classList.add('hidden'); }
+    }
+
     const WelcomeAds = (() => {
-      const MAX_DIMENSION = 1080; const MAX_BYTES = 300 * 1024;
-      const MIN_QUALITY = 0.45; const QUALITY_STEP = 0.08;
-      const SWIPE_THRESHOLD = 75; const VELOCITY_THRESHOLD = 0.45;
-      const AUTO_SLIDE_MS = 6000; const HINT_KEY = 'namathej_welcome_ad_hint_v1';
-      const MAX_FETCH_ATTEMPTS = 2;
+      const MAX_DIM = 1080; const MAX_BYTES = 300 * 1024;
+      const QUALITY_STEPS = [0.85, 0.78, 0.70, 0.62, 0.54, 0.46];
+      const FETCH_TIMEOUT_MS = 10000; const HINT_DELAY_MS = 1100;
+      const HINT_FLAG_KEY = 'namathej_welcome_ad_hint_seen_v1';
+      let shownThisLoad = false; let overlayEl = null; let isClosing = false; let keydownHandler = null;
+      let editorDraft = { enabled: true, slots: [null, null], dirty: [false, false], enabledDirty: false, loaded: false };
 
-      const draft = { loaded: false, enabled: true, slots: [null, null], dirtySlots: new Set(), dirtyMeta: false };
-      let overlayEl = null; let isShown = false; let isClosing = false;
-      let activeIndex = 0; let slides = []; let cardEls = [];
-      let autoTimer = null; let fetchStarted = false; let listenersBound = false;
-      let keydownHandler = null;
-
-      function normalizeMeta(raw) {
-        if (!raw || typeof raw !== 'object') return { enabled: true, updatedAt: 0, slot1: null, slot2: null };
-        const normSlot = (s) => {
-          if (!s || typeof s !== 'object') return null;
-          const updatedAt = Number(s.updatedAt) || 0; if (!updatedAt) return null;
-          return { width: Number(s.width) || 0, height: Number(s.height) || 0, bytes: Number(s.bytes) || 0, updatedAt };
+      const clampSlot = (n) => (Number(n) === 2 ? 1 : 0);
+      const isValidDataUrl = (u) => typeof u === 'string' && /^data:image\/(webp|jpeg|png);base64,/.test(u);
+      const formatKB = (bytes) => `${Math.max(1, Math.round((Number(bytes) || 0) / 1024))} KB`;
+      const dataUrlBytes = (dataUrl) => {
+        const i = String(dataUrl || '').indexOf(','); if (i < 0) return 0;
+        const b64 = dataUrl.slice(i + 1); const pad = b64.endsWith('==') ? 2 : (b64.endsWith('=') ? 1 : 0);
+        return Math.floor((b64.length * 3) / 4) - pad;
+      };
+      function readMeta(settings) {
+        const m = settings?.welcomeAdsMeta;
+        if (!m || typeof m !== 'object') return { enabled: false, version: 0, slots: [{ active: false, updatedAt: 0 }, { active: false, updatedAt: 0 }] };
+        const raw = Array.isArray(m.slots) ? m.slots : [];
+        return {
+          enabled: Boolean(m.enabled), version: Number(m.version) || 0,
+          slots: [0, 1].map((i) => ({ active: Boolean(raw[i]?.active), updatedAt: Number(raw[i]?.updatedAt) || 0, width: Number(raw[i]?.width) || 0, height: Number(raw[i]?.height) || 0, bytes: Number(raw[i]?.bytes) || 0 }))
         };
-        return { enabled: raw.enabled !== false, updatedAt: Number(raw.updatedAt) || 0, slot1: normSlot(raw.slot1), slot2: normSlot(raw.slot2) };
       }
-
-      function computeOrderedAds(meta, images) {
-        const list = [];
-        for (const n of [1, 2]) {
-          const slotMeta = meta[`slot${n}`]; const img = images[`slot${n}`];
-          if (slotMeta && img && FirebaseRepo.isValidWelcomeAdDataUrl(img.imageDataUrl)) {
-            list.push({ slot: n, imageDataUrl: img.imageDataUrl, width: img.width || slotMeta.width || 0, height: img.height || slotMeta.height || 0 });
+      function shouldSkipOnBoot() {
+        try {
+          if (location.hash === '#admin' || location.hash.startsWith('#admin')) return true;
+          const viewAdmin = document.getElementById('view-admin'); const viewCheckout = document.getElementById('view-checkout');
+          if (viewAdmin && !viewAdmin.classList.contains('hidden')) return true;
+          if (viewCheckout && !viewCheckout.classList.contains('hidden')) return true;
+          if (CartSheetView.isSheetOpen()) return true;
+        } catch {} return false;
+      }
+      async function fetchSlotImage(slotIndex, signal) {
+        const adId = `welcome_ad_${slotIndex + 1}`;
+        try { return await FirebaseRepo.fetchWelcomeAdImageRest(adId, signal); }
+        catch { try { return await FirebaseRepo.fetchWelcomeAdImage(adId); } catch { return null; } }
+      }
+      async function resolveActiveImages(meta, signal) {
+        const cached = await CatalogCacheDB.getWelcomeAdsCache();
+        const cachedSlots = Array.isArray(cached?.slots) ? cached.slots : [null, null];
+        const nextCacheSlots = [null, null]; let cacheChanged = false;
+        const results = await Promise.all([0, 1].map(async (i) => {
+          const slotMeta = meta.slots[i];
+          if (!slotMeta.active) { if (cachedSlots[i]) cacheChanged = true; return null; }
+          const cachedItem = cachedSlots[i];
+          if (cachedItem && isValidDataUrl(cachedItem.imageDataUrl) && Number(cachedItem.updatedAt) === slotMeta.updatedAt) {
+            nextCacheSlots[i] = cachedItem; return cachedItem;
           }
-        }
-        return list;
-      }
-
-      function shouldShowOnStore() {
-        const storeEl = document.getElementById('view-store');
-        const checkoutEl = document.getElementById('view-checkout');
-        const adminEl = document.getElementById('view-admin');
-        const modalEl = document.getElementById('admin-login-modal');
-        if (!storeEl || storeEl.classList.contains('hidden')) return false;
-        if (checkoutEl && !checkoutEl.classList.contains('hidden')) return false;
-        if (adminEl && !adminEl.classList.contains('hidden')) return false;
-        if (modalEl && !modalEl.classList.contains('hidden')) return false;
-        return true;
-      }
-
-      async function loadImagesWithCache(meta, { useRest = true } = {}) {
-        const cached = (await CatalogCacheDB.getWelcomeAdsCache()) || {};
-        const nextCache = {}; const images = { slot1: null, slot2: null }; let cacheDirty = false;
-        const slotsToFetch = [];
-
-        for (const n of [1, 2]) {
-          const slotMeta = meta[`slot${n}`]; const cachedSlot = cached[`slot${n}`];
-          if (!slotMeta) { if (cachedSlot) cacheDirty = true; continue; }
-          if (cachedSlot && Number(cachedSlot.updatedAt) === slotMeta.updatedAt && FirebaseRepo.isValidWelcomeAdDataUrl(cachedSlot.imageDataUrl)) {
-            images[`slot${n}`] = cachedSlot; nextCache[`slot${n}`] = cachedSlot;
-          } else slotsToFetch.push(n);
-        }
-
-        if (slotsToFetch.length > 0) {
-          const results = await Promise.all(slotsToFetch.map(async (n) => {
-            const adId = `welcome_ad_${n}`;
-            for (let attempt = 0; attempt < MAX_FETCH_ATTEMPTS; attempt++) {
-              try {
-                let data = null;
-                if (useRest) {
-                  const controller = new AbortController();
-                  const timer = setTimeout(() => controller.abort(), 12000);
-                  try { data = await FirebaseRepo.fetchWelcomeAdImageRest(adId, controller.signal); }
-                  finally { clearTimeout(timer); }
-                } else data = await FirebaseRepo.fetchWelcomeAdImage(adId);
-                return { n, data };
-              } catch { if (attempt === MAX_FETCH_ATTEMPTS - 1) return { n, data: null }; }
-            }
-            return { n, data: null };
-          }));
-          for (const { n, data } of results) {
-            if (data) { images[`slot${n}`] = data; nextCache[`slot${n}`] = data; cacheDirty = true; }
+          const fetched = await fetchSlotImage(i, signal);
+          if (fetched && isValidDataUrl(fetched.imageDataUrl)) {
+            const entry = { imageDataUrl: fetched.imageDataUrl, width: Number(fetched.width) || slotMeta.width || 0, height: Number(fetched.height) || slotMeta.height || 0, bytes: Number(fetched.bytes) || slotMeta.bytes || dataUrlBytes(fetched.imageDataUrl), updatedAt: slotMeta.updatedAt || Number(fetched.updatedAt) || 0 };
+            nextCacheSlots[i] = entry; cacheChanged = true; return entry;
           }
-        }
-        if (cacheDirty) await CatalogCacheDB.setWelcomeAdsCache(nextCache);
-        return images;
+          if (cachedItem && isValidDataUrl(cachedItem.imageDataUrl)) { nextCacheSlots[i] = cachedItem; return cachedItem; }
+          return null;
+        }));
+        if (cacheChanged || !cached || Number(cached.version) !== meta.version) CatalogCacheDB.setWelcomeAdsCache({ version: meta.version, slots: nextCacheSlots });
+        return results.filter(Boolean);
       }
 
-      function stopAutoSlide() { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } }
-      function startAutoSlide() {
-        stopAutoSlide();
-        if (slides.length < 2) return;
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        autoTimer = setInterval(() => { if (!isShown || isClosing) return stopAutoSlide(); goToSlide((activeIndex + 1) % slides.length); }, AUTO_SLIDE_MS);
-      }
-
-      function updateDeckPositions() {
-        if (cardEls.length === 0) return;
-        const total = cardEls.length;
-        cardEls.forEach((card, i) => {
-          card.style.transform = '';
-          card.style.opacity = '';
-          if (i === activeIndex) card.dataset.pos = 'front';
-          else if (i === (activeIndex + 1) % total) card.dataset.pos = 'back';
-          else card.dataset.pos = 'back-alt';
-        });
-        overlayEl?.querySelectorAll('.welcome-ad-dot').forEach((d, i) => d.classList.toggle('is-active', i === activeIndex));
-      }
-
-      function goToSlide(index) {
-        if (slides.length < 2) return;
-        activeIndex = ((index % slides.length) + slides.length) % slides.length;
-        updateDeckPositions();
-      }
-
-      function close(skipHistory = false) {
-        if (!overlayEl || isClosing) return;
-        isClosing = true; stopAutoSlide();
-        if (keydownHandler) { document.removeEventListener('keydown', keydownHandler); keydownHandler = null; }
-        NavigationHistory.removeLayer('welcome-ad', skipHistory);
-        const el = overlayEl;
-        el.classList.remove('is-open'); el.classList.add('is-closing');
-        setTimeout(() => { el.remove(); if (overlayEl === el) overlayEl = null; isShown = false; isClosing = false; cardEls = []; }, 260);
-      }
-
-      function openPopup(orderedAds) {
-        if (isShown || !orderedAds.length || !shouldShowOnStore()) return;
-        isShown = true; isClosing = false; slides = orderedAds; activeIndex = 0;
-
-        const maxW = Math.min(window.innerWidth * 0.92, 400);
-        const maxH = Math.max(260, Math.min(window.innerHeight * 0.82 - 110, 560));
-        let deckW = maxW; let deckH = Math.min(maxH, maxW * 1.32);
-        const first = orderedAds[0];
-        if (first.width > 0 && first.height > 0) {
-          const ratio = first.width / first.height;
-          deckH = Math.min(maxH, maxW / ratio);
-          deckW = deckH * ratio;
-          if (deckW > maxW) { deckW = maxW; deckH = deckW / ratio; }
-        }
-
+      /* ===== بناء عرض البطاقات المتراكبة (Card Stack / بطاقات لعب قابلة للسحب) ===== */
+      function buildOverlay(images) {
+        const multi = images.length > 1;
         const backdrop = document.createElement('div');
         backdrop.className = 'welcome-ad-backdrop';
         backdrop.setAttribute('role', 'dialog');
         backdrop.setAttribute('aria-modal', 'true');
-        backdrop.setAttribute('aria-label', 'إعلانات وعروض المستودع');
+        backdrop.setAttribute('aria-label', 'إعلان ترحيبي');
 
         const wrapper = document.createElement('div');
         wrapper.className = 'welcome-ad-wrapper';
-        wrapper.style.width = `${Math.round(deckW)}px`;
+
+        // حساب نسبة أبعاد الصورة لتتناسب مع الرزمة بشكل أنيق
+        const firstImg = images[0];
+        const aspectRatio = (firstImg.width > 0 && firstImg.height > 0) ? (firstImg.width / firstImg.height) : (3 / 4);
 
         const deck = document.createElement('div');
         deck.className = 'welcome-ad-deck';
-        deck.style.width = `${Math.round(deckW)}px`;
-        deck.style.height = `${Math.round(deckH)}px`;
+        deck.style.aspectRatio = String(Math.max(0.55, Math.min(1.6, aspectRatio)));
 
-        cardEls = orderedAds.map((ad, idx) => {
+        // زر الإغلاق العلوي
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'welcome-ad-close-x';
+        closeBtn.setAttribute('aria-label', 'إغلاق الإعلان');
+        closeBtn.textContent = '✕';
+        closeBtn.addEventListener('click', (e) => { e.stopPropagation(); closeModal(); });
+        deck.appendChild(closeBtn);
+
+        let activeIndex = 0;
+        const cards = images.map((imgData, idx) => {
           const card = document.createElement('div');
           card.className = 'welcome-ad-stack-card';
-          card.dataset.pos = idx === 0 ? 'front' : (idx === 1 ? 'back' : 'back-alt');
-
+          card.dataset.index = String(idx);
           const img = document.createElement('img');
-          img.src = ad.imageDataUrl; img.alt = `إعلان ${idx + 1}`; img.draggable = false;
+          img.src = imgData.imageDataUrl;
+          img.alt = `إعلان ترحيبي ${idx + 1}`;
+          img.decoding = 'async';
           card.appendChild(img);
-
-          const closeX = document.createElement('button');
-          closeX.type = 'button'; closeX.className = 'welcome-ad-close-x';
-          closeX.setAttribute('aria-label', 'إغلاق الإعلان'); closeX.textContent = '✕';
-          closeX.addEventListener('click', (e) => { e.stopPropagation(); close(); });
-          card.appendChild(closeX);
-
-          // الضغط على البطاقة الخلفية يقدّمها للأمام فوراً
-          card.addEventListener('click', () => {
-            if (card.dataset.pos === 'back' && orderedAds.length >= 2) {
-              stopAutoSlide(); goToSlide(idx); startAutoSlide();
-            }
-          });
           deck.appendChild(card);
           return card;
         });
 
-        if (orderedAds.length >= 2) {
-          const makeArrow = (isNext) => {
-            const btn = document.createElement('button');
-            btn.type = 'button'; btn.className = 'welcome-ad-arrow is-visible';
-            btn.style[isNext ? 'left' : 'right'] = '-18px';
-            btn.setAttribute('aria-label', isNext ? 'الإعلان التالي' : 'الإعلان السابق');
-            btn.innerHTML = isNext ? '‹' : '›';
-            btn.addEventListener('click', (e) => {
-              e.stopPropagation(); stopAutoSlide();
-              goToSlide(isNext ? activeIndex + 1 : activeIndex - 1);
-              startAutoSlide();
-            });
-            return btn;
+        let dots = [];
+        const updateDeckPositions = () => {
+          cards.forEach((card, idx) => {
+            card.style.transform = '';
+            card.style.opacity = '';
+            if (idx === activeIndex) {
+              card.dataset.pos = 'front';
+              card.setAttribute('aria-hidden', 'false');
+            } else {
+              const offset = (idx - activeIndex + cards.length) % cards.length;
+              card.dataset.pos = offset === 1 ? 'back' : 'back-alt';
+              card.setAttribute('aria-hidden', 'true');
+            }
+          });
+          dots.forEach((d, idx) => d.classList.toggle('is-active', idx === activeIndex));
+        };
+
+        const goTo = (nextIdx) => {
+          if (!multi) return;
+          activeIndex = (nextIdx + cards.length) % cards.length;
+          updateDeckPositions();
+          MicroFX.triggerHaptic(10);
+        };
+
+        // دعم السحب (Swipe / Drag) مع دوران يشبه بطاقات اللعب
+        if (multi) {
+          let dragging = false;
+          let startX = 0;
+          let startY = 0;
+          let deltaX = 0;
+          let pointerId = null;
+
+          const getFrontCard = () => cards[activeIndex];
+
+          deck.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('button')) return;
+            const clickedCard = e.target.closest('.welcome-ad-stack-card');
+            if (!clickedCard) return;
+
+            // إذا ضغط المستخدم على البطاقة الخلفية يتم تبديلها مباشرة للأمام
+            if (clickedCard.dataset.pos === 'back') {
+              goTo(Number(clickedCard.dataset.index));
+              return;
+            }
+            if (clickedCard.dataset.pos !== 'front') return;
+
+            dragging = true;
+            pointerId = e.pointerId;
+            startX = e.clientX;
+            startY = e.clientY;
+            deltaX = 0;
+            const front = getFrontCard();
+            front.classList.remove('is-nudging');
+            front.classList.add('is-dragging');
+            try { deck.setPointerCapture(pointerId); } catch {}
+          });
+
+          deck.addEventListener('pointermove', (e) => {
+            if (!dragging || e.pointerId !== pointerId) return;
+            deltaX = e.clientX - startX;
+            const deltaY = (e.clientY - startY) * 0.25;
+            const rotate = Math.max(-18, Math.min(18, deltaX / 12));
+            const front = getFrontCard();
+            front.style.transform = `translate3d(${deltaX}px, ${deltaY}px, 0) rotate(${rotate}deg)`;
+          });
+
+          const endDrag = (e) => {
+            if (!dragging || (e.pointerId !== undefined && e.pointerId !== pointerId)) return;
+            dragging = false;
+            const front = getFrontCard();
+            front.classList.remove('is-dragging');
+            try { deck.releasePointerCapture(pointerId); } catch {}
+
+            if (Math.abs(deltaX) > 65) {
+              const dir = deltaX > 0 ? 1 : -1;
+              // حركة رمي البطاقة للخارج ثم إعادتها للخلف
+              front.style.transform = `translate3d(${dir * 380}px, 24px, 0) rotate(${dir * 22}deg)`;
+              front.style.opacity = '0';
+              setTimeout(() => {
+                goTo(activeIndex + 1);
+              }, 170);
+            } else {
+              // ارتداد سلس لمكانها
+              front.style.transform = '';
+            }
+            deltaX = 0;
+            pointerId = null;
           };
-          deck.appendChild(makeArrow(true));
-          deck.appendChild(makeArrow(false));
+
+          deck.addEventListener('pointerup', endDrag);
+          deck.addEventListener('pointercancel', endDrag);
+
+          // الأسهم للشاشات الكبيرة
+          const prevArrow = document.createElement('button');
+          prevArrow.type = 'button';
+          prevArrow.className = 'welcome-ad-arrow is-visible';
+          prevArrow.style.right = '-18px';
+          prevArrow.setAttribute('aria-label', 'الإعلان السابق');
+          prevArrow.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>`;
+          prevArrow.addEventListener('click', (e) => { e.stopPropagation(); goTo(activeIndex - 1); });
+
+          const nextArrow = document.createElement('button');
+          nextArrow.type = 'button';
+          nextArrow.className = 'welcome-ad-arrow is-visible';
+          nextArrow.style.left = '-18px';
+          nextArrow.setAttribute('aria-label', 'الإعلان التالي');
+          nextArrow.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>`;
+          nextArrow.addEventListener('click', (e) => { e.stopPropagation(); goTo(activeIndex + 1); });
+
+          deck.appendChild(prevArrow);
+          deck.appendChild(nextArrow);
         }
 
         wrapper.appendChild(deck);
 
-        if (orderedAds.length >= 2) {
-          const dotsWrap = document.createElement('div');
-          dotsWrap.className = 'flex items-center justify-center gap-2';
-          orderedAds.forEach((_, idx) => {
+        // النقاط السفلية للتبديل
+        if (multi) {
+          const dotsBar = document.createElement('div');
+          dotsBar.className = 'flex items-center justify-center gap-2 pt-1';
+          dots = images.map((_, idx) => {
             const dot = document.createElement('button');
-            dot.type = 'button'; dot.className = `welcome-ad-dot${idx === 0 ? ' is-active' : ''}`;
-            dot.setAttribute('aria-label', `الانتقال إلى الإعلان ${idx + 1}`);
-            dot.addEventListener('click', (e) => { e.stopPropagation(); stopAutoSlide(); goToSlide(idx); startAutoSlide(); });
-            dotsWrap.appendChild(dot);
+            dot.type = 'button';
+            dot.className = `welcome-ad-dot${idx === 0 ? ' is-active' : ''}`;
+            dot.setAttribute('aria-label', `عرض الإعلان ${idx + 1}`);
+            dot.addEventListener('click', () => goTo(idx));
+            dotsBar.appendChild(dot);
+            return dot;
           });
-          wrapper.appendChild(dotsWrap);
+          wrapper.appendChild(dotsBar);
         }
 
-        const ctaBtn = document.createElement('button');
-        ctaBtn.type = 'button'; ctaBtn.className = 'welcome-ad-cta-floating touch-fast';
-        ctaBtn.innerHTML = '<span>تصفّح الأصناف</span>';
-        ctaBtn.addEventListener('click', () => close());
-        wrapper.appendChild(ctaBtn);
+        const cta = document.createElement('button');
+        cta.type = 'button';
+        cta.className = 'welcome-ad-cta-floating';
+        cta.textContent = 'تصفح الآن';
+        cta.addEventListener('click', closeModal);
+        wrapper.appendChild(cta);
 
         backdrop.appendChild(wrapper);
-        backdrop.addEventListener('click', (e) => { if (e.target === backdrop) close(); });
+        backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeModal(); });
+        updateDeckPositions();
 
-        if (orderedAds.length >= 2) {
-          let dragStartX = 0; let dragDeltaX = 0; let dragStartTime = 0; let draggingCard = null; let isDragging = false;
-          const onPointerDown = (e) => {
-            if (e.target.closest('button')) return;
-            const front = cardEls[activeIndex]; if (!front) return;
-            isDragging = true; draggingCard = front;
-            dragStartX = e.clientX; dragDeltaX = 0; dragStartTime = performance.now();
-            front.classList.add('is-dragging'); stopAutoSlide();
-            try { deck.setPointerCapture(e.pointerId); } catch {}
-          };
-          const onPointerMove = (e) => {
-            if (!isDragging || !draggingCard) return;
-            dragDeltaX = e.clientX - dragStartX;
-            const rot = Math.max(-14, Math.min(14, dragDeltaX * 0.045));
-            draggingCard.style.transform = `translate3d(${dragDeltaX}px, ${Math.abs(dragDeltaX) * 0.06}px, 0) rotate(${rot}deg)`;
-          };
-          const onPointerUp = (e) => {
-            if (!isDragging || !draggingCard) return;
-            const card = draggingCard; const dx = dragDeltaX;
-            const dt = Math.max(1, performance.now() - dragStartTime);
-            const velocity = Math.abs(dx) / dt;
-            isDragging = false; draggingCard = null;
-            card.classList.remove('is-dragging'); card.style.transform = '';
-            try { deck.releasePointerCapture(e.pointerId); } catch {}
-            if (Math.abs(dx) > SWIPE_THRESHOLD || velocity > VELOCITY_THRESHOLD) goToSlide(dx < 0 ? activeIndex + 1 : activeIndex - 1);
-            startAutoSlide();
-          };
-          deck.addEventListener('pointerdown', onPointerDown);
-          deck.addEventListener('pointermove', onPointerMove);
-          deck.addEventListener('pointerup', onPointerUp);
-          deck.addEventListener('pointercancel', onPointerUp);
-        }
+        return { backdrop, cta, getFrontCard: () => cards[activeIndex], multi };
+      }
 
-        keydownHandler = (e) => {
-          if (e.key === 'Escape') close();
-          else if (orderedAds.length >= 2 && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
-            stopAutoSlide(); goToSlide(e.key === 'ArrowLeft' ? activeIndex + 1 : activeIndex - 1); startAutoSlide();
-          }
-        };
+      function closeModal() {
+        if (!overlayEl || isClosing) return;
+        isClosing = true;
+        if (keydownHandler) { document.removeEventListener('keydown', keydownHandler); keydownHandler = null; }
+        overlayEl.classList.remove('is-open'); overlayEl.classList.add('is-closing');
+        const el = overlayEl; overlayEl = null;
+        setTimeout(() => { el.remove(); isClosing = false; }, 260);
+      }
+
+      async function maybeShowOnBoot(settings) {
+        if (shownThisLoad) return;
+        const meta = readMeta(settings);
+        if (!meta.enabled) return;
+        if (!meta.slots[0].active && !meta.slots[1].active) return;
+        if (shouldSkipOnBoot()) return;
+        shownThisLoad = true;
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+        let images = [];
+        try { images = await resolveActiveImages(meta, controller.signal); } finally { clearTimeout(timer); }
+        if (!images.length || shouldSkipOnBoot()) return;
+        const { backdrop, cta, getFrontCard, multi } = buildOverlay(images);
+        overlayEl = backdrop; document.body.appendChild(backdrop);
+        requestAnimationFrame(() => requestAnimationFrame(() => { if (overlayEl === backdrop) backdrop.classList.add('is-open'); }));
+        keydownHandler = (e) => { if (e.key === 'Escape') closeModal(); };
         document.addEventListener('keydown', keydownHandler);
-
-        document.body.appendChild(backdrop); overlayEl = backdrop;
-        NavigationHistory.pushLayer('welcome-ad');
-        requestAnimationFrame(() => requestAnimationFrame(() => backdrop.classList.add('is-open')));
-
-        if (orderedAds.length >= 2) {
-          startAutoSlide();
-          if (!localStorage.getItem(HINT_KEY) && cardEls[0] && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        try { cta.focus({ preventScroll: true }); } catch {}
+        if (multi) {
+          let hintSeen = false;
+          try { hintSeen = sessionStorage.getItem(HINT_FLAG_KEY) === '1'; } catch {}
+          if (!hintSeen) {
             setTimeout(() => {
-              if (!isShown || isClosing || !cardEls[0]) return;
-              cardEls[0].classList.add('is-nudging');
-              try { localStorage.setItem(HINT_KEY, '1'); } catch {}
-            }, 650);
+              if (!overlayEl) return;
+              const front = getFrontCard();
+              if (front) front.classList.add('is-nudging');
+              try { sessionStorage.setItem(HINT_FLAG_KEY, '1'); } catch {}
+            }, HINT_DELAY_MS);
           }
         }
       }
 
-      async function maybeShowAfterConfig(rawMeta) {
-        if (fetchStarted || isShown) return;
-        const meta = normalizeMeta(rawMeta);
-        if (!meta.enabled || (!meta.slot1 && !meta.slot2)) { await CatalogCacheDB.clearWelcomeAdsCache(); return; }
-        fetchStarted = true;
-        try {
-          const images = await loadImagesWithCache(meta, { useRest: true });
-          const orderedAds = computeOrderedAds(meta, images);
-          if (orderedAds.length > 0 && shouldShowOnStore()) openPopup(orderedAds);
-        } catch (err) { console.warn('WelcomeAds load skipped:', err?.message); }
+      function setEditorStatus(msg, tone = 'muted') {
+        const el = document.getElementById('welcome-ads-status'); if (!el) return;
+        el.textContent = msg;
+        el.className = `text-[11px] font-bold flex-1 text-left ${tone === 'ok' ? 'text-emerald-700' : tone === 'err' ? 'text-rose-700' : 'text-gray-500'}`;
       }
-
-      function compressAdImage(file) {
+      function renderEditorUI() {
+        const toggle = document.getElementById('welcome-ads-enabled-toggle');
+        if (toggle) toggle.checked = Boolean(editorDraft.enabled);
+        [0, 1].forEach((i) => {
+          const n = i + 1; const slot = editorDraft.slots[i];
+          const img = document.getElementById(`welcome-ad-preview-${n}`); const empty = document.getElementById(`welcome-ad-empty-${n}`);
+          const metaEl = document.getElementById(`welcome-ad-meta-${n}`); const removeBtn = document.getElementById(`welcome-ad-remove-${n}`);
+          if (slot && isValidDataUrl(slot.imageDataUrl)) {
+            if (img) { img.src = slot.imageDataUrl; img.classList.remove('hidden'); }
+            if (empty) empty.classList.add('hidden');
+            if (metaEl) metaEl.textContent = `${slot.width || '?'}×${slot.height || '?'} • ${formatKB(slot.bytes)}${editorDraft.dirty[i] ? ' • غير محفوظ' : ''}`;
+            if (removeBtn) removeBtn.classList.remove('hidden');
+          } else {
+            if (img) { img.removeAttribute('src'); img.classList.add('hidden'); }
+            if (empty) empty.classList.remove('hidden');
+            if (metaEl) metaEl.textContent = editorDraft.dirty[i] ? 'ستُحذف عند الحفظ' : 'غير مضاف';
+            if (removeBtn) removeBtn.classList.add('hidden');
+          }
+        });
+        document.getElementById('welcome-ads-swap-btn')?.classList.toggle('hidden', !(editorDraft.slots[0] && editorDraft.slots[1]));
+      }
+      async function loadEditorFromCloud() {
+        const meta = readMeta(Store.getState().settings);
+        editorDraft.enabled = meta.enabled; editorDraft.dirty = [false, false]; editorDraft.enabledDirty = false;
+        setEditorStatus('جاري تحميل الإعلانات الحالية...');
+        try {
+          const results = await Promise.all([0, 1].map((i) => meta.slots[i].active ? fetchSlotImage(i) : Promise.resolve(null)));
+          editorDraft.slots = results.map((r, i) => (r && isValidDataUrl(r.imageDataUrl)) ? { imageDataUrl: r.imageDataUrl, width: r.width || meta.slots[i].width || 0, height: r.height || meta.slots[i].height || 0, bytes: r.bytes || meta.slots[i].bytes || dataUrlBytes(r.imageDataUrl), updatedAt: meta.slots[i].updatedAt || r.updatedAt || 0 } : null);
+          editorDraft.loaded = true; renderEditorUI(); setEditorStatus('');
+        } catch { editorDraft.loaded = true; renderEditorUI(); setEditorStatus('تعذر تحميل الصور الحالية.', 'err'); }
+      }
+      function loadImageFromFile(file) {
         return new Promise((resolve, reject) => {
-          if (!file || !file.type.startsWith('image/')) return reject(new Error('يرجى اختيار ملف صورة صالح'));
           const reader = new FileReader();
-          reader.onerror = () => reject(new Error('تعذر قراءة ملف الصورة'));
-          reader.onload = (e) => {
+          reader.onload = () => {
             const img = new Image();
-            img.onerror = () => reject(new Error('تعذر تحميل الصورة للمعالجة'));
-            img.onload = () => {
-              try {
-                let targetW = img.naturalWidth || img.width; let targetH = img.naturalHeight || img.height;
-                if (targetW > MAX_DIMENSION || targetH > MAX_DIMENSION) {
-                  if (targetW >= targetH) { targetH = Math.round((targetH * MAX_DIMENSION) / targetW); targetW = MAX_DIMENSION; }
-                  else { targetW = Math.round((targetW * MAX_DIMENSION) / targetH); targetH = MAX_DIMENSION; }
-                }
-                const canvas = document.createElement('canvas'); canvas.width = targetW; canvas.height = targetH;
-                const ctx = canvas.getContext('2d');
-                ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, targetW, targetH); ctx.drawImage(img, 0, 0, targetW, targetH);
-
-                let mime = 'image/webp'; let quality = 0.86; let dataUrl = canvas.toDataURL(mime, quality);
-                if (!dataUrl.startsWith('data:image/webp')) { mime = 'image/jpeg'; dataUrl = canvas.toDataURL(mime, quality); }
-
-                const estimateBytes = (url) => { const idx = url.indexOf(','); if (idx === -1) return 0; return Math.floor(((url.length - idx - 1) * 3) / 4); };
-                let bytes = estimateBytes(dataUrl);
-                while (bytes > MAX_BYTES && quality > MIN_QUALITY) { quality = Math.max(MIN_QUALITY, quality - QUALITY_STEP); dataUrl = canvas.toDataURL(mime, quality); bytes = estimateBytes(dataUrl); }
-                if (bytes > MAX_BYTES) {
-                  const scale = Math.sqrt(MAX_BYTES / bytes) * 0.9;
-                  canvas.width = Math.max(320, Math.round(targetW * scale)); canvas.height = Math.max(320, Math.round(targetH * scale));
-                  const ctx2 = canvas.getContext('2d'); ctx2.fillStyle = '#FFFFFF'; ctx2.fillRect(0, 0, canvas.width, canvas.height); ctx2.drawImage(img, 0, 0, canvas.width, canvas.height);
-                  dataUrl = canvas.toDataURL(mime, 0.72); bytes = estimateBytes(dataUrl); targetW = canvas.width; targetH = canvas.height;
-                }
-                resolve({ imageDataUrl: dataUrl, width: targetW, height: targetH, bytes, updatedAt: Date.now() });
-              } catch (err) { reject(err); }
-            };
-            img.src = e.target.result;
+            img.onload = () => resolve(img); img.onerror = () => reject(new Error('تعذر قراءة الصورة'));
+            img.src = reader.result;
           };
+          reader.onerror = () => reject(new Error('تعذر فتح الملف'));
           reader.readAsDataURL(file);
         });
       }
-
-      function renderAdminPanel() {
-        const toggle = document.getElementById('welcome-ads-enabled-toggle');
-        if (toggle) toggle.checked = Boolean(draft.enabled);
-        for (const n of [1, 2]) {
-          const item = draft.slots[n - 1];
-          const preview = document.getElementById(`welcome-ad-preview-${n}`);
-          const empty = document.getElementById(`welcome-ad-empty-${n}`);
-          const removeBtn = document.getElementById(`welcome-ad-remove-${n}`);
-          const metaEl = document.getElementById(`welcome-ad-meta-${n}`);
-          if (item && item.imageDataUrl) {
-            preview.src = item.imageDataUrl; preview.classList.remove('hidden'); empty.classList.add('hidden'); removeBtn.classList.remove('hidden');
-            metaEl.textContent = `${item.width}×${item.height} • ${Math.round((item.bytes || 0) / 1024)}KB`;
-          } else {
-            preview.src = ''; preview.classList.add('hidden'); empty.classList.remove('hidden'); removeBtn.classList.add('hidden'); metaEl.textContent = 'غير مضاف';
-          }
+      async function compressWelcomeAd(file) {
+        const img = await loadImageFromFile(file);
+        const origW = img.naturalWidth || img.width; const origH = img.naturalHeight || img.height;
+        if (!origW || !origH) throw new Error('أبعاد الصورة غير صالحة');
+        const scale = Math.min(1, MAX_DIM / Math.max(origW, origH));
+        const width = Math.max(1, Math.round(origW * scale)); const height = Math.max(1, Math.round(origH * scale));
+        const canvas = document.createElement('canvas'); canvas.width = width; canvas.height = height;
+        const ctx = canvas.getContext('2d'); ctx.drawImage(img, 0, 0, width, height);
+        const mime = canvas.toDataURL('image/webp', 0.8).startsWith('data:image/webp') ? 'image/webp' : 'image/jpeg';
+        for (const q of QUALITY_STEPS) {
+          const url = canvas.toDataURL(mime, q); const bytes = dataUrlBytes(url);
+          if (bytes <= MAX_BYTES) return { imageDataUrl: url, width, height, bytes };
         }
-        const swapBtn = document.getElementById('welcome-ads-swap-btn');
-        if (swapBtn) swapBtn.classList.toggle('hidden', !(draft.slots[0] && draft.slots[1]));
-        const statusEl = document.getElementById('welcome-ads-status');
-        if (statusEl) {
-          const hasDirty = draft.dirtyMeta || draft.dirtySlots.size > 0;
-          statusEl.textContent = hasDirty ? 'تعديلات غير محفوظة' : 'مُحدَّث مع السحابة';
-          statusEl.className = `text-[11px] font-bold flex-1 text-left ${hasDirty ? 'text-amber-700' : 'text-emerald-700'}`;
-        }
+        throw new Error('حجم الصورة كبير جداً حتى بعد الضغط — جرّب صورة أبسط أو أصغر.');
       }
-
-      async function loadAdminDraft() {
-        const meta = normalizeMeta(Store.getState().settings.welcomeAdsMeta);
-        draft.enabled = meta.enabled; draft.slots = [null, null]; draft.dirtySlots.clear(); draft.dirtyMeta = false;
-        renderAdminPanel();
+      async function handleFileSelect(slotNum, file) {
+        if (!file) return;
+        const idx = clampSlot(slotNum);
+        setEditorStatus(`جاري ضغط الإعلان ${idx + 1}...`);
         try {
-          const images = await loadImagesWithCache(meta, { useRest: false });
-          draft.slots = [images.slot1, images.slot2]; draft.loaded = true; renderAdminPanel();
-        } catch (err) { console.warn('WelcomeAds admin load error:', err?.message); }
+          const compressed = await compressWelcomeAd(file);
+          editorDraft.slots[idx] = { ...compressed, updatedAt: Date.now() }; editorDraft.dirty[idx] = true;
+          renderEditorUI(); setEditorStatus(`تم تجهيز الإعلان ${idx + 1} (${formatKB(compressed.bytes)}) — اضغط "حفظ الإعلانات في السحابة".`, 'ok');
+        } catch (err) { setEditorStatus(err?.message || 'تعذر معالجة الصورة', 'err'); showToast(err?.message || 'تعذر معالجة الصورة', 'error'); }
       }
-
-      async function saveAdminDraft() {
+      function removeSlot(slotNum) {
+        const idx = clampSlot(slotNum); editorDraft.slots[idx] = null; editorDraft.dirty[idx] = true;
+        renderEditorUI(); setEditorStatus('تمت إزالة الصورة محلياً — اضغط "حفظ الإعلانات في السحابة" لتأكيد الحذف.');
+      }
+      function swapSlots() {
+        if (!editorDraft.slots[0] || !editorDraft.slots[1]) return;
+        const tmp = editorDraft.slots[0]; editorDraft.slots[0] = editorDraft.slots[1]; editorDraft.slots[1] = tmp;
+        editorDraft.dirty = [true, true]; renderEditorUI(); setEditorStatus('تم تبديل الترتيب — اضغط "حفظ الإعلانات في السحابة" لاعتماده.');
+      }
+      function setEnabled(val) {
+        editorDraft.enabled = Boolean(val); editorDraft.enabledDirty = true;
+        setEditorStatus('تم تغيير حالة التفعيل — اضغط "حفظ الإعلانات في السحابة".');
+      }
+      async function saveAllToCloud() {
         const saveBtn = document.getElementById('welcome-ads-save-btn');
-        if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = 'جاري الحفظ...'; }
-        setSyncBanner(true, 'جاري حفظ الإعلانات الترحيبية في السحابة...');
+        if (saveBtn) saveBtn.disabled = true;
+        setSyncBanner(true, 'جاري حفظ الإعلانات في السحابة...'); setEditorStatus('جاري الحفظ...');
         try {
-          const nowTs = Date.now(); const nextCache = {}; const nextMeta = { enabled: Boolean(draft.enabled), updatedAt: nowTs, slot1: null, slot2: null };
-          for (const n of [1, 2]) {
-            const adId = `welcome_ad_${n}`; const item = draft.slots[n - 1];
-            if (item && item.imageDataUrl) {
-              const payload = { ...item, updatedAt: draft.dirtySlots.has(n) ? nowTs : (Number(item.updatedAt) || nowTs) };
-              if (draft.dirtySlots.has(n)) await FirebaseRepo.saveWelcomeAdImage(adId, payload);
-              nextMeta[`slot${n}`] = { width: payload.width, height: payload.height, bytes: payload.bytes, updatedAt: payload.updatedAt };
-              nextCache[`slot${n}`] = payload; draft.slots[n - 1] = payload;
-            } else if (draft.dirtySlots.has(n)) await FirebaseRepo.deleteWelcomeAdImage(adId);
+          const nowTs = Date.now(); const slotsMeta = [];
+          for (let i = 0; i < 2; i++) {
+            const adId = `welcome_ad_${i + 1}`; const slot = editorDraft.slots[i];
+            if (editorDraft.dirty[i]) {
+              if (slot && isValidDataUrl(slot.imageDataUrl)) {
+                const updatedAt = nowTs + i;
+                await FirebaseRepo.saveWelcomeAdImage(adId, { ...slot, updatedAt });
+                slot.updatedAt = updatedAt; slotsMeta.push({ active: true, updatedAt, width: slot.width || 0, height: slot.height || 0, bytes: slot.bytes || 0 });
+              } else { await FirebaseRepo.deleteWelcomeAdImage(adId); slotsMeta.push({ active: false, updatedAt: nowTs + i, width: 0, height: 0, bytes: 0 }); }
+            } else {
+              const prev = readMeta(Store.getState().settings).slots[i];
+              slotsMeta.push(slot ? { active: true, updatedAt: slot.updatedAt || prev.updatedAt || nowTs + i, width: slot.width || prev.width || 0, height: slot.height || prev.height || 0, bytes: slot.bytes || prev.bytes || 0 } : { active: false, updatedAt: prev.updatedAt || 0, width: 0, height: 0, bytes: 0 });
+            }
           }
-          await FirebaseRepo.saveConfigPatch({ welcomeAdsMeta: nextMeta });
-          Store.dispatch({ type: 'MERGE_SETTINGS', patch: { welcomeAdsMeta: nextMeta } });
-          await CatalogCacheDB.setWelcomeAdsCache(nextCache);
-          draft.dirtySlots.clear(); draft.dirtyMeta = false; renderAdminPanel();
-          showToast('تم حفظ الإعلانات الترحيبية في السحابة بنجاح', 'success');
-        } catch (err) { FirebaseRepo.handleFirebaseError(err, 'حفظ الإعلانات الترحيبية'); }
-        finally { setSyncBanner(false); if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = '☁️ حفظ الإعلانات في السحابة'; } }
+          const metaPatch = { enabled: Boolean(editorDraft.enabled), version: nowTs, slots: slotsMeta };
+          await FirebaseRepo.saveConfigPatch({ welcomeAdsMeta: metaPatch });
+          Store.dispatch({ type: 'MERGE_SETTINGS', patch: { welcomeAdsMeta: metaPatch } });
+          StorageRepo.set(LS_KEYS.CACHED_SETTINGS, Store.getState().settings);
+          await CatalogCacheDB.clearWelcomeAdsCache();
+          editorDraft.dirty = [false, false]; editorDraft.enabledDirty = false;
+          renderEditorUI(); setEditorStatus('✓ تم حفظ الإعلانات في السحابة بنجاح.', 'ok'); showToast('تم حفظ الإعلانات الترحيبية بنجاح', 'success');
+        } catch (err) { FirebaseRepo.handleFirebaseError(err, 'حفظ الإعلانات'); setEditorStatus('تعذر الحفظ — تحقق من الصلاحيات والاتصال.', 'err'); }
+        finally { if (saveBtn) saveBtn.disabled = false; setSyncBanner(false); }
       }
-
-      function bindAdminListeners() {
-        if (listenersBound) return; listenersBound = true;
-        const container = document.getElementById('admin-tab-settings'); if (!container) return;
-        container.addEventListener('change', async (event) => {
-          const target = event.target;
-          if (target.dataset.action === 'toggle-welcome-ads-enabled') {
-            draft.enabled = Boolean(target.checked); draft.dirtyMeta = true; renderAdminPanel();
-          } else if (target.dataset.action === 'upload-welcome-ad') {
-            const slot = parseInt(target.dataset.slot, 10); const file = target.files?.[0]; target.value = '';
-            if (!file || (slot !== 1 && slot !== 2)) return;
-            try {
-              setSyncBanner(true, 'جاري ضغط صورة الإعلان...');
-              const compressed = await compressAdImage(file);
-              draft.slots[slot - 1] = compressed; draft.dirtySlots.add(slot); draft.dirtyMeta = true; renderAdminPanel();
-              showToast('تم تجهيز الصورة — اضغط حفظ الإعلانات لاعتمادها', 'info');
-            } catch (err) { showToast(err?.message || 'تعذر معالجة الصورة', 'error'); }
-            finally { setSyncBanner(false); }
-          }
-        });
-        container.addEventListener('click', (event) => {
-          const trigger = event.target.closest('[data-action]'); if (!trigger) return;
-          if (trigger.dataset.action === 'remove-welcome-ad') {
-            const slot = parseInt(trigger.dataset.slot, 10);
-            if (slot === 1 || slot === 2) { draft.slots[slot - 1] = null; draft.dirtySlots.add(slot); draft.dirtyMeta = true; renderAdminPanel(); }
-          } else if (trigger.dataset.action === 'swap-welcome-ads') {
-            const tmp = draft.slots[0]; draft.slots[0] = draft.slots[1]; draft.slots[1] = tmp;
-            draft.dirtySlots.add(1); draft.dirtySlots.add(2); draft.dirtyMeta = true; renderAdminPanel();
-          } else if (trigger.dataset.action === 'save-welcome-ads') saveAdminDraft();
-        });
-      }
-
-      return { maybeShowAfterConfig, close, loadAdminDraft, bindAdminListeners, isShown: () => isShown && !isClosing };
+      return { maybeShowOnBoot, loadEditorFromCloud, handleFileSelect, removeSlot, swapSlots, setEnabled, saveAllToCloud };
     })();
 
     const AdminView = (() => {
       function openModal() {
         if (Store.getState().auth.isAdminAuthenticated) { openDashboard(); return; }
-        const modal = document.getElementById('admin-login-modal');
         document.getElementById('admin-login-email').value = '';
         document.getElementById('admin-login-pass').value = '';
-        modal.classList.remove('hidden'); NavigationHistory.pushLayer('admin-modal');
-        setTimeout(() => document.getElementById('admin-login-email').focus(), 120);
+        document.getElementById('admin-login-modal').classList.remove('hidden');
+        NavigationHistory.pushLayer('admin-login');
+        setTimeout(() => document.getElementById('admin-login-email').focus(), 100);
       }
-      function closeModal(skipHistory = false) {
-        NavigationHistory.removeLayer('admin-modal', skipHistory);
+      function closeModal() {
         document.getElementById('admin-login-modal').classList.add('hidden');
+        NavigationHistory.removeLayer('admin-login');
       }
       async function submitLogin() {
-        const state = Store.getState();
-        const identifier = document.getElementById('admin-login-email').value.trim();
-        const pass = document.getElementById('admin-login-pass').value.trim();
-        if (!identifier || !pass) { showToast('يرجى إدخال اسم المستخدم وكلمة المرور', 'error'); return; }
-        const btn = document.getElementById('admin-login-submit-btn'); btn.disabled = true; btn.textContent = 'جاري التحقق...';
-        try {
-          if (identifier.includes('@')) {
-            await FirebaseRepo.loginAdmin(identifier, pass);
-            closeModal(true); openDashboard(); showToast('تم تسجيل دخول الإدارة بنجاح', 'success'); return;
-          }
-          const validUser = String(state.settings.adminUser || 'admin').trim();
-          const validPass = String(state.settings.adminPass || '1234').trim();
-          if (identifier === validUser && pass === validPass) {
-            Store.dispatch({ type: 'SET_AUTH', isAdminAuthenticated: true, adminEmail: validUser });
-            closeModal(true); openDashboard(); showToast('تم تسجيل دخول الإدارة بنجاح', 'success');
-          } else showToast('اسم المستخدم أو كلمة المرور غير صحيحة', 'error');
-        } catch (err) {
-          showToast(err?.code === 'auth/invalid-credential' || err?.code === 'auth/wrong-password' ? 'بيانات الدخول غير صحيحة' : 'تعذر تسجيل الدخول', 'error');
-        } finally { btn.disabled = false; btn.textContent = 'تسجيل الدخول'; }
+        const emailInput = document.getElementById('admin-login-email').value.trim();
+        const pass = document.getElementById('admin-login-pass').value;
+        const submitBtn = document.getElementById('admin-login-submit-btn');
+        if (!emailInput || !pass) { showToast('يرجى إدخال اسم المستخدم وكلمة المرور', 'error'); return; }
+        const settings = Store.getState().settings;
+        const cfgUser = String(settings.adminUser || 'admin').trim();
+        const cfgPass = String(settings.adminPass || '1234');
+        if (emailInput.toLowerCase() === cfgUser.toLowerCase() && pass === cfgPass) {
+          Store.dispatch({ type: 'SET_AUTH', isAdminAuthenticated: true, adminEmail: cfgUser });
+          closeModal(); openDashboard(); showToast('مرحباً بك في لوحة إدارة المستودعات', 'success'); return;
+        }
+        if (emailInput.includes('@')) {
+          submitBtn.disabled = true; submitBtn.textContent = 'جاري التحقق...';
+          try {
+            const user = await FirebaseRepo.loginAdmin(emailInput, pass);
+            Store.dispatch({ type: 'SET_AUTH', isAdminAuthenticated: true, adminEmail: user.email || emailInput });
+            closeModal(); openDashboard(); showToast('تم تسجيل الدخول إلى لوحة الإدارة بنجاح', 'success');
+          } catch { showToast('اسم المستخدم أو كلمة المرور غير صحيحة', 'error'); }
+          finally { submitBtn.disabled = false; submitBtn.textContent = 'تسجيل الدخول'; }
+          return;
+        }
+        showToast('اسم المستخدم أو كلمة المرور غير صحيحة', 'error');
       }
       async function logout() {
         try { await FirebaseRepo.logoutAdmin(); } catch {}
         Store.dispatch({ type: 'SET_AUTH', isAdminAuthenticated: false, adminEmail: '' });
-        exitDashboard(); showToast('تم تسجيل الخروج من لوحة الإدارة', 'info');
+        exit(); showToast('تم تسجيل الخروج من لوحة الإدارة', 'info');
       }
       function openDashboard() {
-        if (WelcomeAds.isShown()) WelcomeAds.close(true);
+        const state = Store.getState();
         document.getElementById('view-store').classList.add('hidden');
         document.getElementById('view-checkout').classList.add('hidden');
         document.getElementById('view-admin').classList.remove('hidden');
-        const state = Store.getState();
-        document.getElementById('admin-auth-email-badge').textContent = state.auth.adminEmail || 'مسؤول معتمد';
+        document.getElementById('admin-auth-email-badge').textContent = state.auth.adminEmail || 'Admin Auth';
+        NavigationHistory.pushLayer('admin');
         document.getElementById('set-min-order').value = state.settings.minOrder;
         document.getElementById('set-whatsapp').value = state.settings.whatsappNumber;
         document.getElementById('set-admin-user').value = state.settings.adminUser || 'admin';
         document.getElementById('set-admin-pass').value = state.settings.adminPass || '1234';
-        document.getElementById('set-announcement-text').value = state.settings.announcementText || '';
-        updateStats(); renderItemsList(); renderSuspendedItems(); renderActiveLimitsSummary();
-        switchTab('excel'); WelcomeAds.loadAdminDraft(); NavigationHistory.pushLayer('admin');
+        const annInput = document.getElementById('set-announcement-text');
+        if (annInput) annInput.value = state.settings.announcementText || '';
+        applyWarehouseLogoUI(); refreshStats(); renderActiveLimitsUI(); renderSuspendedItems(); renderAdminItemsList();
       }
-      function exitDashboard(skipHistory = false) {
-        NavigationHistory.removeLayer('admin', skipHistory);
+      function exit() {
         document.getElementById('view-admin').classList.add('hidden');
         document.getElementById('view-store').classList.remove('hidden');
+        NavigationHistory.removeLayer('admin');
+        document.getElementById('firebase-permission-alert')?.classList.add('hidden');
         StoreView.render();
       }
       function switchTab(tab) {
+        Store.dispatch({ type: 'SET_ADMIN_STATE', patch: { activeTab: tab } });
         ['excel', 'items', 'orders', 'settings'].forEach(t => {
           document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tab);
           document.getElementById(`admin-tab-btn-${t}`).className = t === tab
             ? 'touch-fast btn-tactile py-1.5 px-2 rounded-xl text-[11px] font-extrabold bg-[#0F294A] text-white'
             : 'touch-fast btn-tactile py-1.5 px-2 rounded-xl text-[11px] font-extrabold text-gray-600 hover:bg-gray-100';
         });
-        if (tab === 'orders') loadOrders();
+        if (tab === 'items') renderAdminItemsList();
+        if (tab === 'orders') loadRecentOrders();
+        if (tab === 'settings') WelcomeAds.loadEditorFromCloud();
       }
-      function updateStats() {
+      function refreshStats() {
         const state = Store.getState();
-        const whCount = new Set(state.items.map(i => i.warehouse)).size;
-        document.getElementById('admin-stats-bar').textContent = `${state.items.length} صنف • ${whCount} مستودع • ${Object.keys(state.settings.itemLimits || {}).length} حد كود نشط`;
+        const whSet = new Set(state.items.map(i => i.warehouse || 'مستودع عام'));
+        const stockCount = state.items.filter(i => i.stock !== null && i.stock !== undefined).length;
+        const limitCount = state.items.filter(i => i.maxOrderQty || i.minOrderAmount).length;
+        document.getElementById('admin-stats-bar').textContent = `${state.items.length} صنف • ${whSet.size} مستودع • ${stockCount} بستوك متوفر • ${limitCount} بحدود طلب`;
       }
-      function renderActiveLimitsSummary() {
-        const itemLimits = Store.getState().settings.itemLimits || {};
-        const codes = Object.keys(itemLimits);
+      function renderActiveLimitsUI() {
+        const limits = Store.getState().settings.itemLimits || {};
+        const codes = Object.keys(limits);
         document.getElementById('active-limits-badge').textContent = `${codes.length} قاعدة نشطة`;
         document.getElementById('active-limits-drawer-count').textContent = codes.length;
-        const summaryBox = document.getElementById('active-limits-summary-box');
-        if (codes.length === 0) { summaryBox.classList.add('hidden'); return; }
-        summaryBox.classList.remove('hidden');
-        const listEl = document.getElementById('active-limits-drawer-list');
-        const itemsByCode = Store.getState().itemsByCode;
-        listEl.innerHTML = codes.slice(0, 100).map(code => {
-          const rule = itemLimits[code]; const matchedItem = itemsByCode.get(Domain.normalizeCodeKey(code));
-          return `<div class="px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-2"><div class="min-w-0 flex-1"><span class="font-bold text-indigo-800">#${escapeHtml(code)}</span>${matchedItem ? `<span class="text-gray-700 mr-1 truncate">${escapeHtml(matchedItem.name)}</span>` : `<span class="text-gray-400 mr-1">(غير موجود بالقائمة الحالية)</span>`}</div><div class="flex items-center gap-1.5 shrink-0">${rule.maxQty ? `<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-900 font-bold">حد الكمية: ${rule.maxQty}</span>` : ''}${rule.minOrderAmount ? `<span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-900 font-bold">حد الطلبية: ${Domain.formatJOD(rule.minOrderAmount)} د</span>` : ''}</div></div>`;
-        }).join('') + (codes.length > 100 ? `<p class="p-2 text-center text-gray-500 font-bold">عرض أول 100 كود من أصل ${codes.length}</p>` : '');
-      }
-      function renderLimitsPreview() {
-        const limitsMap = Store.getState().admin.pendingLimitsMap || {};
-        const codes = Object.keys(limitsMap);
-        const previewEl = document.getElementById('limits-import-preview');
-        if (codes.length === 0) { previewEl.classList.add('hidden'); return; }
-        const itemsByCode = Store.getState().itemsByCode;
-        const matchedCount = codes.filter(c => itemsByCode.has(Domain.normalizeCodeKey(c))).length;
-        document.getElementById('limits-preview-stats').textContent = `تم استخراج ${codes.length} كود مقيّد • متطابق حالياً مع ${matchedCount} صنف في القائمة`;
-        document.getElementById('limits-preview-table').innerHTML = codes.slice(0, 80).map(code => {
-          const rule = limitsMap[code]; const item = itemsByCode.get(Domain.normalizeCodeKey(code));
-          return `<div class="px-2.5 py-1.5 flex items-center justify-between gap-2"><div class="min-w-0 flex-1"><span class="font-bold text-indigo-900">#${escapeHtml(code)}</span> <span class="text-gray-700">${item ? escapeHtml(item.name) : '(سيُربط تلقائياً عند توفر الكود)'}</span></div><div class="flex items-center gap-1 shrink-0">${rule.maxQty ? `<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-900 font-bold">كمية: ${rule.maxQty}</span>` : ''}${rule.minOrderAmount ? `<span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-900 font-bold">حد طلب: ${Domain.formatJOD(rule.minOrderAmount)} د</span>` : ''}</div></div>`;
+        document.getElementById('active-limits-summary-box').classList.toggle('hidden', codes.length === 0);
+        if (codes.length === 0) return;
+        document.getElementById('active-limits-drawer-list').innerHTML = codes.slice(0, 150).map(code => {
+          const rule = limits[code]; const item = Store.getState().itemsByCode.get(Domain.normalizeCodeKey(code));
+          return `<div class="px-2.5 py-1.5 flex items-center justify-between gap-2"><div class="min-w-0 flex-1"><span class="font-bold text-gray-900">#${escapeHtml(code)}</span>${item ? `<span class="text-gray-500 truncate mr-1">(${escapeHtml(item.name)})</span>` : ''}</div><div class="flex items-center gap-1.5 shrink-0">${rule.maxQty ? `<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-900 font-bold text-[10px]">حد الكمية: ${rule.maxQty}</span>` : ''}${rule.minOrderAmount ? `<span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-900 font-bold text-[10px]">حد الطلبية: ${Domain.formatJOD(rule.minOrderAmount)} د</span>` : ''}</div></div>`;
         }).join('');
-        previewEl.classList.remove('hidden');
       }
       function renderSuspendedItems() {
-        const suspended = Store.getState().admin.suspendedRows || [];
+        const suspended = Store.getState().admin.suspendedRows;
         document.getElementById('suspended-count').textContent = suspended.length;
-        const container = document.getElementById('suspended-items-list');
-        if (suspended.length === 0) { container.innerHTML = `<p class="text-gray-500 text-center py-3">لا توجد صفوف معلقة — جميع الصفوف سليمة</p>`; return; }
-        container.innerHTML = suspended.map((row, idx) => `
-          <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 space-y-1.5"><div class="flex items-center justify-between"><span class="font-bold text-amber-900">صف #${row.rowNum} • كود: ${escapeHtml(row.code)} • ${escapeHtml(row.warehouse)}</span><button type="button" data-action="save-suspended" data-idx="${idx}" class="touch-fast px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">حفظ وتفعيل</button></div>
-            <div class="grid grid-cols-2 sm:grid-cols-6 gap-1.5">
-              <input id="sus-name-${idx}" value="${escapeHtml(row.name)}" placeholder="اسم الصنف" class="col-span-2 bg-white border border-gray-300 rounded-lg px-2 py-1" />
-              <input id="sus-price-${idx}" type="number" step="0.001" value="${escapeHtml(row.price)}" placeholder="السعر" class="bg-white border border-gray-300 rounded-lg px-2 py-1" />
-              <input id="sus-bonus-${idx}" type="number" step="0.1" value="${escapeHtml(row.bonus)}" placeholder="البونص %" class="bg-white border border-gray-300 rounded-lg px-2 py-1" />
-              <input id="sus-tax-${idx}" type="number" step="0.1" value="${escapeHtml(row.tax ?? 0)}" placeholder="الضريبة %" class="bg-white border border-gray-300 rounded-lg px-2 py-1" />
-              <input id="sus-stock-${idx}" type="number" step="1" min="0" value="${row.stock === null || row.stock === undefined ? '' : escapeHtml(row.stock)}" placeholder="المتوفر" class="bg-white border border-gray-300 rounded-lg px-2 py-1" />
-            </div></div>`).join('');
+        const list = document.getElementById('suspended-items-list');
+        if (suspended.length === 0) { list.innerHTML = `<p class="text-gray-500 text-center py-3">لا توجد صفوف معلقة حالياً ✅</p>`; return; }
+        list.innerHTML = suspended.map((row, idx) => `<div class="bg-amber-50/70 border border-amber-200 rounded-xl p-2.5 space-y-2"><div class="flex items-center justify-between"><span class="font-bold text-amber-900">صف #${row.rowNum} • كود: ${escapeHtml(row.code)}</span><button type="button" data-action="dismiss-suspended" data-idx="${idx}" class="text-gray-400 hover:text-rose-600 font-bold">✕ تجاهل</button></div><div class="grid grid-cols-2 sm:grid-cols-6 gap-1.5"><input id="susp-name-${idx}" type="text" value="${escapeHtml(row.name)}" placeholder="اسم الصنف" class="col-span-2 bg-white border border-gray-200 rounded-lg px-2 py-1 text-[11px]" /><input id="susp-price-${idx}" type="number" step="0.001" value="${row.price}" placeholder="السعر" class="bg-white border border-gray-200 rounded-lg px-2 py-1 text-[11px]" /><input id="susp-bonus-${idx}" type="number" step="1" value="${row.bonus}" placeholder="البونص %" class="bg-white border border-gray-200 rounded-lg px-2 py-1 text-[11px]" /><input id="susp-tax-${idx}" type="number" step="0.1" value="${row.tax || 0}" placeholder="الضريبة %" class="bg-white border border-gray-200 rounded-lg px-2 py-1 text-[11px]" /><input id="susp-stock-${idx}" type="number" step="1" value="${row.stock !== null && row.stock !== undefined ? row.stock : ''}" placeholder="المتوفر" class="bg-white border border-gray-200 rounded-lg px-2 py-1 text-[11px]" /></div><button type="button" data-action="approve-suspended" data-idx="${idx}" class="w-full py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px]">اعتماد وحفظ في ذاكرة الكود</button></div>`).join('');
       }
-      function renderItemsList() {
-        const state = Store.getState(); const q = (document.getElementById('admin-item-search').value || '').trim().toLowerCase();
-        const list = q ? state.items.filter(i => i.name.toLowerCase().includes(q) || String(i.code).toLowerCase().includes(q) || (i.warehouse || '').toLowerCase().includes(q)) : state.items.slice(0, 80);
-        const nowTs = Date.now();
-        document.getElementById('admin-items-list').innerHTML = list.slice(0, 100).map(item => {
-          const isNewOn = Domain.isNewRuleActive(item, nowTs);
-          const isNewManual = item.newSource === 'manual' && isNewOn;
-          const isNewAuto = item.newSource === 'automatic' && isNewOn;
-          const newBadgeLabel = isNewManual ? 'NEW يدوي' : isNewAuto ? 'NEW تلقائي' : 'NEW';
-          const newBtnClass = isNewManual ? 'bg-sky-600 text-white' : isNewAuto ? 'bg-sky-100 text-sky-900 border border-sky-400' : 'bg-gray-100 text-gray-600';
-          return `
-          <div class="py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]"><div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-1"><span class="font-bold text-[#0F294A]">#${escapeHtml(item.code)}</span><span class="px-1.5 py-0.2 rounded bg-gray-100 text-gray-600 text-[10px]">${escapeHtml(item.warehouse)}</span><span class="px-1.5 py-0.2 rounded bg-amber-50 text-amber-800 text-[10px]">ضريبة: ${Domain.normalizeTaxPercent(item.tax)}%</span>${item.stock !== null && item.stock !== undefined ? `<span class="px-1.5 py-0.2 rounded ${item.stock <= 0 ? 'bg-rose-100 text-rose-800' : 'bg-emerald-50 text-emerald-800'} text-[10px] font-bold">متوفر: ${item.stock}</span>` : ''}</div><p class="font-en font-bold text-gray-800 truncate" dir="ltr" style="text-align:right">${escapeHtml(item.name)}</p></div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" data-action="toggle-item-flash" data-item-id="${escapeHtml(item.id)}" class="touch-fast px-2.5 py-1 rounded-lg font-bold ${item.isFlashSale ? 'bg-amber-500 text-white' : 'bg-gray-100 text-gray-600'}">⚡ Flash</button>
-              <button type="button" data-action="toggle-item-new" data-item-id="${escapeHtml(item.id)}" class="touch-fast px-2.5 py-1 rounded-lg font-bold ${newBtnClass}">${newBadgeLabel}</button>
-              <button type="button" data-action="toggle-item-hide" data-item-id="${escapeHtml(item.id)}" class="touch-fast px-2.5 py-1 rounded-lg font-bold ${item.isHidden ? 'bg-rose-600 text-white' : 'bg-gray-100 text-gray-600'}">${item.isHidden ? 'مخفي' : 'إخفاء'}</button>
-            </div></div>`;
+      function renderAdminItemsList() {
+        const state = Store.getState();
+        const q = (document.getElementById('admin-item-search')?.value || '').trim().toLowerCase();
+        const filtered = state.items.filter(it => !q || it.name.toLowerCase().includes(q) || String(it.code).toLowerCase().includes(q) || (it.warehouse || '').toLowerCase().includes(q));
+        document.getElementById('admin-items-list').innerHTML = filtered.slice(0, 100).map(item => `<div class="py-2 flex items-center justify-between gap-2 text-[11px]"><div class="min-w-0 flex-1"><p class="font-bold text-gray-900 truncate"><span class="font-en text-gray-500">#${escapeHtml(item.code)}</span> ${escapeHtml(item.name)}</p><p class="text-[10.5px] text-gray-500 truncate">${escapeHtml(item.warehouse)} • ${Domain.formatJOD(item.price)} د • بونص ${item.bonus}% • ضريبة ${Domain.normalizeTaxPercent(item.tax)}% ${item.stock !== null && item.stock !== undefined ? `• <strong class="text-teal-700">متوفر: ${item.stock}</strong>` : ''} ${item.maxOrderQty ? `• <strong class="text-indigo-700">حد الكمية: ${item.maxOrderQty}</strong>` : ''} ${item.minOrderAmount ? `• <strong class="text-purple-700">حد الطلبية: ${Domain.formatJOD(item.minOrderAmount)} د</strong>` : ''}</p></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" data-action="toggle-item-flag" data-item-id="${escapeHtml(item.id)}" data-flag="isFlashSale" class="px-2 py-1 rounded-lg font-bold border ${item.isFlashSale ? 'bg-amber-400 text-amber-950 border-amber-500' : 'bg-gray-50 text-gray-600 border-gray-200'}">⚡ Flash</button><button type="button" data-action="toggle-item-flag" data-item-id="${escapeHtml(item.id)}" data-flag="isHidden" class="px-2 py-1 rounded-lg font-bold border ${item.isHidden ? 'bg-rose-600 text-white border-rose-700' : 'bg-gray-50 text-gray-600 border-gray-200'}">${item.isHidden ? 'مخفي' : 'ظاهر'}</button></div></div>`).join('');
+      }
+      function renderOrdersList(orders = Store.getState().admin.recentOrders) {
+        const listEl = document.getElementById('admin-orders-list'); if (!listEl) return;
+        if (!orders || orders.length === 0) { listEl.innerHTML = `<p class="text-gray-500 text-center py-4">لا توجد طلبات مسجلة خلال آخر 30 يوماً</p>`; return; }
+        listEl.innerHTML = orders.map(order => {
+          const isConfirmed = order.status === 'confirmed' || order.stockDeducted;
+          const dateStr = formatLastUpdatedText(order.createdAt);
+          const itemsPreview = (order.items || []).slice(0, 6).map(it => `<span class="inline-block bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded text-[10px]">${escapeHtml(it.name)} × <strong>${it.qty}</strong></span>`).join(' ');
+          return `<div class="rounded-2xl border p-3 space-y-2 ${isConfirmed ? 'bg-emerald-50/40 border-emerald-200' : 'bg-white border-gray-200'}"><div class="flex flex-wrap items-center justify-between gap-2"><div><p class="font-extrabold text-gray-900">${escapeHtml(order.pharmacyName || 'صيدلية')} <span class="text-gray-500 font-semibold">(${escapeHtml(order.requesterName || '')})</span></p><p class="text-[10.5px] text-gray-500">${escapeHtml(order.pharmacyPhone || '')} • ${escapeHtml(dateStr)} • الإجمالي: <strong class="text-[#0F294A]">${Domain.formatJOD(order.totalAmount)} د.أ</strong></p></div><div class="flex items-center gap-1.5">${isConfirmed ? `<span class="px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-300 text-[10.5px] font-extrabold">✓ مؤكدة ومخصومة من الستوك</span>` : `<button type="button" data-action="confirm-order-deduct" data-order-id="${escapeHtml(order.id)}" class="touch-fast btn-tactile px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold shadow-xs">✓ تأكيد الفاتورة وخصم المخزون</button>`}</div></div><div class="flex flex-wrap gap-1">${itemsPreview}${(order.items || []).length > 6 ? `<span class="text-[10px] text-gray-500">+${order.items.length - 6} أخرى</span>` : ''}</div></div>`;
         }).join('');
       }
-      async function loadOrders() {
-        const container = document.getElementById('admin-orders-list');
-        container.innerHTML = `<p class="text-center text-gray-500 py-6 font-bold">جاري تحميل الطلبات المسجلة...</p>`;
+      async function loadRecentOrders() {
+        const listEl = document.getElementById('admin-orders-list');
+        if (listEl) listEl.innerHTML = `<p class="text-gray-500 text-center py-4">جاري تحميل الطلبات المسجلة...</p>`;
         try {
-          const { orders, deletedCount, thirtyDaysMs } = await FirebaseRepo.fetchRecentOrders();
+          const { orders, deletedCount } = await FirebaseRepo.fetchRecentOrders();
           Store.dispatch({ type: 'SET_ADMIN_STATE', patch: { recentOrders: orders } });
-          if (deletedCount > 0) showToast(`تم حذف ${deletedCount} طلب منتهي الصلاحية (أقدم من 30 يوم) تلقائياً`, 'info');
-          if (orders.length === 0) { container.innerHTML = `<p class="text-center text-gray-500 py-8 font-bold">لا توجد طلبات مسجلة في السجل حالياً</p>`; return; }
-          container.innerHTML = orders.map(order => {
-            const isConfirmed = order.status === 'confirmed';
-            const dateStr = order.createdAt ? new Date(order.createdAt).toLocaleString('ar-JO', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
-            const itemsSummary = (order.items || []).map(it => `<div class="flex items-center justify-between gap-2 py-0.5 border-b border-gray-100 last:border-0"><span class="font-en truncate text-gray-800" dir="ltr" style="text-align:right">${escapeHtml(it.name)}</span><span class="font-bold text-[#0F294A] shrink-0">× ${it.qty}</span></div>`).join('');
-            const daysLeft = Math.max(1, Math.ceil(((Number(order.expiresAt) || ((Number(order.createdAt) || Date.now()) + thirtyDaysMs)) - Date.now()) / 86400000));
-            return `
-              <div class="rounded-2xl border p-3 space-y-2 ${isConfirmed ? 'bg-emerald-50/60 border-emerald-200' : 'bg-gray-50 border-gray-200'}">
-                <div class="flex flex-wrap items-start justify-between gap-2"><div><div class="flex flex-wrap items-center gap-1.5"><span class="font-extrabold text-gray-900 text-xs">${escapeHtml(order.pharmacyName || 'صيدلية')}</span><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isConfirmed ? 'bg-emerald-600 text-white' : 'bg-amber-100 text-amber-800'}">${isConfirmed ? '✓ مؤكدة ومخصومة من المخزون' : '⏳ بانتظار التأكيد'}</span><span class="px-1.5 py-0.5 rounded-full text-[9.5px] font-bold bg-gray-100 text-gray-600 border border-gray-200">تُحذف خلال ${daysLeft} يوم</span></div><p class="text-[10.5px] text-gray-600 mt-0.5">${escapeHtml(order.requesterName || '')} • ${escapeHtml(order.pharmacyPhone || '')} • ${escapeHtml(dateStr)}</p></div>
-                  <div class="text-left"><span class="font-black text-[#0F294A] text-xs block">${Domain.formatJOD(order.totalAmount)} د.أ</span><span class="text-[10px] text-gray-500">${order.itemsCount || (order.items || []).length} أصناف</span></div></div>
-                <div class="bg-white rounded-xl border border-gray-200 p-2 max-h-36 overflow-y-auto">${itemsSummary}</div>
-                <div class="flex items-center justify-end gap-2">${isConfirmed ? `<span class="text-[10.5px] font-bold text-emerald-700">تم خصم الكميات من الستوك المتاح</span>` : `<button type="button" data-action="confirm-order-stock" data-order-id="${escapeHtml(order.id)}" class="touch-fast btn-tactile px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] shadow">✓ تأكيد الفاتورة وخصم من الستوك</button>`}</div>
-              </div>`;
-          }).join('');
-        } catch (err) { container.innerHTML = `<p class="text-center text-rose-600 py-6 font-bold">تعذر تحميل الطلبات: ${escapeHtml(err?.message || '')}</p>`; }
+          if (deletedCount > 0) showToast(`تم حذف ${deletedCount} طلب قديم تجاوز 30 يوماً تلقائياً`, 'info');
+          renderOrdersList(orders);
+        } catch (err) { FirebaseRepo.handleFirebaseError(err, 'جلب الطلبات'); }
       }
       async function confirmOrderAndDeductStock(orderId) {
-        const state = Store.getState(); const order = (state.admin.recentOrders || []).find(o => o.id === orderId);
-        if (!order || order.status === 'confirmed') return;
+        const state = Store.getState(); const order = state.admin.recentOrders.find(o => o.id === orderId);
+        if (!order || order.stockDeducted) return;
+        const nextAdjustments = { ...(state.settings.stockAdjustments || {}) };
+        (order.items || []).forEach(line => {
+          const whKey = Domain.getWarehouseCodeKey(line.code, line.warehouse);
+          nextAdjustments[whKey] = Math.max(0, Math.floor(Number(nextAdjustments[whKey] || 0))) + Math.max(0, Math.floor(Number(line.qty || 0)));
+        });
+        const nextStockUpdatedAt = Date.now();
         setSyncBanner(true, 'جاري تأكيد الفاتورة وخصم الكميات من المخزون...');
         try {
-          const nextAdjustments = { ...(state.settings.stockAdjustments || {}) };
-          for (const line of (order.items || [])) {
-            const key = Domain.getWarehouseCodeKey(line.code, line.warehouse || 'مستودع عام');
-            nextAdjustments[key] = (Number(nextAdjustments[key]) || 0) + Math.max(0, Math.floor(Number(line.qty) || 0));
-          }
-          const stockNowTs = Date.now();
-          await FirebaseRepo.saveConfigPatch({ stockAdjustments: nextAdjustments, stockUpdatedAt: stockNowTs });
-          await FirebaseRepo.updateOrderStatus(orderId, { status: 'confirmed', stockDeducted: true, confirmedAt: stockNowTs });
-          Store.dispatch({ type: 'MERGE_SETTINGS', patch: { stockAdjustments: nextAdjustments, stockUpdatedAt: stockNowTs }, reapplyRules: true });
-          CartActions.clampCartToAvailableStock(); StoreView.render(); await loadOrders();
-          showToast('تم تأكيد الفاتورة وخصم الكميات من المخزون للجميع', 'success');
+          await FirebaseRepo.saveConfigPatch({ stockAdjustments: nextAdjustments, stockUpdatedAt: nextStockUpdatedAt });
+          await FirebaseRepo.updateOrderStatus(orderId, { status: 'confirmed', stockDeducted: true, confirmedAt: nextStockUpdatedAt });
+          Store.dispatch({ type: 'MERGE_SETTINGS', patch: { stockAdjustments: nextAdjustments, stockUpdatedAt: nextStockUpdatedAt }, reapplyRules: true });
+          StorageRepo.set(LS_KEYS.CACHED_SETTINGS, Store.getState().settings);
+          order.status = 'confirmed'; order.stockDeducted = true;
+          renderOrdersList(state.admin.recentOrders); refreshStats();
+          showToast('تم تأكيد الفاتورة وخصم كمياتها من الستوك بنجاح', 'success');
         } catch (err) { FirebaseRepo.handleFirebaseError(err, 'تأكيد الفاتورة وخصم المخزون'); }
-        finally { setSyncBanner(false); }
-      }
-
-      async function saveWarehouseLogo(file) {
-        if (!file) return;
-        if (!file.type.startsWith('image/')) { showToast('يرجى اختيار ملف صورة صالح', 'error'); return; }
-        setSyncBanner(true, 'جاري ضغط وحفظ شعار المستودع...');
-        try {
-          const compressedDataUrl = await new Promise((resolve, reject) => {
-            const reader = new FileReader(); reader.onerror = () => reject(new Error('تعذر قراءة الصورة'));
-            reader.onload = (e) => {
-              const img = new Image(); img.onerror = () => reject(new Error('تعذر تحميل الصورة للمعالجة'));
-              img.onload = () => {
-                try {
-                  const MAX_SIZE = 240; let w = img.naturalWidth || img.width; let h = img.naturalHeight || img.height;
-                  if (w > MAX_SIZE || h > MAX_SIZE) { if (w >= h) { h = Math.round((h * MAX_SIZE) / w); w = MAX_SIZE; } else { w = Math.round((w * MAX_SIZE) / h); h = MAX_SIZE; } }
-                  const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
-                  const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
-                  resolve(canvas.toDataURL('image/webp', 0.86));
-                } catch (err) { reject(err); }
-              };
-              img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-          });
-          await FirebaseRepo.saveConfigPatch({ logoUrl: compressedDataUrl });
-          Store.dispatch({ type: 'MERGE_SETTINGS', patch: { logoUrl: compressedDataUrl } });
-          showToast('تم حفظ شعار المستودع وتعميمه بنجاح', 'success');
-        } catch (err) { FirebaseRepo.handleFirebaseError(err, 'حفظ شعار المستودع'); }
         finally { setSyncBanner(false); }
       }
 
       function bindDelegatedListeners() {
         const modalEl = document.getElementById('admin-login-modal');
         modalEl.addEventListener('click', (event) => {
-          if (event.target === modalEl) { closeModal(); return; }
-          const trigger = event.target.closest('[data-action]'); if (!trigger) return;
-          if (trigger.dataset.action === 'close-admin-modal') closeModal();
-          else if (trigger.dataset.action === 'submit-admin-login') submitLogin();
+          if (event.target === modalEl || event.target.closest('[data-action="close-admin-modal"]')) closeModal();
+          else if (event.target.closest('[data-action="submit-admin-login"]')) submitLogin();
         });
         modalEl.addEventListener('keydown', (event) => { if (event.target.dataset.action === 'login-pass-input' && event.key === 'Enter') submitLogin(); });
-        WelcomeAds.bindAdminListeners();
-
-        const viewEl = document.getElementById('view-admin');
-        viewEl.addEventListener('pointerdown', (event) => {
-          const tactileEl = event.target.closest('.btn-tactile');
-          if (tactileEl && !tactileEl.disabled) { MicroFX.pulseTactileButton(tactileEl); MicroFX.spawnTouchRipple(tactileEl, event.clientX, event.clientY); MicroFX.triggerHaptic(10); }
-        }, { passive: true });
-        viewEl.addEventListener('change', async (event) => {
-          const target = event.target;
-          if (target.dataset.action === 'upload-logo-file') { await saveWarehouseLogo(target.files?.[0]); target.value = ''; }
-          else if (target.dataset.action === 'upload-catalog-excel') {
+        const adminEl = document.getElementById('view-admin');
+        adminEl.addEventListener('input', (event) => { if (event.target.dataset.action === 'admin-item-search') renderAdminItemsList(); });
+        adminEl.addEventListener('change', async (event) => {
+          const target = event.target; const action = target.dataset.action;
+          if (action === 'upload-catalog-excel') {
             const file = target.files?.[0]; if (!file) return;
             try {
-              setSyncBanner(true, 'جاري قراءة ملف الأصناف الرئيسي...');
-              const rows = await ExcelParser.readExcelRows(file); const state = Store.getState();
-              const { parsed, suspended } = ExcelParser.parseCatalogRows(rows, state.settings.codeMemory, state.settings.itemLimits);
+              const rows = await ExcelParser.readExcelRows(file);
+              const { parsed, suspended } = ExcelParser.parseCatalogRows(rows, Store.getState().settings.codeMemory, Store.getState().settings.itemLimits);
               Store.dispatch({ type: 'SET_ADMIN_STATE', patch: { pendingImportItems: parsed, suspendedRows: suspended } });
-              const previewBox = document.getElementById('excel-import-preview');
-              if (parsed.length > 0) { previewBox.classList.remove('hidden'); document.getElementById('excel-preview-stats').textContent = `تم تجهيز ${parsed.length} صنف سليم في ${new Set(parsed.map(i => i.warehouse)).size} مستودع • ${suspended.length} صف معلق للمراجعة`; }
-              else { previewBox.classList.add('hidden'); showToast('لم يتم العثور على أصناف صالحة', 'error'); }
+              document.getElementById('excel-import-preview').classList.remove('hidden');
+              document.getElementById('excel-preview-stats').textContent = `تم تجهيز ${parsed.length} صنف صالح • ${parsed.filter(i => i.stock !== null).length} صنف برصيد متوفر • ${suspended.length} صف معلق يحتاج مراجعة`;
               renderSuspendedItems();
-            } catch (err) { showToast(`خطأ في قراءة ملف الأصناف: ${err.message}`, 'error'); }
-            finally { setSyncBanner(false); target.value = ''; }
-          } else if (target.dataset.action === 'upload-limits-excel') {
+            } catch (err) { showToast(`خطأ في قراءة ملف الأصناف: ${err?.message || ''}`, 'error'); }
+            target.value = '';
+          } else if (action === 'upload-limits-excel') {
             const file = target.files?.[0]; if (!file) return;
             try {
-              setSyncBanner(true, 'جاري تحليل ملف حدود الأصناف...');
               const rows = await ExcelParser.readExcelRows(file);
               const { parsedLimits, validRowsCount } = ExcelParser.parseLimitsRows(rows);
-              if (validRowsCount === 0) { showToast('لم يتم العثور على قيود صالحة في الأعمدة 1 و12 و16', 'error'); document.getElementById('limits-import-preview').classList.add('hidden'); return; }
               Store.dispatch({ type: 'SET_ADMIN_STATE', patch: { pendingLimitsMap: parsedLimits } });
-              renderLimitsPreview(); showToast(`تم تحليل ${validRowsCount} قاعدة حد صنف بنجاح`, 'success');
-            } catch (err) { showToast(`خطأ في قراءة ملف الحدود: ${err.message}`, 'error'); }
-            finally { setSyncBanner(false); target.value = ''; }
-          }
+              const uniqueCodes = Object.keys(parsedLimits);
+              const matchedCount = Store.getState().items.filter(it => parsedLimits[Domain.normalizeCodeKey(it.code)]).length;
+              document.getElementById('limits-import-preview').classList.remove('hidden');
+              document.getElementById('limits-preview-stats').textContent = `تم استخراج ${validRowsCount} قاعدة صالحة (${uniqueCodes.length} كود فريد) • تطابق حالياً ${matchedCount} صنف في القائمة`;
+              document.getElementById('limits-preview-table').innerHTML = uniqueCodes.slice(0, 80).map(code => {
+                const rule = parsedLimits[code]; const found = Store.getState().itemsByCode.get(Domain.normalizeCodeKey(code));
+                return `<div class="px-2.5 py-1.5 flex items-center justify-between gap-2"><div class="min-w-0 flex-1"><span class="font-bold text-gray-900">#${escapeHtml(code)}</span>${found ? `<span class="text-emerald-700 text-[10px] mr-1">✓ ${escapeHtml(found.name)}</span>` : `<span class="text-gray-400 text-[10px] mr-1">(سيُطبق عند رفع الكود)</span>`}</div><div class="flex items-center gap-1.5 shrink-0">${rule.maxQty ? `<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-900 font-bold text-[10px]">حد الكمية: ${rule.maxQty}</span>` : ''}${rule.minOrderAmount ? `<span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-900 font-bold text-[10px]">حد الطلبية: ${Domain.formatJOD(rule.minOrderAmount)} د</span>` : ''}</div></div>`;
+              }).join('');
+            } catch (err) { showToast(`خطأ في قراءة ملف حدود الأصناف: ${err?.message || ''}`, 'error'); }
+            target.value = '';
+          } else if (action === 'upload-logo-file') {
+            const file = target.files?.[0]; if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              const img = new Image();
+              img.onload = async () => {
+                const MAX_SIZE = 220; let { width, height } = img;
+                if (width > MAX_SIZE || height > MAX_SIZE) {
+                  if (width >= height) { height = Math.round((height * MAX_SIZE) / width); width = MAX_SIZE; }
+                  else { width = Math.round((width * MAX_SIZE) / height); height = MAX_SIZE; }
+                }
+                const canvas = document.createElement('canvas'); canvas.width = width; canvas.height = height;
+                canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+                let dataUrl = canvas.toDataURL('image/webp', 0.85);
+                if (!dataUrl.startsWith('data:image/webp')) dataUrl = canvas.toDataURL('image/png');
+                setSyncBanner(true, 'جاري حفظ شعار المستودع في السحابة...');
+                try {
+                  await FirebaseRepo.saveConfigPatch({ logoUrl: dataUrl });
+                  Store.dispatch({ type: 'MERGE_SETTINGS', patch: { logoUrl: dataUrl } });
+                  StorageRepo.set(LS_KEYS.CACHED_SETTINGS, Store.getState().settings);
+                  applyWarehouseLogoUI(); showToast('تم رفع وحفظ شعار المستودع في السحابة بنجاح', 'success');
+                } catch (err) { FirebaseRepo.handleFirebaseError(err, 'رفع الشعار'); }
+                finally { setSyncBanner(false); }
+              };
+              img.onerror = () => showToast('تعذر قراءة ملف الصورة', 'error');
+              img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file); target.value = '';
+          } else if (action === 'upload-welcome-ad') {
+            const file = target.files?.[0]; await WelcomeAds.handleFileSelect(target.dataset.slot, file); target.value = '';
+          } else if (action === 'toggle-welcome-ads-enabled') { WelcomeAds.setEnabled(target.checked); }
         });
-        viewEl.addEventListener('input', (event) => { if (event.target.dataset.action === 'admin-item-search') renderItemsList(); });
-        viewEl.addEventListener('click', async (event) => {
+
+        adminEl.addEventListener('click', async (event) => {
           const trigger = event.target.closest('[data-action]'); if (!trigger) return;
-          const { action, tab, template, itemId, idx, orderId, replace } = trigger.dataset;
-          const state = Store.getState();
+          const { action, tab, template, idx, replace, itemId, flag, orderId } = trigger.dataset;
           switch (action) {
+            case 'exit-admin': exit(); break;
             case 'logout-admin': logout(); break;
-            case 'exit-admin': exitDashboard(); break;
             case 'switch-admin-tab': switchTab(tab); break;
             case 'download-template': ExcelParser.downloadTemplate(template); break;
             case 'show-confirm-clear-items': document.getElementById('confirm-clear-box').classList.remove('hidden'); break;
             case 'hide-confirm-clear-items': document.getElementById('confirm-clear-box').classList.add('hidden'); break;
+            case 'show-confirm-clear-limits': document.getElementById('confirm-clear-limits-box').classList.remove('hidden'); break;
+            case 'hide-confirm-clear-limits': document.getElementById('confirm-clear-limits-box').classList.add('hidden'); break;
             case 'execute-clear-items': {
-              document.getElementById('confirm-clear-box').classList.add('hidden'); setSyncBanner(true, 'جاري حذف قائمة الأصناف من السحابة...');
+              document.getElementById('confirm-clear-box').classList.add('hidden');
+              setSyncBanner(true, 'جاري حذف جميع الأصناف من السحابة...');
               try {
-                const nowTs = Date.now();
-                await FirebaseRepo.clearAllChunks(); await FirebaseRepo.saveConfigPatch({ lastUpdatedAt: nowTs, stockAdjustments: {} });
-                await CatalogCacheDB.clearItems();
-                Store.dispatch({ type: 'MERGE_SETTINGS', patch: { lastUpdatedAt: nowTs, stockAdjustments: {} } });
-                Store.dispatch({ type: 'SET_ITEMS', items: [], reason: 'clear' }); CartActions.clearCart();
-                updateStats(); renderItemsList(); renderActiveLimitsSummary(); showToast('تم حذف القائمة الحالية بنجاح مع بقاء الذاكرة والحدود', 'success');
+                await FirebaseRepo.clearAllChunks();
+                await FirebaseRepo.saveConfigPatch({ stockAdjustments: {}, lastUpdatedAt: Date.now() });
+                Store.dispatch({ type: 'MERGE_SETTINGS', patch: { stockAdjustments: {} } });
+                Store.dispatch({ type: 'SET_ITEMS', items: [], markCatalogLoaded: true });
+                await CatalogCacheDB.clearItems(); CartActions.clearCart(); refreshStats(); renderAdminItemsList();
+                showToast('تم حذف القائمة الحالية بنجاح مع بقاء ذاكرة القواعد والحدود محفوظة', 'success');
               } catch (err) { FirebaseRepo.handleFirebaseError(err, 'حذف القائمة'); }
               finally { setSyncBanner(false); }
               break;
             }
-            case 'commit-imported-items': {
-              const pending = state.admin.pendingImportItems || []; if (pending.length === 0) return;
-              setSyncBanner(true, 'جاري حفظ القائمة الجديدة في السحابة...');
-              try {
-                const nowTs = Date.now();
-                const { nextMemory, newlyMarkedCount } = Domain.computeNextCodeMemoryForImport(state.items, pending, state.settings.codeMemory, nowTs);
-                const saveTs = await FirebaseRepo.saveItemsChunks(pending);
-                await FirebaseRepo.saveConfigPatch({ stockAdjustments: {}, codeMemory: nextMemory });
-                Store.dispatch({ type: 'MERGE_SETTINGS', patch: { lastUpdatedAt: saveTs, stockAdjustments: {}, codeMemory: nextMemory } });
-                Store.dispatch({ type: 'SET_ITEMS', items: pending, markCatalogLoaded: true, reason: 'import' });
-                await CatalogCacheDB.setItems(Store.getState().items);
-                Store.dispatch({ type: 'SET_ADMIN_STATE', patch: { pendingImportItems: [] } });
-                document.getElementById('excel-import-preview').classList.add('hidden');
-                CartActions.clampCartToAvailableStock(); updateStats(); renderItemsList(); renderActiveLimitsSummary();
-                try { const syncRes = await FirebaseRepo.syncCatalogToClinicsPortal(Store.getState().items, saveTs); showToast(`تم حفظ ${pending.length} صنف${newlyMarkedCount > 0 ? ` • تم وسم ${newlyMarkedCount} صنف بـ NEW` : ''} ومزامنة ${syncRes.count} صنف للعيادات`, 'success'); }
-                catch (syncErr) { showToast(`تم حفظ ${pending.length} صنف في الصيدليات${newlyMarkedCount > 0 ? ` • NEW تلقائي: ${newlyMarkedCount}` : ''}`, 'success'); }
-              } catch (err) { FirebaseRepo.handleFirebaseError(err, 'حفظ القائمة'); }
-              finally { setSyncBanner(false); }
-              break;
-            }
-            case 'show-confirm-clear-limits': document.getElementById('confirm-clear-limits-box').classList.remove('hidden'); break;
-            case 'hide-confirm-clear-limits': document.getElementById('confirm-clear-limits-box').classList.add('hidden'); break;
             case 'execute-clear-limits': {
-              document.getElementById('confirm-clear-limits-box').classList.add('hidden'); setSyncBanner(true, 'جاري مسح حدود الأصناف من السحابة...');
+              document.getElementById('confirm-clear-limits-box').classList.add('hidden');
+              setSyncBanner(true, 'جاري مسح جميع حدود الأصناف من السحابة...');
               try {
                 await FirebaseRepo.saveConfigPatch({ itemLimits: {} });
                 Store.dispatch({ type: 'MERGE_SETTINGS', patch: { itemLimits: {} }, reapplyRules: true });
-                CartActions.clampCartToAvailableStock(); updateStats(); renderActiveLimitsSummary(); showToast('تم مسح جميع قواعد حدود الأصناف بنجاح', 'success');
+                StorageRepo.set(LS_KEYS.CACHED_SETTINGS, Store.getState().settings);
+                renderActiveLimitsUI(); renderAdminItemsList(); refreshStats(); showToast('تم مسح جميع قواعد حدود الأصناف بنجاح', 'success');
               } catch (err) { FirebaseRepo.handleFirebaseError(err, 'مسح الحدود'); }
               finally { setSyncBanner(false); }
               break;
             }
+            case 'commit-imported-items': {
+              const pending = Store.getState().admin.pendingImportItems;
+              if (pending.length === 0) { showToast('لا توجد أصناف جاهزة للاعتماد', 'error'); return; }
+              setSyncBanner(true, `جاري حفظ ${pending.length} صنف ومزامنة بوابة الصيادلة والعيادات...`);
+              try {
+                const saveTs = await FirebaseRepo.saveItemsChunks(pending);
+                await FirebaseRepo.saveConfigPatch({ stockAdjustments: {}, stockUpdatedAt: saveTs });
+                Store.dispatch({ type: 'MERGE_SETTINGS', patch: { lastUpdatedAt: saveTs, stockUpdatedAt: saveTs, stockAdjustments: {} } });
+                Store.dispatch({ type: 'SET_ITEMS', items: pending, markCatalogLoaded: true });
+                Store.dispatch({ type: 'SET_ADMIN_STATE', patch: { pendingImportItems: [] } });
+                await CatalogCacheDB.setItems(Store.getState().items);
+                StorageRepo.set(LS_KEYS.CACHED_SETTINGS, Store.getState().settings);
+                let clinicSyncMsg = '';
+                try {
+                  const res = await FirebaseRepo.syncCatalogToClinicsPortal(pending, saveTs);
+                  clinicSyncMsg = ` • تمت مزامنة ${res.count} صنف لبوابة العيادات تلقائياً`;
+                } catch {}
+                document.getElementById('excel-import-preview').classList.add('hidden');
+                CartActions.clampCartToAvailableStock(); refreshStats(); renderAdminItemsList();
+                showToast(`تم حفظ واعتماد ${pending.length} صنف بنجاح${clinicSyncMsg}`, 'success');
+              } catch (err) { FirebaseRepo.handleFirebaseError(err, 'حفظ القائمة'); }
+              finally { setSyncBanner(false); }
+              break;
+            }
             case 'commit-imported-limits': {
-              const pendingLimits = state.admin.pendingLimitsMap || {}; const count = Object.keys(pendingLimits).length; if (count === 0) return;
-              const nextLimits = replace === '1' ? { ...pendingLimits } : { ...(state.settings.itemLimits || {}), ...pendingLimits };
-              setSyncBanner(true, 'جاري حفظ حدود الأصناف وتطبيقها للجميع...');
+              const pendingLimits = Store.getState().admin.pendingLimitsMap;
+              if (Object.keys(pendingLimits).length === 0) { showToast('لا توجد قواعد حدود جاهزة للاعتماد', 'error'); return; }
+              const nextLimits = replace === '1' ? { ...pendingLimits } : { ...(Store.getState().settings.itemLimits || {}), ...pendingLimits };
+              setSyncBanner(true, 'جاري حفظ حدود الأصناف وربطها بالأكواد في السحابة...');
               try {
                 await FirebaseRepo.saveConfigPatch({ itemLimits: nextLimits });
                 Store.dispatch({ type: 'MERGE_SETTINGS', patch: { itemLimits: nextLimits }, reapplyRules: true });
                 Store.dispatch({ type: 'SET_ADMIN_STATE', patch: { pendingLimitsMap: {} } });
+                StorageRepo.set(LS_KEYS.CACHED_SETTINGS, Store.getState().settings);
                 document.getElementById('limits-import-preview').classList.add('hidden');
-                CartActions.clampCartToAvailableStock(); updateStats(); renderActiveLimitsSummary(); showToast(`تم اعتماد وتطبيق ${count} قاعدة حد صنف بنجاح`, 'success');
-              } catch (err) { FirebaseRepo.handleFirebaseError(err, 'حفظ الحدود'); }
+                CartActions.clampCartToAvailableStock(); renderActiveLimitsUI(); renderAdminItemsList(); refreshStats();
+                showToast('تم حفظ واعتماد قواعد حدود الأصناف بنجاح', 'success');
+              } catch (err) { FirebaseRepo.handleFirebaseError(err, 'حفظ حدود الأصناف'); }
               finally { setSyncBanner(false); }
               break;
             }
             case 'toggle-active-limits': {
               const list = document.getElementById('active-limits-drawer-list'); const arrow = document.getElementById('active-limits-drawer-arrow');
-              const isHidden = list.classList.contains('hidden'); list.classList.toggle('hidden'); arrow.textContent = isHidden ? '▲' : '▼'; break;
+              arrow.textContent = list.classList.toggle('hidden') ? '▼' : '▲'; break;
             }
-            case 'save-suspended': {
-              const i = parseInt(idx, 10); const row = state.admin.suspendedRows[i]; if (!row) return;
-              const name = document.getElementById(`sus-name-${i}`).value.trim();
-              const price = parseFloat(document.getElementById(`sus-price-${i}`).value);
-              const bonus = parseFloat(document.getElementById(`sus-bonus-${i}`).value || '0');
-              const tax = Domain.normalizeTaxPercent(parseFloat(document.getElementById(`sus-tax-${i}`).value || '0'));
-              const rawStock = document.getElementById(`sus-stock-${i}`).value.trim();
-              const stock = rawStock === '' ? null : Math.max(0, Math.floor(Number(rawStock)));
-              if (!name || Number.isNaN(price) || price <= 0) { showToast('يرجى إدخال اسم وسعر صالحين', 'error'); return; }
-              const whCodeKey = Domain.getWarehouseCodeKey(row.code, row.warehouse);
-              const nextMemory = { ...(state.settings.codeMemory || {}), [whCodeKey]: { ...(state.settings.codeMemory?.[whCodeKey] || {}), fixedData: { name, warehouse: row.warehouse, price: Domain.round3(price), bonus, tax, stock, expiry: row.expiry } } };
-              const nextPending = [...(state.admin.pendingImportItems || []), { id: whCodeKey, code: row.code, name, warehouse: row.warehouse, price: Domain.round3(price), bonus, tax, baseStock: stock, stock, expiry: row.expiry, isFlashSale: Boolean(nextMemory[whCodeKey].isFlashSale), isHidden: Boolean(nextMemory[whCodeKey].isHidden) }];
-              const nextSuspended = state.admin.suspendedRows.filter((_, rIdx) => rIdx !== i);
+            case 'dismiss-suspended': {
+              const next = [...Store.getState().admin.suspendedRows]; next.splice(Number(idx), 1);
+              Store.dispatch({ type: 'SET_ADMIN_STATE', patch: { suspendedRows: next } }); renderSuspendedItems(); break;
+            }
+            case 'approve-suspended': {
+              const i = Number(idx); const row = Store.getState().admin.suspendedRows[i]; if (!row) return;
+              const name = document.getElementById(`susp-name-${i}`).value.trim();
+              const price = parseFloat(document.getElementById(`susp-price-${i}`).value);
+              const bonus = parseFloat(document.getElementById(`susp-bonus-${i}`).value) || 0;
+              const tax = Domain.normalizeTaxPercent(document.getElementById(`susp-tax-${i}`).value);
+              const rawStock = document.getElementById(`susp-stock-${i}`).value.trim();
+              const stock = rawStock !== '' ? Math.max(0, Math.floor(Number(rawStock))) : null;
+              if (!name || Number.isNaN(price) || price <= 0) { showToast('يرجى إدخال اسم صحيح وسعر أكبر من صفر', 'error'); return; }
+              const nextMemory = { ...(Store.getState().settings.codeMemory || {}) };
+              nextMemory[Domain.getWarehouseCodeKey(row.code, row.warehouse)] = { ...(nextMemory[Domain.getWarehouseCodeKey(row.code, row.warehouse)] || {}), fixedData: { name, warehouse: row.warehouse, price, bonus, tax, stock, expiry: row.expiry } };
               setSyncBanner(true, 'جاري حفظ التصحيح في السحابة...');
               try {
                 await FirebaseRepo.saveConfigPatch({ codeMemory: nextMemory });
                 Store.dispatch({ type: 'MERGE_SETTINGS', patch: { codeMemory: nextMemory } });
-                Store.dispatch({ type: 'SET_ADMIN_STATE', patch: { pendingImportItems: nextPending, suspendedRows: nextSuspended } });
-                renderSuspendedItems(); document.getElementById('excel-import-preview').classList.remove('hidden');
-                document.getElementById('excel-preview-stats').textContent = `تم تجهيز ${nextPending.length} صنف سليم في ${new Set(nextPending.map(it => it.warehouse)).size} مستودع • ${nextSuspended.length} صف معلق للمراجعة`;
-                showToast(`تم تصحيح الصنف (${row.code}) وحفظه في ذاكرة النظام`, 'success');
+                StorageRepo.set(LS_KEYS.CACHED_SETTINGS, Store.getState().settings);
+                const nextSuspended = [...Store.getState().admin.suspendedRows]; nextSuspended.splice(i, 1);
+                Store.dispatch({ type: 'SET_ADMIN_STATE', patch: { suspendedRows: nextSuspended } });
+                renderSuspendedItems(); showToast('تم حفظ التصحيح في ذاكرة الكود بنجاح', 'success');
               } catch (err) { FirebaseRepo.handleFirebaseError(err, 'حفظ التصحيح'); }
               finally { setSyncBanner(false); }
               break;
             }
-            case 'toggle-item-flash': {
-              const item = state.itemsById.get(itemId); if (!item) return;
-              const whKey = Domain.getWarehouseCodeKey(item.code, item.warehouse);
+            case 'toggle-item-flag': {
+              const state = Store.getState(); const item = state.itemsById.get(itemId); if (!item) return;
+              item[flag] = !item[flag];
               const nextMemory = { ...(state.settings.codeMemory || {}) };
-              nextMemory[whKey] = { ...(nextMemory[whKey] || {}), isFlashSale: !item.isFlashSale };
-              Store.dispatch({ type: 'MERGE_SETTINGS', patch: { codeMemory: nextMemory }, reapplyRules: true });
-              renderItemsList(); showToast('تم التعديل مؤقتاً — اضغط «حفظ التعديلات» لاعتماده في السحابة', 'info'); break;
-            }
-            case 'toggle-item-new': {
-              const item = state.itemsById.get(itemId); if (!item) return;
               const whKey = Domain.getWarehouseCodeKey(item.code, item.warehouse);
-              const nextMemory = { ...(state.settings.codeMemory || {}) };
-              const existing = { ...(nextMemory[whKey] || {}) };
-              const isCurrentlyManualActive = existing.newSource === 'manual' && Number(existing.newUntil || 0) > Date.now();
-              if (isCurrentlyManualActive) { existing.newSource = 'disabled'; existing.newUntil = 0; }
-              else { existing.newSource = 'manual'; existing.newUntil = Date.now() + Domain.NEW_DURATION_MS; }
-              nextMemory[whKey] = existing;
-              Store.dispatch({ type: 'MERGE_SETTINGS', patch: { codeMemory: nextMemory }, reapplyRules: true });
-              renderItemsList(); showToast('تم التعديل مؤقتاً — اضغط «حفظ التعديلات» لاعتماده في السحابة', 'info'); break;
-            }
-            case 'toggle-item-hide': {
-              const item = state.itemsById.get(itemId); if (!item) return;
-              const whKey = Domain.getWarehouseCodeKey(item.code, item.warehouse);
-              const nextMemory = { ...(state.settings.codeMemory || {}) };
-              nextMemory[whKey] = { ...(nextMemory[whKey] || {}), isHidden: !item.isHidden };
-              Store.dispatch({ type: 'MERGE_SETTINGS', patch: { codeMemory: nextMemory }, reapplyRules: true });
-              renderItemsList(); showToast('تم التعديل مؤقتاً — اضغط «حفظ التعديلات» لاعتماده في السحابة', 'info'); break;
+              nextMemory[whKey] = { ...(nextMemory[whKey] || {}), isFlashSale: Boolean(item.isFlashSale), isHidden: Boolean(item.isHidden) };
+              Store.dispatch({ type: 'MERGE_SETTINGS', patch: { codeMemory: nextMemory } });
+              Store.dispatch({ type: 'REBUILD_INDEXES' }); renderAdminItemsList(); break;
             }
             case 'save-code-memory': {
-              setSyncBanner(true, 'جاري حفظ تعديلات الأصناف في السحابة...');
+              setSyncBanner(true, 'جاري حفظ تعديلات Flash Sale والإخفاء...');
               try {
-                await FirebaseRepo.saveConfigPatch({ codeMemory: state.settings.codeMemory || {} });
-                showToast('تم حفظ جميع تعديلات الأصناف بنجاح', 'success');
-              } catch (err) { FirebaseRepo.handleFirebaseError(err, 'حفظ تعديلات الأصناف'); }
+                await FirebaseRepo.saveConfigPatch({ codeMemory: Store.getState().settings.codeMemory });
+                StorageRepo.set(LS_KEYS.CACHED_SETTINGS, Store.getState().settings);
+                showToast('تم حفظ تعديلات الأصناف في السحابة بنجاح', 'success');
+              } catch (err) { FirebaseRepo.handleFirebaseError(err, 'حفظ التعديلات'); }
               finally { setSyncBanner(false); }
               break;
             }
-            case 'reload-orders': loadOrders(); break;
-            case 'confirm-order-stock': confirmOrderAndDeductStock(orderId); break;
-            case 'clear-announcement-text': document.getElementById('set-announcement-text').value = ''; break;
+            case 'reload-orders': loadRecentOrders(); break;
+            case 'confirm-order-deduct': confirmOrderAndDeductStock(orderId); break;
+            case 'clear-announcement-text': {
+              const annInput = document.getElementById('set-announcement-text');
+              if (annInput) { annInput.value = ''; annInput.focus(); } break;
+            }
             case 'clear-warehouse-logo': {
-              setSyncBanner(true, 'جاري إزالة الشعار...');
+              setSyncBanner(true, 'جاري إزالة الشعار من السحابة...');
               try {
                 await FirebaseRepo.saveConfigPatch({ logoUrl: '' });
                 Store.dispatch({ type: 'MERGE_SETTINGS', patch: { logoUrl: '' } });
-                showToast('تمت إزالة الشعار والعودة إلى الحرف الافتراضي', 'success');
+                StorageRepo.set(LS_KEYS.CACHED_SETTINGS, Store.getState().settings);
+                applyWarehouseLogoUI(); showToast('تمت إزالة الشعار بنجاح', 'success');
               } catch (err) { FirebaseRepo.handleFirebaseError(err, 'إزالة الشعار'); }
               finally { setSyncBanner(false); }
               break;
             }
             case 'save-admin-settings': {
-              const minOrder = Math.max(0, Number(document.getElementById('set-min-order').value || 0));
-              const whatsappNumber = document.getElementById('set-whatsapp').value.trim().replace(/[^\d]/g, '') || '962790000000';
+              const minOrder = Math.max(0, Number(document.getElementById('set-min-order').value || 30));
+              const whatsappNumber = document.getElementById('set-whatsapp').value.trim().replace(/\D/g, '') || '962790000000';
               const adminUser = document.getElementById('set-admin-user').value.trim() || 'admin';
-              const adminPass = document.getElementById('set-admin-pass').value.trim() || '1234';
-              const announcementText = document.getElementById('set-announcement-text').value.trim().slice(0, 160);
+              const adminPass = document.getElementById('set-admin-pass').value || '1234';
+              const announcementText = (document.getElementById('set-announcement-text')?.value || '').trim();
               setSyncBanner(true, 'جاري حفظ الإعدادات في السحابة...');
               try {
-                await FirebaseRepo.saveConfigPatch({ minOrder, whatsappNumber, adminUser, adminPass, announcementText });
-                Store.dispatch({ type: 'MERGE_SETTINGS', patch: { minOrder, whatsappNumber, adminUser, adminPass, announcementText } });
-                showToast('تم حفظ الإعدادات في السحابة للجميع', 'success');
+                const patch = { minOrder, whatsappNumber, adminUser, adminPass, announcementText };
+                await FirebaseRepo.saveConfigPatch(patch);
+                Store.dispatch({ type: 'MERGE_SETTINGS', patch });
+                StorageRepo.set(LS_KEYS.CACHED_SETTINGS, Store.getState().settings);
+                showToast('تم حفظ الإعدادات في السحابة بنجاح', 'success');
               } catch (err) { FirebaseRepo.handleFirebaseError(err, 'حفظ الإعدادات'); }
               finally { setSyncBanner(false); }
               break;
             }
+            case 'remove-welcome-ad': WelcomeAds.removeSlot(trigger.dataset.slot); break;
+            case 'swap-welcome-ads': WelcomeAds.swapSlots(); break;
+            case 'save-welcome-ads': WelcomeAds.saveAllToCloud(); break;
           }
         });
       }
-
-      return { openModal, closeModal, openDashboard, exitDashboard, bindDelegatedListeners };
+      return { openModal, closeModal, openDashboard, exit, bindDelegatedListeners };
     })();
 
     const NavigationHistory = (() => {
-      const layerStack = []; let isHandlingPop = false;
+      let currentLayer = null;
+      let ignoreNextPop = false;
       function pushLayer(name) {
-        if (isHandlingPop) return;
-        if (layerStack[layerStack.length - 1] === name) return;
-        layerStack.push(name);
-        try { window.history.pushState({ namathejLayer: name }, '', window.location.href); } catch {}
+        if (currentLayer === name) return;
+        currentLayer = name;
+        try { history.pushState({ appLayer: name }, ''); } catch {}
       }
-      function removeLayer(name, skipHistory = false) {
-        const idx = layerStack.lastIndexOf(name); if (idx === -1) return;
-        layerStack.splice(idx, 1);
-        if (!skipHistory && !isHandlingPop) { try { window.history.back(); } catch {} }
+      function removeLayer(name, skipBack = false) {
+        if (currentLayer !== name) return;
+        currentLayer = null;
+        if (!skipBack && history.state?.appLayer === name) {
+          ignoreNextPop = true;
+          try { history.back(); } catch { ignoreNextPop = false; }
+        }
       }
-      window.addEventListener('popstate', () => {
-        if (layerStack.length === 0) return;
-        const top = layerStack.pop(); isHandlingPop = true;
-        try {
-          if (top === 'welcome-ad') WelcomeAds.close(true);
-          else if (top === 'cart-sheet') CartSheetView.toggle(false, true);
-          else if (top === 'checkout') CheckoutView.backToStore(true);
-          else if (top === 'admin-modal') AdminView.closeModal(true);
-          else if (top === 'admin') AdminView.exitDashboard(true);
-        } finally { isHandlingPop = false; }
-      });
-      return { pushLayer, removeLayer };
+      function bind() {
+        window.addEventListener('popstate', () => {
+          if (ignoreNextPop) { ignoreNextPop = false; return; }
+          const prev = currentLayer; currentLayer = null;
+          if (prev === 'cart-sheet') CartSheetView.toggle(false, true);
+          else if (prev === 'checkout') {
+            document.getElementById('view-checkout')?.classList.add('hidden');
+            document.getElementById('view-store')?.classList.remove('hidden');
+            StoreView.render();
+          } else if (prev === 'admin-login') document.getElementById('admin-login-modal')?.classList.add('hidden');
+          else if (prev === 'admin') {
+            document.getElementById('view-admin')?.classList.add('hidden');
+            document.getElementById('view-store')?.classList.remove('hidden');
+            StoreView.render();
+          }
+        });
+      }
+      return { pushLayer, removeLayer, bind };
     })();
 
-    function applyBrandingUI(settings) {
-      const safeLogo = Domain.sanitizeImageUrl(settings.logoUrl);
-      const headerImg = document.getElementById('header-logo-img'); const headerFb = document.getElementById('header-logo-fallback');
-      const chkImg = document.getElementById('checkout-logo-img'); const chkFb = document.getElementById('checkout-logo-fallback');
-      const adminPreview = document.getElementById('admin-logo-preview'); const adminPh = document.getElementById('admin-logo-placeholder');
-      const removeLogoBtn = document.getElementById('remove-logo-btn');
-      if (safeLogo) {
-        if (headerImg) { headerImg.src = safeLogo; headerImg.classList.remove('hidden'); }
-        if (headerFb) headerFb.classList.add('hidden');
-        if (chkImg) { chkImg.src = safeLogo; chkImg.classList.remove('hidden'); }
-        if (chkFb) chkFb.classList.add('hidden');
-        if (adminPreview) { adminPreview.src = safeLogo; adminPreview.classList.remove('hidden'); }
-        if (adminPh) adminPh.classList.add('hidden');
-        if (removeLogoBtn) removeLogoBtn.classList.remove('hidden');
-      } else {
-        if (headerImg) { headerImg.src = ''; headerImg.classList.add('hidden'); }
-        if (headerFb) headerFb.classList.remove('hidden');
-        if (chkImg) { chkImg.src = ''; chkImg.classList.add('hidden'); }
-        if (chkFb) chkFb.classList.remove('hidden');
-        if (adminPreview) { adminPreview.src = ''; adminPreview.classList.add('hidden'); }
-        if (adminPh) adminPh.classList.remove('hidden');
-        if (removeLogoBtn) removeLogoBtn.classList.add('hidden');
-      }
-      const annBar = document.getElementById('store-announcement-bar'); const annText = document.getElementById('store-announcement-text');
-      const cleanAnn = String(settings.announcementText || '').trim();
-      if (annBar && annText) { if (cleanAnn) { annText.textContent = cleanAnn; annBar.classList.remove('hidden'); } else { annText.textContent = ''; annBar.classList.add('hidden'); } }
-      const subtitleEl = document.getElementById('header-subtitle');
-      if (subtitleEl) {
-        const formatted = formatLastUpdatedText(settings.lastUpdatedAt);
-        subtitleEl.textContent = formatted ? `آخر تحديث: ${formatted}` : 'تحديث مباشر للصيدليات';
-      }
+    let activeSyncPromise = null; let lastSyncAt = 0;
+
+    function updateHeaderSubtitle(isOffline = false) {
+      const state = Store.getState(); const dot = document.getElementById('cloud-status-dot');
+      if (dot) dot.className = isOffline ? 'w-1.5 h-1.5 rounded-full bg-amber-400 inline-block shrink-0 transition-colors duration-300' : 'w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block shrink-0 transition-colors duration-300';
+      const ts = formatLastUpdatedText(state.settings.lastUpdatedAt);
+      const count = state.visibleItems.length;
+      const baseText = ts ? `آخر تحديث: ${ts}` : 'تحديث مباشر للصيدليات';
+      document.getElementById('header-subtitle').textContent = isOffline ? `${baseText} (دون اتصال)` : (count > 0 ? `${baseText} • ${count} صنف` : baseText);
     }
 
-    function setCloudRefreshUI(loading) {
-      const icon = document.getElementById('manual-refresh-icon');
-      const dot = document.getElementById('cloud-status-dot');
-      if (icon) icon.classList.toggle('animate-spin', loading);
-      if (dot) dot.className = loading ? 'w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse inline-block shrink-0' : 'w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block shrink-0 transition-colors duration-300';
-    }
-
-    let isCloudSyncing = false;
     async function syncCatalogFromCloud({ showFeedback = false, forceRefresh = false } = {}) {
-      if (isCloudSyncing) return; isCloudSyncing = true; setCloudRefreshUI(true);
-      try {
-        const state = Store.getState(); const hasItems = state.items.length > 0;
-        const cachedLastUpdatedAt = forceRefresh ? 0 : Number(state.settings.lastUpdatedAt || 0);
-        const cachedStockUpdatedAt = Number(state.settings.stockUpdatedAt || 0);
-        const { settingsData, cloudItems, latestChunkTime, skippedChunks, stockChanged } = await FirebaseRepo.fetchInitialData({
-          checkOnlyTimestamp: !forceRefresh, cachedLastUpdatedAt, cachedStockUpdatedAt, hasCachedItems: hasItems
-        });
-        if (settingsData) {
-          const patch = {
-            minOrder: settingsData.minOrder !== undefined ? Number(settingsData.minOrder) : state.settings.minOrder,
-            whatsappNumber: settingsData.whatsappNumber || state.settings.whatsappNumber,
-            adminUser: settingsData.adminUser || state.settings.adminUser,
-            adminPass: settingsData.adminPass || state.settings.adminPass,
-            logoUrl: settingsData.logoUrl !== undefined ? settingsData.logoUrl : state.settings.logoUrl,
-            announcementText: settingsData.announcementText !== undefined ? settingsData.announcementText : state.settings.announcementText,
-            lastUpdatedAt: Number(settingsData.lastUpdatedAt || latestChunkTime || state.settings.lastUpdatedAt || 0),
-            stockUpdatedAt: Number(settingsData.stockUpdatedAt || 0),
-            codeMemory: settingsData.codeMemory || {},
-            itemLimits: settingsData.itemLimits || {},
-            stockAdjustments: settingsData.stockAdjustments || {},
-            welcomeAdsMeta: settingsData.welcomeAdsMeta !== undefined ? settingsData.welcomeAdsMeta : null
-          };
-          Store.dispatch({ type: 'MERGE_SETTINGS', patch, reapplyRules: skippedChunks && (stockChanged || forceRefresh) });
-          StorageRepo.set(LS_KEYS.CACHED_SETTINGS, patch);
-          WelcomeAds.maybeShowAfterConfig(patch.welcomeAdsMeta);
+      if (activeSyncPromise) return activeSyncPromise;
+      const refreshIcon = document.getElementById('manual-refresh-icon');
+      const refreshBtn = document.getElementById('manual-cloud-refresh-btn');
+      if (refreshIcon) refreshIcon.classList.add('animate-spin');
+      if (refreshBtn) refreshBtn.disabled = true;
+      if (showFeedback) setSyncBanner(true, 'جاري تحديث القائمة من السحابة...');
+
+      activeSyncPromise = (async () => {
+        try {
+          const state = Store.getState();
+          const hasCachedItems = state.items.length > 0;
+          const cachedExcelTs = Number(state.settings.lastUpdatedAt || 0);
+          const cachedStockTs = Number(state.settings.stockUpdatedAt || 0);
+          const { settingsData, cloudItems, latestChunkTime, skippedChunks, stockChanged } = await FirebaseRepo.fetchInitialData({
+            checkOnlyTimestamp: !forceRefresh, cachedLastUpdatedAt: cachedExcelTs, cachedStockUpdatedAt: cachedStockTs, hasCachedItems, timeoutMs: 15000
+          });
+          if (settingsData) {
+            Store.dispatch({ type: 'MERGE_SETTINGS', patch: settingsData, reapplyRules: Boolean(skippedChunks && stockChanged) });
+            StorageRepo.set(LS_KEYS.CACHED_SETTINGS, Store.getState().settings);
+            WelcomeAds.maybeShowOnBoot(Store.getState().settings);
+          }
+          if (!skippedChunks && Array.isArray(cloudItems)) {
+            if (latestChunkTime && !Store.getState().settings.lastUpdatedAt) Store.dispatch({ type: 'MERGE_SETTINGS', patch: { lastUpdatedAt: latestChunkTime } });
+            Store.dispatch({ type: 'SET_ITEMS', items: cloudItems, markCatalogLoaded: true, reason: 'cloud' });
+            await CatalogCacheDB.setItems(Store.getState().items);
+            StorageRepo.set(LS_KEYS.CACHED_SETTINGS, Store.getState().settings);
+            CartActions.clampCartToAvailableStock();
+            if (showFeedback) showToast(`تم تحديث القائمة بنجاح (${cloudItems.length} صنف)`, 'success');
+          } else if (skippedChunks) {
+            if (stockChanged) CartActions.clampCartToAvailableStock();
+            if (showFeedback) showToast('القائمة محدثة بالفعل بأحدث نسخة من السحابة', 'success');
+          }
+          lastSyncAt = Date.now(); updateHeaderSubtitle(false);
+        } catch {
+          updateHeaderSubtitle(Store.getState().items.length > 0);
+          if (showFeedback) showToast('تعذر الاتصال بالسحابة الآن، يرجى التحقق من الإنترنت', 'error');
+        } finally {
+          document.getElementById('initial-loader')?.classList.add('hidden');
+          if (refreshIcon) refreshIcon.classList.remove('animate-spin');
+          if (refreshBtn) refreshBtn.disabled = false;
+          if (showFeedback) setSyncBanner(false);
+          activeSyncPromise = null;
         }
-        if (!skippedChunks && Array.isArray(cloudItems)) {
-          Store.dispatch({ type: 'SET_ITEMS', items: cloudItems, markCatalogLoaded: true, reason: 'cloud-sync' });
-          await CatalogCacheDB.setItems(cloudItems);
-          CartActions.clampCartToAvailableStock();
-        } else if (skippedChunks) Store.dispatch({ type: 'MARK_CATALOG_LOADED' });
-        document.getElementById('initial-loader')?.classList.add('hidden');
-        if (showFeedback) showToast('تم تحديث القائمة من السحابة بنجاح', 'success');
-      } catch (err) {
-        console.warn('Cloud sync error:', err?.message);
-        document.getElementById('initial-loader')?.classList.add('hidden');
-        if (showFeedback) showToast('تعذر الاتصال بالسحابة حالياً — يتم عرض آخر نسخة محفوظة', 'error');
-      } finally { isCloudSyncing = false; setCloudRefreshUI(false); }
+      })();
+      return activeSyncPromise;
     }
 
     function wireSubscriptions() {
-      Store.subscribe('items', () => StoreView.render());
-      Store.subscribe('settings', (state) => applyBrandingUI(state.settings));
-      Store.subscribe('ui', (state, payload) => {
-        if (payload.type === 'TOGGLE_WAREHOUSE') StoreView.toggleWarehouseCardInPlace(payload.prevOpenWarehouse, payload.nextOpenWarehouse);
-        else StoreView.render();
+      Store.subscribe('items', () => { StoreView.render(); CartSheetView.updateBottomBar(); updateHeaderSubtitle(false); });
+      Store.subscribe('cart', (state, { changedItemId, fx }) => {
+        StorageRepo.set(LS_KEYS.CART, state.cart); StoreView.syncCartChange(changedItemId, fx);
+        CartSheetView.updateBottomBar(fx);
+        if (CartSheetView.isSheetOpen()) CartSheetView.renderSheetItems(changedItemId, fx);
       });
-      Store.subscribe('cart', (state, payload) => {
-        StorageRepo.set(LS_KEYS.CART, state.cart);
-        StoreView.syncCartChange(payload.changedItemId, payload.fx);
-        CartSheetView.updateBottomBar(payload.fx);
-        if (CartSheetView.isSheetOpen()) CartSheetView.renderSheetItems(payload.changedItemId, payload.fx);
+      Store.subscribe('settings', () => { applyWarehouseLogoUI(); applyStoreAnnouncementUI(); CartSheetView.updateBottomBar(); updateHeaderSubtitle(false); });
+      Store.subscribe('ui', (_state, payload) => {
+        if (payload?.type === 'TOGGLE_WAREHOUSE') StoreView.toggleWarehouseCardInPlace(payload.prevOpenWarehouse, payload.nextOpenWarehouse);
+        else StoreView.render();
       });
     }
 
-    async function bootstrap() {
+    async function bootstrapApp() {
       wireSubscriptions();
-      StoreView.bindDelegatedListeners();
-      CartSheetView.bindDelegatedListeners();
-      CheckoutView.bindDelegatedListeners();
-      AdminView.bindDelegatedListeners();
+      StoreView.bindDelegatedListeners(); CartSheetView.bindDelegatedListeners();
+      CheckoutView.bindDelegatedListeners(); AdminView.bindDelegatedListeners(); NavigationHistory.bind();
 
-      window.addEventListener('scroll', () => {
-        document.getElementById('floating-header-card')?.classList.toggle('is-scrolled', window.scrollY > 18);
-      }, { passive: true });
+      const headerCard = document.getElementById('floating-header-card');
+      if (headerCard) {
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+          if (ticking) return; ticking = true;
+          requestAnimationFrame(() => { headerCard.classList.toggle('is-scrolled', window.scrollY > 14); ticking = false; });
+        }, { passive: true });
+      }
+
+      const savedCart = StorageRepo.get(LS_KEYS.CART, {});
+      if (savedCart && typeof savedCart === 'object') Store.dispatch({ type: 'SET_CART', cart: savedCart, changedItemId: null });
+      const savedProfile = StorageRepo.get(LS_KEYS.PROFILE, {});
+      if (savedProfile && typeof savedProfile === 'object') {
+        document.getElementById('chk-requester-name').value = savedProfile.requesterName || '';
+        document.getElementById('chk-pharmacy-name').value = savedProfile.pharmacyName || '';
+        document.getElementById('chk-pharmacy-phone').value = savedProfile.phone || '';
+        document.getElementById('chk-pharmacy-area').value = savedProfile.area || '';
+      }
+      CheckoutView.checkRestoreBanner();
 
       const cachedSettings = StorageRepo.get(LS_KEYS.CACHED_SETTINGS);
       if (cachedSettings) Store.dispatch({ type: 'MERGE_SETTINGS', patch: cachedSettings });
-      const savedCart = StorageRepo.get(LS_KEYS.CART);
-      if (savedCart && typeof savedCart === 'object') Store.dispatch({ type: 'SET_CART', cart: savedCart, changedItemId: null });
-
-      const lastOrder = StorageRepo.get(LS_KEYS.LAST_ORDER);
-      if (lastOrder?.cart && Object.keys(lastOrder.cart).length > 0 && (!savedCart || Object.keys(savedCart).length === 0)) {
-        document.getElementById('restore-order-banner')?.classList.remove('hidden');
-        const metaEl = document.getElementById('restore-order-meta');
-        if (metaEl && lastOrder.totalAmount) metaEl.textContent = `إجمالي الطلب السابق: ${Domain.formatJOD(lastOrder.totalAmount)} د.أ`;
-      }
-
       const cachedItems = await CatalogCacheDB.getItems();
       if (cachedItems && cachedItems.length > 0) {
-        Store.dispatch({ type: 'SET_ITEMS', items: cachedItems, markCatalogLoaded: true, reason: 'cache' });
         document.getElementById('initial-loader')?.classList.add('hidden');
+        Store.dispatch({ type: 'SET_ITEMS', items: cachedItems, markCatalogLoaded: false, reason: 'cache' });
+        updateHeaderSubtitle(false);
       }
-      CartSheetView.updateBottomBar();
-      applyBrandingUI(Store.getState().settings);
-      await syncCatalogFromCloud();
 
-      FirebaseRepo.observeAuth((user) => {
-        if (user) Store.dispatch({ type: 'SET_AUTH', isAdminAuthenticated: true, adminEmail: user.email || 'مسؤول معتمد' });
-      }).catch(() => {});
+      if (location.hash === '#admin' || location.hash.startsWith('#admin')) {
+        try {
+          FirebaseRepo.observeAuth((user) => {
+            if (user && !user.isAnonymous) Store.dispatch({ type: 'SET_AUTH', isAdminAuthenticated: true, adminEmail: user.email || '' });
+          });
+        } catch {}
+      }
+
+      await syncCatalogFromCloud({ showFeedback: false, forceRefresh: false });
+
+      const autoSyncIfStale = () => { if (document.visibilityState === 'visible' && Date.now() - lastSyncAt > 45_000) syncCatalogFromCloud({ showFeedback: false, forceRefresh: false }); };
+      document.addEventListener('visibilitychange', autoSyncIfStale);
+      window.addEventListener('focus', autoSyncIfStale);
+      window.addEventListener('online', () => syncCatalogFromCloud({ showFeedback: false, forceRefresh: false }));
     }
 
-    bootstrap();
+    bootstrapApp();
   </script>
 </body>
 </html>
